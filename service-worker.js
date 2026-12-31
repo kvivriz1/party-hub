@@ -50,7 +50,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(pageKey, copy));
           return response;
         })
-        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html"))
+        .catch(async () => (await caches.match(request)) || (await caches.match("./index.html")))
     );
     return;
   }
