@@ -354,6 +354,7 @@ async function testDetectivePawn(page) {
   assert.ok(await activeBadge.isVisible(), "The active character badge should remain visible");
   assert.match(await activeBadge.locator("em").textContent(), /Corredor [A-E][1-5]/, "The badge should report the exact corridor coordinate");
   assert.ok(await activeBadge.locator(".detective-active-pin").isVisible(), "The active pawn badge should say VOCÊ");
+  await page.locator('#detective-game-overlay [data-detective-action="home"]').click();
 }
 
 (async () => {
