@@ -123,7 +123,7 @@
         position: selectedSuspects.has(suspect.id) ? suspect.startNode : suspect.start,
         pulled: false
       }])),
-      weaponPositions: Object.fromEntries(weapons.map((_, index) => [index, "praca"])),
+      weaponPositions: Object.fromEntries(weapons.map((_, index) => [index, null])),
       current: 0,
       dealIndex: 0,
       turn: 1,
@@ -386,6 +386,14 @@
     return state.players[state.match.current];
   }
 
+  function activePlayerBadge() {
+    const player = currentPlayer();
+    const suspect = suspectById[player.suspectId];
+    return '<div class="detective-active-player">' + characterArt(player.suspectId) +
+      '<span><small>SEU PERSONAGEM</small><strong>' + escapeHTML(suspect.name) +
+      '</strong><em>' + escapeHTML(suspect.role) + '</em></span></div>';
+  }
+
   function currentPawn() {
     return state.match.pawns[currentPlayer().suspectId];
   }
@@ -449,8 +457,8 @@
       : "";
     show(
       '<div class="game-progress"><span>DETETIVE · TURNO ' + m.turn + "</span><b>JOGADOR " + (m.current + 1) + " / " + state.players.length + "</b></div>" +
-      '<div class="game-heading compact-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1><span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>Personagem: " + escapeHTML(suspectById[player.suspectId].name) + " · Posição atual: " + escapeHTML(positionName) + ".</p></div>" +
-      pulledNotice +
+      '<div class="game-heading compact-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1><span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>Posição atual: " + escapeHTML(positionName) + ".</p></div>" +
+      activePlayerBadge() + pulledNotice +
       '<button class="secondary-button full-button" data-detective-action="open-private">Ver minhas cartas e anotações <span>▤</span></button>' +
       (pulled ? '<button class="primary-button full-button" data-detective-action="suggest-open">Dar sugestão nesta sala <span>→</span></button>' : "") +
       '<button class="primary-button full-button" data-detective-action="roll">' + (roomById[pawn.position] ? "Rolar dado para sair da sala" : "Rolar o dado e mover") + " <span>🎲</span></button>" +
@@ -616,7 +624,8 @@
     const canEndHere = remaining === 0 || !hasNextStep;
     show(
       '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
-      '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha uma direção com as setas ou toque em uma casa destacada no tabuleiro.</p></div>" +
+      activePlayerBadge() +
       '<div class="detective-move-counter"><span>VOCÊ TIROU NO DADO</span><strong>' + move.roll + '</strong><small>' + remaining + ' passos restantes · ' + escapeHTML(roomName(currentPos)) + "</small></div>" +
       renderMap() +
       renderMovementControls() +
