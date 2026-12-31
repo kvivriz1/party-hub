@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.5.1 — quatro jogos jogáveis
+## Versão 0.6.0 — Detetive com tabuleiro e guia de regras
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -11,25 +11,25 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - Na lista personalizada, cada entrada usa o formato `Palavra=Associação` (ex.: `Minecraft=Blocos`).
 - Configuração de um ou mais impostores e opção para eles conhecerem ou não seus aliados.
 - Partida por rodadas: dicas, votação secreta, abstenção, eliminações e condições de vitória.
-- Eventos surpresa secretos (30% de chance por partida): todos impostores, associação trocada (pista plausível ligada a outra palavra), palavra diferente ou impostor extra. O jogo nunca anuncia qual evento foi sorteado.
-- Histórico de rodadas e pontuação temporária.
+- Eventos surpresa secretos (30% de chance por partida): todos impostores, associação trocada, palavra diferente ou impostor extra.
 
 ### Sincronia
 - De 3 a 20 participantes e partidas de 3, 5 ou 7 rodadas.
 - Cada rodada sorteia uma pergunta comum.
 - Cada participante registra uma resposta privada no celular compartilhado.
-- As respostas são reveladas ao final da rodada.
 - Respostas idênticas dão 1 ponto a cada pessoa do grupo sincronizado.
 - Placar final e ranking temporário da visita.
 
 ### Detetive
-- De 3 a 20 investigadores.
-- Um caso é sorteado automaticamente.
-- Cada caso traz história, suspeitos, depoimentos e evidências.
-- O grupo discute as pistas e cada participante registra uma acusação secreta.
-- Abstenções, empates e contagem de votos são tratados automaticamente.
-- O resultado revela o culpado e a explicação das evidências.
-- Resolver o caso concede uma vitória a todos os investigadores.
+- De 3 a 8 jogadores; cada participante escolhe um personagem diferente entre os oito suspeitos.
+- 8 suspeitos, 8 armas e 11 locais. Três cartas (uma de cada categoria) ficam no envelope confidencial; as outras 24 são distribuídas em mãos privadas.
+- Tabuleiro digital próprio em grade: rolagem de dado, movimento ortogonal por casas, portas, salas e passagens secretas.
+- Passagens secretas entre Prefeitura e Hospital, e entre Estação de trem e Mansão; limite de três usos por jogador.
+- Sugestões feitas dentro da sala atual movem o peão do suspeito e a arma citados para essa sala.
+- Refutação privada: a primeira pessoa com uma carta correspondente mostra apenas uma carta para quem fez a sugestão.
+- Bloco de anotações individual, com cartas da própria mão pré-marcadas e espaço para marcar deduções.
+- Uma acusação por jogador. Acusação incorreta elimina o jogador das jogadas, mas ele continua mostrando cartas para refutar sugestões.
+- O mapa e os nomes dos locais são uma adaptação digital própria inspirada no Detetive da Estrela; não reproduzem o tabuleiro gráfico físico.
 
 ### Mímica
 - De 3 a 20 participantes.
@@ -39,11 +39,14 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - O grupo marca quando acertar; também é possível pular a palavra.
 - Placar por participante e ranking temporário da visita.
 
+## Guia de regras
+A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
+
 ## Privacidade e dados
 - Sem cadastro, login ou backend.
-- Nomes e pontuação ficam somente na memória da página.
+- Nomes, cartas e pontuação ficam somente na memória da página.
 - Recarregar a página reinicia a visita e o ranking.
-- O celular é compartilhado: cada jogador deve visualizar suas informações privadas somente quando estiver sozinho com a tela.
+- O celular é compartilhado: informações privadas aparecem apenas nas telas de passagem do aparelho entre participantes.
 
 ## Executar
 Abra `index.html` em um navegador. O projeto não exige dependências nem etapa de build.
@@ -55,11 +58,11 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 4. Salve e aguarde a publicação.
 
 ## Arquivos
-- `index.html` — estrutura da aplicação e carregamento dos modos.
-- `styles.css` — identidade visual e responsividade.
-- `app.js` — fluxo geral e telas-base.
+- `index.html` — estrutura da aplicação, navegação e guia de regras.
+- `styles.css` — identidade visual, responsividade e tabuleiro.
+- `app.js` — fluxo geral, ranking e navegação das regras.
 - `impostor.js` — lógica do Impostor e associações semânticas.
 - `sync.js` — lógica de Sincronia.
-- `detective.js` — casos, pistas e votação do Detetive.
+- `detective.js` — tabuleiro digital, cartas, sugestões, refutações e acusações.
 - `mime.js` — palavras, cronômetro e pontuação da Mímica.
 - `README.md` — documentação do projeto.
