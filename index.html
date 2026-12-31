@@ -10,11 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./sound.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./impostor.js" defer></script>
   <script src="./sync.js" defer></script>
   <script src="./detective.js" defer></script>
   <script src="./mime.js" defer></script>
+  <script src="./stop.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -26,6 +28,7 @@
       <span>party<span class="brand-accent">hub</span></span>
     </a>
     <div class="topbar-right">
+      <button class="sound-toggle" data-sound-toggle type="button" aria-pressed="true">♫ Som</button>
       <button class="rules-open" id="rules-open" type="button">Regras</button>
       <span class="session-indicator"><i></i> Sala local</span>
       <button class="icon-button" id="ranking-open" aria-label="Ver ranking da visita" title="Ranking da visita">♛</button>
@@ -93,6 +96,13 @@
           <div class="game-info"><h3>Mímica</h3><p>Sem falar! Use o corpo, improvise e faça a equipe acertar.</p></div>
           <button class="game-action" data-game="mime">Escolher jogo <span>↗</span></button>
         </article>
+
+        <article class="game-card card-stop">
+          <div class="card-top"><span class="game-icon">✎</span><span class="game-tag">PALAVRAS & VELOCIDADE</span></div>
+          <div class="card-illustration stop-art" aria-hidden="true"><b>S</b><span>T</span><i>O</i><em>P!</em></div>
+          <div class="game-info"><h3>Stop! (Adedonha)</h3><p>Uma letra, várias categorias. Mostre que seu vocabulário vai além do óbvio.</p></div>
+          <button class="game-action" data-game="stop">Escolher jogo <span>↗</span></button>
+        </article>
       </div>
     </section>
 
@@ -102,7 +112,7 @@
       <div class="how-steps"><span><b>01</b> Escolha</span><span><b>02</b> Configure</span><span><b>03</b> Passe o celular</span></div>
     </section>
 
-    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.7.0</span></footer>
+    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.8.0</span></footer>
   </main>
 
   <section id="rules-screen" class="sub-screen hidden" aria-labelledby="rules-title">
@@ -118,6 +128,7 @@
         <button type="button" class="rules-tab" id="rule-tab-sync" role="tab" aria-selected="false" aria-controls="rule-panel-sync" data-rule-tab="sync">⌁ Sincronia</button>
         <button type="button" class="rules-tab" id="rule-tab-detective" role="tab" aria-selected="false" aria-controls="rule-panel-detective" data-rule-tab="detective">⌕ Detetive</button>
         <button type="button" class="rules-tab" id="rule-tab-mime" role="tab" aria-selected="false" aria-controls="rule-panel-mime" data-rule-tab="mime">✳ Mímica</button>
+        <button type="button" class="rules-tab" id="rule-tab-stop" role="tab" aria-selected="false" aria-controls="rule-panel-stop" data-rule-tab="stop">✎ Stop!</button>
       </div>
 
       <article class="rules-panel" id="rule-panel-impostor" role="tabpanel" aria-labelledby="rule-tab-impostor" data-rule-panel="impostor">
@@ -154,6 +165,16 @@
         <section class="rules-block"><h3>Preparação</h3><ol><li>Cadastre de 3 a 20 participantes.</li><li>Escolha uma categoria ou deixe todas misturadas.</li><li>Defina 45, 60 ou 90 segundos por participante.</li><li>A ordem de atuação é sorteada pelo jogo.</li></ol></section>
         <section class="rules-block"><h3>Como funciona</h3><ol><li>O celular passa para a pessoa da vez, que vê a palavra e a categoria em segredo.</li><li>Depois de memorizar, ela inicia o cronômetro e entrega o celular ao grupo.</li><li>Não pode falar nem escrever a palavra: vale gesticular e interpretar.</li><li>Quando o grupo acertar, alguém toca em “Acertaram!”. Se quiser desistir, pode pular a palavra.</li><li>Quando o tempo acaba, a vez termina automaticamente sem ponto.</li></ol></section>
         <section class="rules-block"><h3>Como vencer</h3><p>Depois que todos atuarem, vence quem tiver mais acertos. Empates na primeira posição compartilham a vitória.</p></section>
+      </article>
+
+      <article class="rules-panel hidden" id="rule-panel-stop" role="tabpanel" aria-labelledby="rule-tab-stop" data-rule-panel="stop">
+        <div class="rules-panel-heading"><span>✎</span><div><p class="eyebrow">PALAVRAS & AGILIDADE</p><h2>Stop! (Adedonha)</h2><p>Use uma letra para encontrar respostas em várias categorias. Quanto menos óbvia a resposta, maior a chance de pontuar sozinho.</p></div></div>
+        <section class="rules-block"><h3>Objetivo</h3><p>Somar mais pontos que os outros participantes ao final das rodadas.</p></section>
+        <section class="rules-block"><h3>Preparação</h3><ol><li>Cadastre de 2 a 12 participantes.</li><li>Escolha de 4 a 10 categorias, de 3 a 7 rodadas e o tempo por participante.</li><li>O jogo sorteia uma letra por rodada sem repetir letras na mesma partida.</li></ol></section>
+        <section class="rules-block"><h3>Como funciona no celular compartilhado</h3><ol><li>O aparelho passa para cada participante, um de cada vez.</li><li>Cada pessoa recebe o mesmo tempo para preencher sua folha em segredo com respostas que começam com a letra sorteada.</li><li>Quando todos enviarem suas respostas, o grupo confere uma categoria por vez. Respostas em branco ou que não começam com a letra já não pontuam.</li><li>O grupo pode contestar uma resposta que não combina com a categoria. A decisão é coletiva.</li></ol></section>
+        <section class="rules-block"><h3>Pontuação</h3><p>Resposta válida que ninguém mais escreveu: 10 pontos. Resposta válida repetida: 5 pontos para cada participante que repetiu. Resposta vazia, com a letra errada ou invalidada pelo grupo: 0 ponto.</p></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>Depois da última rodada, vence quem somar mais pontos. Empates na maior pontuação compartilham a vitória.</p></section>
+        <p class="rules-note">Adaptação para um único aparelho: todos recebem o mesmo tempo em turnos privados, em vez de preencher simultaneamente como na versão tradicional.</p>
       </article>
     </div>
   </section>
