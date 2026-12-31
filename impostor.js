@@ -29,6 +29,28 @@
     custom: "Personalizada"
   };
 
+
+  const normalizeWord = (word) => String(word).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim();
+  const associationMap = {
+    "pizza":"Orégano","sushi":"Wasabi","coxinha":"Catupiry","lasanha":"Molho de tomate","hamburguer":"Ketchup","acai":"Granola","pipoca":"Cinema","feijoada":"Couve","brigadeiro":"Chocolate","pastel":"Feira","churrasco":"Carvão","panqueca":"Mel","tapioca":"Coco","sorvete":"Casquinha","pao de queijo":"Café",
+    "capivara":"Rio","pinguim":"Gelo","girafa":"Pescoço","polvo":"Tentáculos","morcego":"Caverna","golfinho":"Mar","canguru":"Bolsa","coruja":"Noite","jacare":"Pântano","tubarao":"Dentes","panda":"Bambu","camaleao":"Camuflagem","lontra":"Pedras","lobo":"Alcateia","flamingo":"Uma perna",
+    "praia":"Areia","aeroporto":"Embarque","hospital":"Plantão","shopping":"Vitrine","escola":"Recreio","cinema":"Pipoca","parque de diversoes":"Montanha-russa","biblioteca":"Silêncio","estadio":"Torcida","museu":"Relíquia","academia":"Halteres","restaurante":"Cardápio","fazenda":"Celeiro","delegacia":"Distintivo","hotel":"Recepção",
+    "guarda-chuva":"Chuva","controle remoto":"Pilhas","liquidificador":"Vitamina","skate":"Manobra","relogio":"Ponteiro","mochila":"Zíper","fone de ouvido":"Playlist","lanterna":"Escuridão","tesoura":"Papel","camera":"Fotografia","ventilador":"Hélice","chave":"Fechadura","oculos":"Lentes","travesseiro":"Sono","carregador":"Bateria",
+    "batman":"Gotham","homem-aranha":"Teia","shrek":"Pântano","mario":"Cogumelo","goku":"Dragon Ball","darth vader":"Sabre de luz","harry potter":"Hogwarts","barbie":"Ken","homer simpson":"Donuts","bob esponja":"Abacaxi","mickey":"Disney","naruto":"Konoha","elsa":"Gelo","coringa":"Gotham","pikachu":"Choque",
+    "bombeiro":"Mangueira","chef de cozinha":"Faca","detetive":"Lupa","astronauta":"Gravidade","professor":"Lousa","piloto":"Cabine","veterinario":"Clínica","magico":"Cartola","programador":"Código","mecanico":"Oficina","jornalista":"Manchete","arquiteto":"Planta","enfermeiro":"Termômetro","fotografo":"Flash","padeiro":"Fermento",
+    "smartphone":"Aplicativo","notebook":"Trackpad","teclado":"Atalho","mouse":"Cursor","videogame":"Controle","drone":"Hélice","impressora":"Cartucho","smartwatch":"Pulso","fone bluetooth":"Pareamento","roteador":"Wi-Fi","tablet":"Tela sensível","camera digital":"Zoom","console":"Partida","pendrive":"USB","robo":"Circuito",
+    "bicicleta":"Pedal","onibus":"Ponto","metro":"Estação","trem":"Trilho","aviao":"Asa","helicoptero":"Rotor","barco":"Âncora","patinete":"Guidão","caminhao":"Carga","trator":"Plantação","submarino":"Periscópio","carro":"Volante","moto":"Capacete","navio":"Porto","balao":"Ar quente",
+    "futebol":"Gol","basquete":"Cesta","volei":"Rede","tenis":"Raquete","natacao":"Piscina","surfe":"Prancha","boxe":"Ringue","judo":"Tatame","formula 1":"Pit stop","ciclismo":"Pelotão","handebol":"Arremesso","atletismo":"Pista","escalada":"Mosquetão","ginastica":"Trave",
+    "titanic":"Iceberg","matrix":"Pílula vermelha","stranger things":"Mundo invertido","breaking bad":"Química","friends":"Café","the office":"Escritório","avatar":"Pandora","jurassic park":"Dinossauro","the last of us":"Fungo","round 6":"Boneca","toy story":"Brinquedo","divertida mente":"Emoções","interestelar":"Buraco negro","wandinha":"Mãozinha","la casa de papel":"Dalí",
+    "minecraft":"Blocos","roblox":"Obby","fortnite":"Construção","gta v":"Los Santos","the sims":"Simoleon","mario kart":"Casco","pokemon":"Pokébola","free fire":"Booyah","the legend of zelda":"Hyrule","god of war":"Kratos","among us":"Sabotagem","stardew valley":"Fazendinha","ea sports fc":"Cartão vermelho","brawl stars":"Gemas","clash royale":"Arena",
+    "violao":"Cordas","guitarra":"Amplificador","bateria":"Baqueta","piano":"Teclas","flauta":"Sopro","saxofone":"Jazz","microfone":"Voz","dj":"Mixagem","opera":"Palco","rock":"Guitarra","samba":"Pandeiro","funk":"Batida","rap":"Rima","pagode":"Cavaquinho","karaoke":"Letra",
+    "vulcao":"Lava","cachoeira":"Queda d'água","floresta":"Árvore","deserto":"Oásis","geleira":"Iceberg","arco-iris":"Cores","tempestade":"Trovão","oceano":"Maré","caverna":"Estalactite","aurora boreal":"Polo","terremoto":"Abalo","tornado":"Redemoinho","ilha":"Arquipélago","montanha":"Escalada","pantanal":"Jacaré",
+    "nike":"Swoosh","adidas":"Três listras","apple":"iPhone","samsung":"Galaxy","coca-cola":"Refrigerante","mcdonald's":"McLanche Feliz","lego":"Peças","netflix":"Streaming","nintendo":"Mario","playstation":"DualSense","xbox":"Game Pass","google":"Busca","disney":"Castelo","ikea":"Móveis","puma":"Felino",
+    "camiseta":"Estampa","calca jeans":"Denim","moletom":"Capuz","tenis":"Cadarço","chinelo":"Praia","bone":"Aba","jaqueta":"Zíper","vestido":"Saia","meias":"Par","gravata":"Terno","pijama":"Dormir","uniforme":"Equipe","cachecol":"Inverno","luvas":"Dedos","oculos de sol":"Lente escura",
+    "lousa":"Giz","caderno":"Anotações","prova":"Questão","estojo":"Canetas","lapis":"Grafite","borracha":"Apagar","recreio":"Intervalo","calculadora":"Conta","regua":"Centímetros","cola":"Papel","tesoura":"Recorte"
+  };
+  const associationFor = (word) => associationMap[normalizeWord(word)] || "";
+
   const state = {
     players: [],
     category: "all",
@@ -130,7 +152,7 @@
         '<div class="impostor-settings-block"><div class="settings-title"><span>⚙</span><div><strong>Regras da rodada</strong><small>PERSONALIZE A PARTIDA</small></div></div>' +
           '<label class="field-label" for="imp-category">Categoria da palavra</label>' +
           '<select class="settings-select" id="imp-category">' + categoryOptions + '</select>' +
-          '<div id="imp-custom-wrap" class="custom-words-wrap hidden"><label class="field-label" for="imp-custom">Suas palavras</label><textarea id="imp-custom" class="settings-textarea" rows="3" placeholder="Ex.: Minecraft, praia, bicicleta...&#10;Separe por vírgula ou linha."></textarea><small>Adicione pelo menos duas palavras para permitir o evento de palavra diferente.</small></div>' +
+          '<div id="imp-custom-wrap" class="custom-words-wrap hidden"><label class="field-label" for="imp-custom">Suas palavras</label><textarea id="imp-custom" class="settings-textarea" rows="3" placeholder="Ex.: Minecraft, praia, bicicleta...&#10;Separe por vírgula ou linha."></textarea><small>Use o formato Palavra=Associação (uma por vírgula ou linha). Ex.: Minecraft=Blocos, Praia=Areia.</small></div>' +
           '<label class="field-label impostor-count-label" for="imp-amount">Quantidade de impostores</label><select class="settings-select" id="imp-amount"><option value="1">1 impostor</option></select>' +
           '<label class="field-label teammate-label" for="imp-know">Os impostores sabem quem são os outros?</label>' +
           '<select class="settings-select" id="imp-know"><option value="no">Não, cada um joga por conta própria</option><option value="yes">Sim, conhecem os aliados</option></select>' +
@@ -219,15 +241,18 @@
 
   function getWordPool() {
     if (state.category === "custom") {
-      return state.customWords.split(/[,\n;]+/).map((word) => word.trim()).filter(Boolean);
+      return state.customWords.split(/[,\n;]+/).map((entry) => {
+        const pair = entry.split(/->|=/);
+        return { word: (pair[0] || "").trim(), association: (pair[1] || "").trim() };
+      }).filter((entry) => entry.word);
     }
-    if (state.category === "all") return Object.values(packs).flat();
-    return packs[state.category] || [];
+    const words = state.category === "all" ? Object.values(packs).flat() : (packs[state.category] || []);
+    return words.map((word) => ({ word, association: associationFor(word) }));
   }
 
   function chooseEvent(pool) {
     if (!state.eventsEnabled || Math.random() >= 0.30) return null;
-    const choices = ["all_impostors", "blind_impostors"];
+    const choices = ["all_impostors", "no_association"];
     if (pool.length >= 2) choices.push("different_word");
     const extraCount = state.impostorCount + 1;
     const extraLeavesMoreNormals = extraCount < state.players.length - extraCount;
@@ -243,12 +268,22 @@
       $("#imp-error", overlay).textContent = "Adicione pelo menos uma palavra à lista personalizada.";
       return;
     }
+    if (state.category === "custom" && pool.some((entry) => !entry.association)) {
+      $("#imp-error", overlay).textContent = "Na lista personalizada, use o formato Palavra=Associação em cada item. Ex.: Minecraft=Blocos.";
+      return;
+    }
+    if (pool.some((entry) => !entry.association)) {
+      $("#imp-error", overlay).textContent = "Há uma palavra sem associação cadastrada. Escolha outra categoria ou complete a associação.";
+      return;
+    }
     if (state.category === "custom" && pool.length < 2 && state.eventsEnabled) {
       $("#imp-error", overlay).textContent = "Adicione pelo menos duas palavras personalizadas ou desative os eventos surpresa.";
       return;
     }
 
-    const word = pool[Math.floor(Math.random() * pool.length)];
+    const selectedEntry = pool[Math.floor(Math.random() * pool.length)];
+    const word = selectedEntry.word;
+    const association = selectedEntry.association;
     const event = chooseEvent(pool);
     let impostorCount = state.impostorCount;
     if (event === "extra_impostor") impostorCount += 1;
@@ -262,19 +297,20 @@
       const normals = state.players.map((_, index) => index).filter((index) => !impostorIds.has(index));
       if (normals.length) {
         undercoverIndex = normals[Math.floor(Math.random() * normals.length)];
-        const alternatives = pool.filter((candidate) => candidate !== word);
-        undercoverWord = alternatives[Math.floor(Math.random() * alternatives.length)];
+        const alternatives = pool.filter((candidate) => candidate.word !== word);
+        undercoverWord = alternatives[Math.floor(Math.random() * alternatives.length)].word;
       }
     }
 
     state.match = {
       word,
       category: categoryNames[state.category],
+      association,
       impostorIds,
       knowTeammates: state.knowTeammates,
       event,
       allImpostorsEvent: event === "all_impostors",
-      blindImpostors: event === "blind_impostors",
+      noAssociation: event === "no_association",
       undercoverIndex,
       undercoverWord,
       alive: state.players.map((_, index) => index),
@@ -320,11 +356,11 @@
       const alliesHTML = m.knowTeammates
         ? '<div class="allies-card"><small>SEUS ALIADOS</small><strong>' + (allies.length ? allies.map(escapeHTML).join(", ") : "Você é o único impostor.") + '</strong></div>'
         : "";
-      const categoryHTML = m.blindImpostors
-        ? ""
-        : '<div class="category-hint"><small>CATEGORIA</small><strong>' + escapeHTML(m.category) + '</strong></div>';
-      const description = "Você não conhece a palavra secreta. Disfarce-se, acompanhe as dicas e tente não ser descoberto.";
-      role = '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">' + description + '</p>' + categoryHTML + alliesHTML;
+      const associationHTML = m.noAssociation
+        ? '<div class="association-card"><small>PISTA</small><strong>Nenhuma associação desta vez.</strong></div>'
+        : '<div class="association-card"><small>PALAVRA RELACIONADA</small><strong>' + escapeHTML(m.association) + '</strong><span>Esta palavra tem uma conexão com a palavra que os outros receberam.</span></div>';
+      const description = "Você não conhece a palavra secreta. Use esta associação para tentar deduzir o que os outros sabem e disfarçar suas dicas.";
+      role = '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">' + description + '</p>' + associationHTML + alliesHTML;
     } else {
       const personalWord = index === m.undercoverIndex ? m.undercoverWord : m.word;
       role = '<div class="role-symbol civilian-symbol">✦</div><p class="role-label">SEU PAPEL</p><h2 class="role-title civilian-title">Você não é o impostor.</h2><p class="role-description">Memorize a palavra e dê uma dica que ajude o grupo, mas não entregue tudo de bandeja.</p><div class="secret-word"><small>PALAVRA SECRETA</small><strong>' + escapeHTML(personalWord) + '</strong></div>';
