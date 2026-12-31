@@ -579,7 +579,7 @@
       const visited = m.movement && m.movement.visited.has(id);
       return '<button type="button" class="detective-path-tile' + (reachable ? " is-reachable" : "") +
         (activePosition === id ? " is-current" : "") + (visited ? " is-visited" : "") + (activeOccupant ? " has-active-player" : "") +
-        '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
+        '" style="left:' + point.x + "%;top:" + point.y + '%" data-step="' + id + '"' +
         (reachable ? "" : " disabled") + ' aria-label="' + (activeOccupant ? "SEU PERSONAGEM: " + escapeHTML(activeOccupant.name) + ". " : "") +
         "Corredor " + (point.row + 1) + ", " + (point.col + 1) + '">' + marker + "</button>";
     }).join("");
