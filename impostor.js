@@ -252,7 +252,7 @@
 
   function chooseEvent(pool) {
     if (!state.eventsEnabled || Math.random() >= 0.30) return null;
-    const choices = ["all_impostors", "no_association"];
+    const choices = ["all_impostors", "false_association"];
     if (pool.length >= 2) choices.push("different_word");
     const extraCount = state.impostorCount + 1;
     const extraLeavesMoreNormals = extraCount < state.players.length - extraCount;
@@ -283,8 +283,15 @@
 
     const selectedEntry = pool[Math.floor(Math.random() * pool.length)];
     const word = selectedEntry.word;
-    const association = selectedEntry.association;
+    let association = selectedEntry.association;
     const event = chooseEvent(pool);
+    if (event === "false_association") {
+      const decoys = pool.filter((entry) => entry.word !== word);
+      if (decoys.length) {
+        const decoy = decoys[Math.floor(Math.random() * decoys.length)];
+        association = decoy.association;
+      }
+    }
     let impostorCount = state.impostorCount;
     if (event === "extra_impostor") impostorCount += 1;
     const impostorIds = event === "all_impostors"
@@ -310,7 +317,7 @@
       knowTeammates: state.knowTeammates,
       event,
       allImpostorsEvent: event === "all_impostors",
-      noAssociation: event === "no_association",
+      
       undercoverIndex,
       undercoverWord,
       alive: state.players.map((_, index) => index),
@@ -356,9 +363,7 @@
       const alliesHTML = m.knowTeammates
         ? '<div class="allies-card"><small>SEUS ALIADOS</small><strong>' + (allies.length ? allies.map(escapeHTML).join(", ") : "Você é o único impostor.") + '</strong></div>'
         : "";
-      const associationHTML = m.noAssociation
-        ? '<div class="association-card"><small>PISTA</small><strong>Nenhuma associação desta vez.</strong></div>'
-        : '<div class="association-card"><small>PALAVRA RELACIONADA</small><strong>' + escapeHTML(m.association) + '</strong><span>Esta palavra tem uma conexão com a palavra que os outros receberam.</span></div>';
+      const associationHTML = '<div class="association-card"><small>PALAVRA RELACIONADA</small><strong>' + escapeHTML(m.association) + '</strong><span>Esta palavra tem uma conexão com a palavra secreta.</span></div>';
       const description = "Você não conhece a palavra secreta. Use esta associação para tentar deduzir o que os outros sabem e disfarçar suas dicas.";
       role = '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">' + description + '</p>' + associationHTML + alliesHTML;
     } else {
