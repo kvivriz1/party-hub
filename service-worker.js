@@ -46,7 +46,8 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          const pageKey = new Request(new URL("./index.html", self.registration.scope).href);
+          caches.open(CACHE_NAME).then((cache) => cache.put(pageKey, copy));
           return response;
         })
         .catch(async () => (await caches.match(request)) || (await caches.match("./index.html"))
