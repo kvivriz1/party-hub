@@ -121,3 +121,12 @@
 .round-outcome.no-elimination>span{color:var(--lime)}
 .abstention-row{border-style:dashed;color:#a8adbf}
 .revealed-player small{margin-left:5px;color:#9ca1b4;font-size:7px;letter-spacing:.5px}
+
+/* Extra categories and silent random-event settings */
+#imp-events{border-color:#a78bfa55;background:#a78bfa0b}
+#imp-events:focus{border-color:#c7b1ff}
+.impostor-settings-block>#imp-events+.settings-hint{margin-bottom:2px}
+.allies-card{margin-top:13px;padding:13px;border:1px solid #f28acb45;border-radius:11px;background:#f28acb0c;text-align:left}
+.allies-card small,.allies-card strong{display:block}
+.allies-card small{margin-bottom:5px;color:#d99abe;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.allies-card strong{color:#f5d4e8;font-size:12px;line-height:1.5}
