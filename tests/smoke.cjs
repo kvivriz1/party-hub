@@ -15,12 +15,11 @@ const mime = {
 
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-  const requested = path.resolve(root, "." + pathname);
-  if (!requested.startsWith(root + path.sep) && requested !== path.join(root, "index.html")) {
+  const file = pathname === "/" ? path.join(root, "index.html") : path.resolve(root, "." + pathname);
+  if (!file.startsWith(root + path.sep)) {
     res.writeHead(403).end("Forbidden");
     return;
   }
-  const file = pathname === "/" ? path.join(root, "index.html") : requested;
   fs.readFile(file, (error, bytes) => {
     if (error) {
       res.writeHead(404).end("Not found");
