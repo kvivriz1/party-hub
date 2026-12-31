@@ -61,7 +61,7 @@
       (spy ? '<div class="category-hint"><small>SEUS ALIADOS</small><strong>' + (allies.length ? UI.escape(allies.join(", ")) : "Você está sozinho.") + '</strong></div>' : '<div class="category-hint"><small>MISSÃO</small><strong>Observe votos, equipes e resultados.</strong></div>') + '</div>' +
       '<button class="primary-button full-button" data-res-action="next-role">' + (index + 1 === m.players.length ? "Começar a primeira missão" : "Memorizei · próximo jogador") + ' <span>→</span></button>');
   }
-  function beginMission() {
+  function beginGameMissions() {
     const m = state.match; m.mission = 0; m.successes = 0; m.failures = 0; m.failedProposals = 0; m.leader = Math.floor(Math.random() * m.players.length); proposal();
   }
   function missionSize() { const m = state.match; return TEAM_SIZES[m.players.length][m.mission]; }
@@ -152,7 +152,7 @@
     const button = event.currentTarget, name = button.dataset.resAction;
     if (name === "home") home();
     else if (name === "start") start();
-    else if (name === "next-role") { state.match.roleIndex += 1; if (state.match.roleIndex < state.match.players.length) renderRole(); else beginMission(); }
+    else if (name === "next-role") { state.match.roleIndex += 1; if (state.match.roleIndex < state.match.players.length) renderRole(); else beginGameMissions(); }
     else if (name === "toggle-player") togglePlayer(Number(button.dataset.resPlayer));
     else if (name === "propose") propose();
     else if (name === "vote-yes") saveVote(true);
