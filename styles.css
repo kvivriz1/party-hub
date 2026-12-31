@@ -448,3 +448,72 @@
 }
 
 .detective-room-token .detective-character-art{width:100%;height:100%;border-radius:50%;box-shadow:none}
+
+
+/* High-visibility active pawn: the player can identify their location at a glance */
+.detective-path-tile{overflow:visible;z-index:5}
+.detective-path-tile.is-current{z-index:24}
+.detective-path-tile.has-active-player{z-index:26}
+.detective-path-avatar{position:absolute;display:block;overflow:visible;border:0;background:transparent;box-shadow:none;pointer-events:none}
+.detective-path-avatar.is-active{
+  left:50%;top:50%;right:auto;bottom:auto;inset:auto;
+  width:clamp(48px,12vw,62px);height:clamp(62px,15vw,78px);
+  transform:translate(-50%,-58%);
+  z-index:30;overflow:visible;border:2px solid #7cfff0;border-radius:13px;
+  background:#151b23;box-shadow:0 0 0 4px #55e6d955,0 5px 14px #000b,0 0 23px #55e6d9b8;
+}
+.detective-path-avatar.is-active .detective-character-art{
+  width:100%;height:100%;border-radius:10px;box-shadow:none;background-size:400% 200%;
+}
+.detective-path-avatar.is-active b{
+  position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);
+  display:block;padding:3px 7px;border:1px solid #fff0b3;border-radius:999px;
+  background:#087f79;color:#fff;font:900 8px/1 "DM Sans";letter-spacing:.8px;
+  white-space:nowrap;box-shadow:0 2px 7px #000a;
+}
+.detective-path-avatar.is-other{
+  width:23px;height:28px;top:-13px;right:-13px;left:auto;bottom:auto;
+  border:1px solid #f5deb4;border-radius:6px;background:#161b22;
+  box-shadow:0 2px 6px #000b;z-index:12;
+}
+.detective-path-avatar.is-other.other-1{top:auto;bottom:-12px;right:-10px}
+.detective-path-avatar.is-other.other-2{top:-12px;right:auto;left:-10px}
+.detective-path-avatar.is-other .detective-character-art{width:100%;height:100%;border-radius:5px;box-shadow:none}
+.detective-room-token{position:relative;width:23px;height:25px;border-radius:6px;overflow:hidden}
+.detective-room-token .detective-character-art{width:100%;height:100%;border-radius:5px}
+.detective-room-token.is-active{
+  width:36px;height:45px;overflow:visible;z-index:12;
+  border:2px solid #75fff0;border-radius:8px;
+  box-shadow:0 0 0 3px #55e6d955,0 0 14px #55e6d9a8;
+}
+.detective-room-token.is-active .detective-character-art{width:100%;height:100%;border-radius:6px}
+.detective-room-token.is-active b{
+  position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+  padding:3px 6px;border:1px solid #fff0b3;border-radius:999px;
+  background:#087f79;color:white;font:900 7px/1 "DM Sans";white-space:nowrap;
+}
+.detective-room-tokens{align-items:flex-start;max-width:70%;gap:3px}
+.detective-active-player{position:relative;border:1px solid #55e6d977;background:linear-gradient(110deg,#154744,#202630)}
+.detective-active-player>.detective-character-art{
+  width:76px;height:86px;border:2px solid #7cfff0;border-radius:12px;
+  box-shadow:0 0 0 4px #55e6d933,0 3px 10px #0008;
+}
+.detective-active-player>span{padding-right:52px}
+.detective-active-player small{color:#83f0e5}
+.detective-active-player strong{font-size:16px}
+.detective-active-player em{color:#c0d7d5;font-weight:700}
+.detective-active-pin{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  padding:7px 9px;border:1px solid #83f0e5;border-radius:8px;
+  background:#087f79;color:#fff;font:900 10px "DM Sans";letter-spacing:1px;
+  box-shadow:0 0 12px #55e6d955;
+}
+@media(max-width:620px){
+  .detective-path-tile{width:clamp(38px,10.5vw,45px);height:clamp(38px,10.5vw,45px)}
+  .detective-path-avatar.is-active{width:clamp(48px,14vw,58px);height:clamp(62px,18vw,72px)}
+  .detective-path-avatar.is-other{width:20px;height:25px}
+  .detective-room-token.is-active{width:34px;height:42px}
+  .detective-room-tokens{max-width:82%;gap:2px}
+  .detective-active-player>.detective-character-art{width:68px;height:78px}
+  .detective-active-player strong{font-size:14px}
+}
