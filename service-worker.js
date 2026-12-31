@@ -1,4 +1,4 @@
-const CACHE_NAME = "party-hub-v0.12.0";
+const CACHE_NAME = "party-hub-v0.12.1";
 const PRECACHE = [
   "./",
   "./index.html",

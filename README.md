@@ -2,6 +2,14 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
+## Versão 0.12.1 — chamada noturna no Lobisomem
+
+- Refeito o turno noturno do Lobisomem para jogar com o celular no centro da roda, mantendo os demais de olhos fechados.
+- Adicionado sinal sonoro de chamada em volume elevado, teste de áudio na configuração e aviso diferente para o amanhecer.
+- Contagem inicial configurável de 3, 5 ou 7 segundos e intervalo de 3 segundos entre papéis para recolocar o aparelho no centro.
+- As escolhas de lobisomens e médico são confirmadas em privado; a vidente vê o resultado em uma tela privada. O celular tenta manter a tela ativa durante a noite.
+- Atualizados o guia de regras e os testes de navegador.
+
 ## Versão 0.12.0 — sorte, dados e jogos de traição
 
 - Stop agora soma bônus de velocidade de 0 a 10 pontos por rodada, calculado pelo tempo real e pela proporção de respostas válidas; folhas encerradas pelo cronômetro recebem zero de bônus.

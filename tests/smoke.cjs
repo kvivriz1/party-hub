@@ -412,16 +412,35 @@ async function testResistance(page) {
 
 async function testWerewolf(page) {
   await page.locator('[data-game="werewolf"]').click();
+  await page.locator('[data-wolf-action="test-sound"]').click();
+  assert.match(await page.locator("#wolf-sound-note").textContent(), /sinal de chamada/i);
   await addPlayers(page, "#wolf-player-name", ["Bia", "Caio", "Duda", "Enzo", "Fê"]);
+  await page.locator("#wolf-prep-seconds").selectOption("3");
   await page.locator('[data-wolf-action="start"]').click();
   for (let i = 0; i < 5; i += 1) await page.locator('[data-wolf-action="next-role"]').click();
-  while (await page.locator('#werewolf-game-overlay [data-wolf-action="wolf-target"]').count()) {
-    await page.locator('#werewolf-game-overlay [data-wolf-action="wolf-target"]').first().click();
-  }
-  await page.locator('#werewolf-game-overlay [data-wolf-action="doctor-target"]').first().click();
-  await page.locator('#werewolf-game-overlay [data-wolf-action="seer-target"]').first().click();
-  await page.locator('[data-wolf-action="continue-night"]').click();
-  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1);
+  assert.equal(await page.locator('[data-wolf-action="begin-night"]').count(), 1, "Werewolf should show a clear phone-placement briefing before night");
+  await page.locator('[data-wolf-action="begin-night"]').click();
+  await page.locator('[data-wolf-action="open-night-action"]').waitFor({ state: "visible", timeout: 5000 });
+  assert.equal(await page.locator('[data-wolf-action="night-target"]').count(), 0, "Night targets stay hidden until the called role picks up the phone");
+  await page.locator('[data-wolf-action="open-night-action"]').click();
+  await page.locator('[data-wolf-action="night-target"]').first().click();
+  await page.locator('[data-wolf-action="confirm-night-action"]').click();
+
+  await page.locator('[data-wolf-action="open-night-action"]').waitFor({ state: "visible", timeout: 5000 });
+  assert.match(await page.locator("#werewolf-game-overlay").textContent(), /Médico, acorde/i);
+  await page.locator('[data-wolf-action="open-night-action"]').click();
+  await page.locator('[data-wolf-action="night-target"]').first().click();
+  await page.locator('[data-wolf-action="confirm-night-action"]').click();
+
+  await page.locator('[data-wolf-action="open-night-action"]').waitFor({ state: "visible", timeout: 5000 });
+  assert.match(await page.locator("#werewolf-game-overlay").textContent(), /Vidente, acorde/i);
+  await page.locator('[data-wolf-action="open-night-action"]').click();
+  await page.locator('[data-wolf-action="night-target"]').first().click();
+  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1, "The seer should see a private investigation result");
+  await page.locator('[data-wolf-action="finish-seer-action"]').click();
+
+  await page.locator('[data-wolf-action="day-start"]').waitFor({ state: "visible", timeout: 5000 });
+  assert.match(await page.locator("#werewolf-game-overlay").textContent(), /Todos podem abrir os olhos/i);
   await page.locator('[data-wolf-action="day-start"]').click();
   while (await page.locator('#werewolf-game-overlay [data-wolf-action="day-vote"]').count()) {
     await page.locator('#werewolf-game-overlay [data-wolf-action="day-vote"]').first().click();
