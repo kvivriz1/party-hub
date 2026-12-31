@@ -2,6 +2,11 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
+## Versão 0.12.2 — entrega do novo fluxo noturno
+
+- Corrigido o vínculo dos botões de seleção de alvo na noite; cada ação agora encaminha explicitamente para a confirmação privada correspondente.
+- Atualizados o identificador do cache offline e o número da versão para garantir que celulares com a versão anterior recebam o novo script.
+
 ## Versão 0.12.1 — chamada noturna no Lobisomem
 
 - Refeito o turno noturno do Lobisomem para jogar com o celular no centro da roda, mantendo os demais de olhos fechados.
