@@ -88,6 +88,7 @@
     if (wheelElement) wheelElement.style.transform = "rotate(" + (1080 + 360 - (index * 45 + 22.5)) + "deg)";
     UI.sound("reveal");
     setTimeout(() => {
+      if (state.match !== m) return;
       m.scores[currentPlayer()] = Math.max(0, m.scores[currentPlayer()] + m.lastOutcome.points);
       m.spinning = false;
       renderResult();

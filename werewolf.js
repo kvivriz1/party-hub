@@ -2,7 +2,7 @@
   "use strict";
   const UI = window.partyHubGameUI;
   if (!UI) return;
-  const ROLE_NAMES = { wolf: "LOBISOMEM", seer: "VIDENTE", doctor: "MÉDICO", villager: "VILAREJO" };
+  const ROLE_NAMES = { wolf: "LOBISOMEM", seer: "VIDENTE", doctor: "MÉDICO", villager: "MORADOR" };
   const ROLE_DESCRIPTIONS = {
     wolf: "Você faz parte do grupo secreto de lobisomens. Durante a noite, escolha uma vítima junto dos outros lobisomens.",
     seer: "Uma vez por noite, investigue uma pessoa e descubra em segredo se ela é lobisomem ou não.",
