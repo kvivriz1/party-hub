@@ -165,6 +165,8 @@ async function testDetectivePawn(page) {
   try {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".game-card").count(), 7, "Home should list seven games");
+    const firstCardBox = await page.locator(".game-card").first().boundingBox();
+    assert.ok(firstCardBox && firstCardBox.width >= 145, "Mobile game cards should be wide enough to read");
     const manifestResponse = await page.request.get("http://127.0.0.1:4173/manifest.webmanifest");
     assert.equal(manifestResponse.status(), 200, "PWA manifest should be served");
     const manifest = await manifestResponse.json();
