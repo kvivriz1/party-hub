@@ -20,6 +20,7 @@
   <script src="./mime.js" defer></script>
   <script src="./stop.js" defer></script>
   <script src="./whoami.js" defer></script>
+  <script src="./battleship.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -114,6 +115,13 @@
           <div class="game-info"><h3>Quem Sou Eu?</h3><p>O grupo vê a palavra. Você não! Descubra quem está na sua testa antes do tempo acabar.</p></div>
           <button class="game-action" data-game="whoami">Escolher jogo <span>↗</span></button>
         </article>
+
+        <article class="game-card card-battleship">
+          <div class="card-top"><span class="game-icon">⚓</span><span class="game-tag">TABULEIRO & ESTRATÉGIA</span></div>
+          <div class="card-illustration battleship-art" aria-hidden="true"><span>▰</span><i>⌁</i><b>✦</b></div>
+          <div class="game-info"><h3>Batalha Naval</h3><p>Esconda sua frota, escolha as coordenadas e descubra onde o adversário está.</p></div>
+          <button class="game-action" data-game="battleship">Escolher jogo <span>↗</span></button>
+        </article>
       </div>
     </section>
 
@@ -123,7 +131,7 @@
       <div class="how-steps"><span><b>01</b> Escolha</span><span><b>02</b> Configure</span><span><b>03</b> Passe o celular</span></div>
     </section>
 
-    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.9.0</span></footer>
+    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.10.0</span></footer>
   </main>
 
   <section id="rules-screen" class="sub-screen hidden" aria-labelledby="rules-title">
@@ -141,6 +149,7 @@
         <button type="button" class="rules-tab" id="rule-tab-mime" role="tab" aria-selected="false" aria-controls="rule-panel-mime" data-rule-tab="mime">✳ Mímica</button>
         <button type="button" class="rules-tab" id="rule-tab-stop" role="tab" aria-selected="false" aria-controls="rule-panel-stop" data-rule-tab="stop">✎ Stop!</button>
         <button type="button" class="rules-tab" id="rule-tab-whoami" role="tab" aria-selected="false" aria-controls="rule-panel-whoami" data-rule-tab="whoami">? Quem Sou Eu?</button>
+        <button type="button" class="rules-tab" id="rule-tab-battleship" role="tab" aria-selected="false" aria-controls="rule-panel-battleship" data-rule-tab="battleship">⚓ Batalha Naval</button>
       </div>
 
       <article class="rules-panel" id="rule-panel-impostor" role="tabpanel" aria-labelledby="rule-tab-impostor" data-rule-panel="impostor">
@@ -196,6 +205,15 @@
         <section class="rules-block"><h3>Como funciona</h3><ol><li>Na sua vez, segure o celular com a tela virada para o grupo, sem olhar para ela.</li><li>O grupo dá pistas, faz mímica ou descreve a palavra. Não pode falar o nome, soletrar, traduzir ou dizer a primeira letra.</li><li>Quando a pessoa adivinhar, alguém do grupo toca em “Acertei!”. Cada acerto vale 1 ponto.</li><li>Se a palavra estiver difícil, toque em “Pular”. A próxima aparece sem pontuar.</li><li>O turno termina quando o tempo acaba ou a pessoa decide encerrar.</li></ol></section>
         <section class="rules-block"><h3>Como vencer</h3><p>Depois que todos tiverem sua vez, vence quem acertou mais palavras. Empates na primeira posição compartilham a vitória.</p></section>
         <p class="rules-note">A tela fica virada para as outras pessoas. A pessoa que está adivinhando não deve espiar a palavra.</p>
+      </article>
+
+      <article class="rules-panel hidden" id="rule-panel-battleship" role="tabpanel" aria-labelledby="rule-tab-battleship" data-rule-panel="battleship">
+        <div class="rules-panel-heading"><span>⚓</span><div><p class="eyebrow">TABULEIRO & ESTRATÉGIA</p><h2>Batalha Naval</h2><p>Comande uma frota secreta e descubra as coordenadas dos navios adversários.</p></div></div>
+        <section class="rules-block"><h3>Objetivo e frota</h3><p>Dois jogadores disputam em oceanos separados. Cada frota tem uma Fragata (3 casas), um Submarino (2 casas) e um Patrulha (2 casas). A grade tem 7 colunas (A–G) e 7 linhas (1–7).</p></section>
+        <section class="rules-block"><h3>Preparação</h3><ol><li>Cadastre dois comandantes.</li><li>O jogo sorteia uma frota para cada jogador, sem sobrepor navios.</li><li>Cada pessoa vê seu próprio mapa em segredo e pode sortear outra distribuição antes de confirmar.</li><li>Quando os dois confirmarem suas posições, começa a batalha.</li></ol></section>
+        <section class="rules-block"><h3>Como funciona</h3><ol><li>O celular passa para a pessoa da vez.</li><li>Ela escolhe uma coordenada no oceano adversário, sem ver onde os navios estão.</li><li>O jogo informa se foi água, acerto ou navio afundado.</li><li>Depois do disparo, o aparelho passa para o outro comandante. Cada coordenada só pode ser atacada uma vez por jogador.</li><li>O botão “Ver meu mapa (privado)” revela sua frota e os danos recebidos; não mostre essa tela ao adversário.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>Vence quem atingir todas as sete casas da frota adversária primeiro.</p></section>
+        <p class="rules-note">Adaptação para celular compartilhado: as posições são sorteadas individualmente e mostradas em uma etapa privada antes da partida. Não existe comunicação online entre aparelhos.</p>
       </article>
     </div>
   </section>
