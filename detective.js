@@ -553,6 +553,7 @@
       '<label class="field-label detective-field-gap" for="detective-suggest-weapon">Arma</label><select class="settings-select" id="detective-suggest-weapon">' + weaponOptions + "</select>" +
       '<p class="game-footnote">Seu palpite move o peão do suspeito e a arma escolhidos para esta sala. Depois, os outros jogadores tentam mostrar uma carta que refute a hipótese.</p>' +
       '<button class="primary-button full-button" data-detective-action="suggest-confirm">Fazer sugestão <span>→</span></button>' +
+      '<button class="secondary-button full-button" data-detective-action="skip-suggestion">Pular sugestão e encerrar o turno</button>' +
       '<button class="vote-skip" data-detective-action="accuse-open">Em vez disso, fazer acusação final</button>'
     );
   }
@@ -769,6 +770,7 @@
     else if (action === "end-move") endMovement();
     else if (action === "suggest-open") renderSuggestion();
     else if (action === "suggest-confirm") confirmSuggestion();
+    else if (action === "skip-suggestion") advanceTurn();
     else if (action === "disproof-open") renderDisproofChoice();
     else if (action === "disproof-confirm") {
       const selected = $('input[name="detective-disproof-card"]:checked', overlay);
