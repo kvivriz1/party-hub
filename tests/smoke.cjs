@@ -109,13 +109,13 @@ async function testBattleship(page) {
   await page.locator('[data-naval-action="ready-turn"]').click();
   assert.equal(await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]").count(), 49, "Target ocean should contain 49 coordinates");
   await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
-  assert.equal(await page.locator(".result-hero").count(), 1, "First shot should produce a result");
+  assert.equal(await page.locator("#battleship-game-overlay .result-hero").count(), 1, "First shot should produce a result");
   await page.locator('[data-naval-action="next-turn"]').click();
 
   await page.locator('[data-naval-action="ready-turn"]').click();
   assert.equal(await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]").count(), 49, "Second player should receive a separate target ocean");
   await page.locator(".naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
-  assert.equal(await page.locator(".result-hero").count(), 1, "Second shot should produce a result");
+  assert.equal(await page.locator("#battleship-game-overlay .result-hero").count(), 1, "Second shot should produce a result");
   await page.locator('[data-naval-action="home"]').click();
 }
 
