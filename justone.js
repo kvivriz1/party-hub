@@ -64,7 +64,7 @@
     clueHandoff();
   }
   function clueHandoff(){
-    const m=state.match,writer=m.players[m.clueIndex];
+    const m=state.match,writer=m.players[m.clueGivers[m.clueIndex]];
     show('<div class="game-progress"><span>JUST ONE · RODADA '+(m.round+1)+' / '+m.rounds+'</span><b>PISTA PRIVADA</b></div>'+
       '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1>'+UI.escape(writer)+'.</h1><p>Você vai escrever uma pista. Não mostre a palavra nem sua resposta aos outros.</p></div>'+
       '<button class="primary-button full-button" data-just-action="see-word">Ver palavra secreta <span>◉</span></button>');
@@ -88,7 +88,8 @@
     if(UI.normalize(clue)===UI.normalize(m.word)||UI.normalize(m.word).includes(UI.normalize(clue))){
       input.setCustomValidity("Essa pista revela parte da palavra secreta.");input.reportValidity();return;
     }
-    m.clues.push({playerIndex:m.clueIndex,text:clue,valid:true});m.clueIndex++;nextCluePlayer();
+    m.clues.push({playerIndex:m.clueGivers[m.clueIndex],text:clue,valid:true});m.clueIndex++;
+    if(m.clueIndex>=m.clueGivers.length)revealClues();else clueHandoff();
   }
   function revealClues(){
     const m=state.match,groups=new Map();
