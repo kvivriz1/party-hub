@@ -555,6 +555,9 @@
     const m = state.match;
     const position = currentPawn().position;
     const neighbors = getNeighbors(position).filter((nodeId) => canStepTo(nodeId));
+    if (m.movement.remaining <= 0) {
+      return '<div class="detective-move-controls"><p class="detective-controls-title">MOVIMENTO CONCLUÍDO</p><p class="detective-blocked-message">Você usou todos os passos do dado.</p></div>';
+    }
     if (roomById[position]) {
       const exit = neighbors[0];
       return '<div class="detective-move-controls"><p class="detective-controls-title">SAÍDA DA SALA</p>' +
@@ -577,7 +580,7 @@
     });
     const dpad = ["up", "left", "down", "right"].map((direction) => {
       const target = options[direction];
-      return '<button type="button" class="detective-direction-button" data-step="' + (target || "") + '"' +
+      return '<button type="button" class="detective-direction-button dir-' + direction + '" data-step="' + (target || "") + '"' +
         (target ? "" : " disabled") + ' aria-label="' + labels[direction] + '">' +
         '<strong>' + arrows[direction] + '</strong><small>' + labels[direction] + '</small></button>';
     }).join("");
@@ -602,7 +605,7 @@
     show(
       '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
-      '<div class="detective-move-counter"><span>PASSOS RESTANTES</span><strong>' + remaining + "</strong><small>" + escapeHTML(roomName(currentPos)) + "</small></div>" +
+      '<div class="detective-move-counter"><span>VOCÊ TIROU NO DADO</span><strong>' + move.roll + '</strong><small>' + remaining + ' passos restantes · ' + escapeHTML(roomName(currentPos)) + "</small></div>" +
       renderMap() +
       renderMovementControls() +
       (move.history.length ? '<button class="secondary-button full-button detective-undo" data-detective-action="undo-step">↶ Desfazer último passo</button>' : "") +
