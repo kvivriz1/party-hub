@@ -123,7 +123,7 @@
       '<div class="result-hero '+(correct?"result-group":"result-draw")+'"><p class="eyebrow">'+(correct?"ACERTO COLETIVO":"RODADA PERDIDA")+'</p><div class="result-symbol">'+(correct?"✦":"✕")+'</div>'+
       '<h1>'+UI.escape(message)+'</h1><p>A palavra era <strong>'+UI.escape(m.word)+'</strong>.</p></div>'+
       '<div class="just-score-strip"><span>ACERTOS DO GRUPO</span><b>'+m.scores+' / '+m.rounds+'</b></div>'+
-      '<button class="primary-button full-button" data-just-action="next">'+(m.round+1<m.rounds?"Próxima palavra":"Ver resultado final")+' <span>→</span></button>');
+      '<button class="primary-button full-button" data-just-action="next">'+(m.round+1<m.rounds?"Próxima palavra":"Ver resultado final")+' <span>→</span></button><button class="secondary-button full-button" data-just-action="home">Voltar aos jogos</button>');
   }
   function finish(){
     const m=state.match,perfect=m.scores===m.rounds;
