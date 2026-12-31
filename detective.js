@@ -761,7 +761,8 @@
     else if (action === "accuse-open") renderAccusation();
     else if (action === "accuse-confirm") confirmAccusation();
     else if (action === "cancel-accuse") {
-      if (m.movement) renderMovement();
+      if (roomById[currentPawn().position]) renderSuggestion();
+      else if (m.movement) renderMovement();
       else renderTurnStart();
     }
     else if (action === "next-turn") advanceTurn();
