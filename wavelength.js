@@ -89,10 +89,10 @@
       '<button class="primary-button full-button" data-wave-action="next">'+(m.round+1<m.total?"Próxima equipe":"Ver resultado final")+' <span>→</span></button><button class="secondary-button full-button" data-wave-action="home">Voltar aos jogos</button>');
   }
   function finish(){
-    const m=state.match,highest=Math.max(...m.scores),winners=m.scores.map((score,index)=>score===highest?index:-1).filter(x=>x>=0);
+    const m=state.match,highest=Math.max(...m.scores),winners=highest>0?m.scores.map((score,index)=>score===highest?index:-1).filter(x=>x>=0):[];
     winners.forEach(team=>UI.award(m.teams[team].map(player=>player.name)));
     show('<div class="game-progress"><span>WAVELENGTH · FIM DE JOGO</span><b>PLACAR</b></div>'+
-      '<div class="result-hero result-group"><p class="eyebrow">VENCEDOR'+(winners.length>1?"ES":"")+'</p><div class="result-symbol">◉</div><h1>'+winners.map(t=>t===0?"Equipe Azul":"Equipe Laranja").join(" / ")+'</h1><p>'+highest+' pontos</p></div>'+
+      '<div class="result-hero '+(winners.length?"result-group":"result-draw")+'"><p class="eyebrow">'+(winners.length?"VENCEDOR"+(winners.length>1?"ES":""):"SEM PONTOS")+'</p><div class="result-symbol">◉</div><h1>'+(winners.length?winners.map(t=>t===0?"Equipe Azul":"Equipe Laranja").join(" / "):"Nenhuma equipe pontuou.")+'</h1><p>'+highest+' pontos</p></div>'+
       '<div class="wave-score-strip"><span>AZUL <b>'+m.scores[0]+'</b></span><span>LARANJA <b>'+m.scores[1]+'</b></span></div>'+
       '<button class="primary-button full-button" data-wave-action="rematch">Outra partida <span>↻</span></button><button class="secondary-button full-button" data-wave-action="home">Voltar aos jogos</button>');
   }
