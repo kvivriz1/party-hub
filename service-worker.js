@@ -5,6 +5,8 @@ const PRECACHE = [
   "./styles.css",
   "./app.js",
   "./sound.js",
+  "./pwa.js",
+  "./service-worker.js",
   "./impostor.js",
   "./sync.js",
   "./detective.js",
