@@ -2,42 +2,48 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.4.0 — eventos surpresa e temas expandidos
+## Versão 0.5.0 — quatro jogos jogáveis
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
 - Temas: variada, comida, animais, lugares, objetos, personagens, profissões, tecnologia, transportes, esportes, filmes e séries, jogos, música, natureza, marcas, roupas, escola ou lista personalizada.
-- Sorteio aleatório da palavra secreta e dos papéis.
-- Configuração de um ou mais impostores.
-- Opção para os impostores saberem ou não quem são seus aliados.
-- Quando os impostores não se conhecem, o grupo precisa eliminar todos.
-- Quando os impostores se conhecem, eles vencem quando sua quantidade alcança a de jogadores normais restantes.
-- Revelação privada dos papéis, com passagem do celular.
-- Dicas e votação em cada rodada, apenas entre jogadores ainda ativos.
-- A dica não pode ser a palavra secreta nem o tema/categoria escolhido antes da rodada.
-- Opção de pular voto (abstenção).
-- Se as abstenções superarem os votos recebidos pelo mais votado, ninguém é eliminado. Empate também não elimina.
-- Jogadores eliminados não participam das rodadas seguintes.
-- Histórico de rodadas, resultado final e ranking temporário da visita.
+- O impostor não recebe a categoria: recebe uma palavra associada à palavra secreta.
+- Na lista personalizada, cada entrada usa o formato `Palavra=Associação`.
+- Configuração de um ou mais impostores e opção para eles conhecerem ou não seus aliados.
+- Partida por rodadas: dicas, votação secreta, abstenção, eliminações e condições de vitória.
+- Eventos surpresa secretos: todos impostores, sem associação, palavra diferente ou impostor extra.
+- Histórico de rodadas e pontuação temporária.
 
-### Eventos surpresa
-Com eventos ativados, há 30% de chance por partida de um modificador secreto. O jogo aplica o efeito sem anunciar o evento:
-- Todos são impostores: ninguém recebe a palavra; todos improvisam dicas e o mais votado perde a rodada especial.
-- Impostores sem categoria: impostores não recebem a pista da categoria.
-- Palavra diferente: um participante que não é impostor recebe uma palavra alternativa da mesma categoria.
-- Impostor extra: um impostor adicional é incluído na distribuição, respeitando a condição de vitória por paridade quando os aliados se conhecem.
+### Sincronia
+- De 3 a 20 participantes e partidas de 3, 5 ou 7 rodadas.
+- Cada rodada sorteia uma pergunta comum.
+- Cada participante registra uma resposta privada no celular compartilhado.
+- As respostas são reveladas ao final da rodada.
+- Respostas idênticas dão 1 ponto a cada pessoa do grupo sincronizado.
+- Placar final e ranking temporário da visita.
 
-Os eventos podem ser desativados na configuração. Para lista personalizada, são necessárias ao menos duas palavras quando os eventos estão ativados.
+### Detetive
+- De 3 a 20 investigadores.
+- Um caso é sorteado automaticamente.
+- Cada caso traz história, suspeitos, depoimentos e evidências.
+- O grupo discute as pistas e cada participante registra uma acusação secreta.
+- Abstenções, empates e contagem de votos são tratados automaticamente.
+- O resultado revela o culpado e a explicação das evidências.
+- Resolver o caso concede uma vitória a todos os investigadores.
 
-### Outros modos
-- Sincronia, Detetive e Mímica ainda estão na etapa de estrutura inicial. As regras completas serão adicionadas individualmente.
+### Mímica
+- De 3 a 20 participantes.
+- Temas variados e tempo configurável de 45, 60 ou 90 segundos por pessoa.
+- A palavra aparece somente para o participante que vai atuar.
+- Depois, a tela mostra apenas o cronômetro para o grupo.
+- O grupo marca quando acertar; também é possível pular a palavra.
+- Placar por participante e ranking temporário da visita.
 
 ## Privacidade e dados
 - Sem cadastro, login ou backend.
 - Nomes e pontuação ficam somente na memória da página.
 - Recarregar a página reinicia a visita e o ranking.
-- A palavra e os papéis são mostrados individualmente durante a etapa de revelação. Cada participante deve tocar em revelar somente quando estiver sozinho com a tela.
-- O evento surpresa não é anunciado na abertura da partida; seus efeitos podem ser percebidos durante a distribuição de papéis e a rodada.
+- O celular é compartilhado: cada jogador deve visualizar suas informações privadas somente quando estiver sozinho com a tela.
 
 ## Executar
 Abra `index.html` em um navegador. O projeto não exige dependências nem etapa de build.
@@ -49,8 +55,11 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 4. Salve e aguarde a publicação.
 
 ## Arquivos
-- `index.html` — estrutura da aplicação e carregamento dos módulos.
+- `index.html` — estrutura da aplicação e carregamento dos modos.
 - `styles.css` — identidade visual e responsividade.
-- `app.js` — fluxo geral dos jogos e sala.
-- `impostor.js` — lógica do jogo Impostor, temas e eventos surpresa.
+- `app.js` — fluxo geral e telas-base.
+- `impostor.js` — lógica do Impostor e associações semânticas.
+- `sync.js` — lógica de Sincronia.
+- `detective.js` — casos, pistas e votação do Detetive.
+- `mime.js` — palavras, cronômetro e pontuação da Mímica.
 - `README.md` — documentação do projeto.
