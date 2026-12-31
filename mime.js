@@ -46,7 +46,7 @@
       document.body.append(overlay);
     }
     ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#impostor-overlay",
-      "#sync-game-overlay", "#detective-game-overlay"].forEach((selector) => {
+      "#sync-game-overlay", "#detective-game-overlay", "#stop-game-overlay", "#whoami-game-overlay", "#battleship-game-overlay"].forEach((selector) => {
       const el = $(selector);
       if (el) el.classList.add("hidden");
     });
@@ -66,7 +66,7 @@
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
     ["#setup-screen", "#lobby-screen", "#ranking-screen", "#impostor-overlay",
-      "#sync-game-overlay", "#detective-game-overlay"].forEach((selector) => {
+      "#sync-game-overlay", "#detective-game-overlay", "#stop-game-overlay", "#whoami-game-overlay", "#battleship-game-overlay"].forEach((selector) => {
       const el = $(selector);
       if (el) el.classList.add("hidden");
     });
