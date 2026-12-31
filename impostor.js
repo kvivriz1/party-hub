@@ -87,7 +87,7 @@
       overlay.setAttribute("aria-live", "polite");
       document.body.append(overlay);
     }
-    ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen"].forEach((selector) => {
+    ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#battleship-game-overlay"].forEach((selector) => {
       const element = $(selector);
       if (element) element.classList.add("hidden");
     });
@@ -107,7 +107,7 @@
     state.match = null;
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
-    ["#setup-screen", "#lobby-screen", "#ranking-screen"].forEach((selector) => {
+    ["#setup-screen", "#lobby-screen", "#ranking-screen", "#battleship-game-overlay"].forEach((selector) => {
       const element = $(selector);
       if (element) element.classList.add("hidden");
     });
