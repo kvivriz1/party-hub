@@ -92,6 +92,33 @@ async function testWhoAmI(page) {
   await page.locator('[data-who-action="home"]').click();
 }
 
+
+async function testBattleship(page) {
+  await page.locator('[data-game="battleship"]').click();
+  await addPlayers(page, "#naval-player-name", ["Iris", "João"]);
+  await page.locator('[data-naval-action="start"]').click();
+
+  await page.locator('[data-naval-action="see-fleet"]').click();
+  assert.equal(await page.locator(".naval-private-grid .naval-cell.has-ship").count(), 7, "First player fleet should contain seven ship cells");
+  await page.locator('[data-naval-action="confirm-fleet"]').click();
+
+  await page.locator('[data-naval-action="see-fleet"]').click();
+  assert.equal(await page.locator(".naval-private-grid .naval-cell.has-ship").count(), 7, "Second player fleet should contain seven ship cells");
+  await page.locator('[data-naval-action="confirm-fleet"]').click();
+
+  await page.locator('[data-naval-action="ready-turn"]').click();
+  assert.equal(await page.locator(".naval-target-grid [data-naval-cell]").count(), 49, "Target ocean should contain 49 coordinates");
+  await page.locator(".naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
+  assert.equal(await page.locator(".result-hero").count(), 1, "First shot should produce a result");
+  await page.locator('[data-naval-action="next-turn"]').click();
+
+  await page.locator('[data-naval-action="ready-turn"]').click();
+  assert.equal(await page.locator(".naval-target-grid [data-naval-cell]").count(), 49, "Second player should receive a separate target ocean");
+  await page.locator(".naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
+  assert.equal(await page.locator(".result-hero").count(), 1, "Second shot should produce a result");
+  await page.locator('[data-naval-action="home"]').click();
+}
+
 async function testDetectivePawn(page) {
   await page.locator('[data-game="detective"]').click();
   await addPlayers(page, "#detective-player-name", ["Eva", "Felipe", "Gabi"]);
@@ -127,7 +154,7 @@ async function testDetectivePawn(page) {
 
   try {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".game-card").count(), 6, "Home should list six games");
+    assert.equal(await page.locator(".game-card").count(), 7, "Home should list seven games");
     const manifestResponse = await page.request.get("http://127.0.0.1:4173/manifest.webmanifest");
     assert.equal(manifestResponse.status(), 200, "PWA manifest should be served");
     const manifest = await manifestResponse.json();
@@ -142,11 +169,12 @@ async function testDetectivePawn(page) {
     ]);
     assert.equal(workerReady, true, "Offline service worker should install and activate");
     await page.locator("#rules-open").click();
-    assert.equal(await page.locator('[data-rule-tab]').count(), 6, "Rules should list six game tabs");
+    assert.equal(await page.locator('[data-rule-tab]').count(), 7, "Rules should list seven game tabs");
     await page.locator("#rules-back").click();
 
     await testStop(page);
     await testWhoAmI(page);
+    await testBattleship(page);
     await testDetectivePawn(page);
 
     assert.deepEqual(errors, [], "No uncaught browser exceptions should occur");
