@@ -52,6 +52,7 @@
   }
 
   function show(html) {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays("stop-game-overlay");
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "stop-game-overlay";
@@ -89,6 +90,7 @@
   }
 
   function home() {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays();
     stopTimer();
     state.match = null;
     state.players = [];
