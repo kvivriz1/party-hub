@@ -641,24 +641,6 @@
     );
   }
 
-  function renderRanking() {
-    const scores = window.partyHubVisitWins || {};
-    const entries = Object.entries(scores).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
-    const root = $(".setup-panel", $("#ranking-screen"));
-    if (!root) return;
-    root.innerHTML = entries.length
-      ? '<div class="visit-ranking"><div class="ranking-list">' + entries.map((entry, index) =>
-          '<div class="ranking-row"><span class="ranking-position">' + (index + 1) + '</span><strong>' + escapeHTML(entry[0]) + '</strong><b>' + entry[1] + (entry[1] === 1 ? ' vitória' : ' vitórias') + '</b></div>'
-        ).join("") + '</div><p class="ranking-disclaimer">Placar temporário: ao recarregar a página, o ranking reinicia.</p></div>'
-      : '<div class="empty-ranking"><span>♛</span><strong>Nenhuma vitória por enquanto.</strong><p>As vitórias do Impostor aparecerão aqui durante esta visita.</p></div>';
-    $("#app").classList.add("hidden");
-    if (overlay) overlay.classList.add("hidden");
-    ["#setup-screen", "#lobby-screen"].forEach((selector) => $(selector).classList.add("hidden"));
-    $("#ranking-screen").classList.remove("hidden");
-    $("#ranking-open").classList.remove("hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
   function handleAction(event) {
     const action = event.currentTarget.dataset.impAction;
     const m = state.match;
