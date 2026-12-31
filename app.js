@@ -31,7 +31,7 @@
   };
 
   const $ = (selector) => document.querySelector(selector);
-  const screens = ["#home-screen", "#setup-screen", "#lobby-screen", "#ranking-screen"];
+  const screens = ["#home-screen", "#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen"];
 
   function showScreen(screen) {
     screens.forEach((selector) => {
@@ -147,6 +147,22 @@
   });
   $("#ranking-open").addEventListener("click", () => showScreen("#ranking-screen"));
   $("#ranking-back").addEventListener("click", () => showScreen("#home-screen"));
+  $("#rules-open").addEventListener("click", () => showScreen("#rules-screen"));
+  $("#rules-back").addEventListener("click", () => showScreen("#home-screen"));
+
+  document.querySelectorAll("[data-rule-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.ruleTab;
+      document.querySelectorAll("[data-rule-tab]").forEach((button) => {
+        const active = button.dataset.ruleTab === selected;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      document.querySelectorAll("[data-rule-panel]").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.rulePanel !== selected);
+      });
+    });
+  });
 
   // All player names and visit scores deliberately live only in memory.
   // Reloading the page starts a fresh visit; no account or backend is used.
