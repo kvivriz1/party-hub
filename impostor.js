@@ -9,16 +9,23 @@
     personagens: ["Batman", "Homem-Aranha", "Shrek", "Mario", "Goku", "Darth Vader", "Harry Potter", "Barbie", "Homer Simpson", "Bob Esponja", "Mickey", "Naruto", "Elsa", "Coringa", "Pikachu"],
     profissões: ["Bombeiro", "Chef de cozinha", "Detetive", "Astronauta", "Professor", "Piloto", "Veterinário", "Mágico", "Programador", "Mecânico", "Jornalista", "Arquiteto", "Enfermeiro", "Fotógrafo", "Padeiro"]
   };
+
   const categoryNames = {
     all: "Variada", comida: "Comida", animais: "Animais", lugares: "Lugares",
     objetos: "Objetos", personagens: "Personagens", profissões: "Profissões", custom: "Personalizada"
   };
+
   const state = {
-    players: [], category: "all", customWords: "", impostorCount: 1,
-    match: null, phase: "setup"
+    players: [],
+    category: "all",
+    customWords: "",
+    impostorCount: 1,
+    knowTeammates: false,
+    match: null
   };
+
   const $ = (selector, root = document) => root.querySelector(selector);
-  let overlay;
+  let overlay = null;
 
   function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
@@ -35,7 +42,7 @@
     return result;
   }
 
-  function showOverlay(html, inGame = false) {
+  function showOverlay(html) {
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "impostor-overlay";
@@ -43,11 +50,14 @@
       overlay.setAttribute("aria-live", "polite");
       document.body.append(overlay);
     }
-    document.querySelectorAll("#app, #setup-screen, #lobby-screen, #ranking-screen").forEach((el) => el.classList.add("hidden"));
+    ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen"].forEach((selector) => {
+      const element = $(selector);
+      if (element) element.classList.add("hidden");
+    });
     overlay.classList.remove("hidden");
     overlay.innerHTML = '<div class="sub-screen-inner impostor-stage">' + html + '</div>';
     const rankingButton = $("#ranking-open");
-    if (rankingButton) rankingButton.classList.toggle("hidden", inGame);
+    if (rankingButton) rankingButton.classList.add("hidden");
     overlay.querySelectorAll("[data-imp-action]").forEach((button) => {
       button.addEventListener("click", handleAction);
     });
@@ -58,7 +68,10 @@
     state.match = null;
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
-    document.querySelectorAll("#setup-screen, #lobby-screen, #ranking-screen").forEach((el) => el.classList.add("hidden"));
+    ["#setup-screen", "#lobby-screen", "#ranking-screen"].forEach((selector) => {
+      const element = $(selector);
+      if (element) element.classList.add("hidden");
+    });
     $("#app").classList.remove("hidden");
     $("#ranking-open").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -67,10 +80,13 @@
   function updateImpostorCountOptions() {
     const select = $("#imp-amount", overlay);
     if (!select) return;
-    const max = Math.max(1, Math.min(4, Math.floor((state.players.length - 1) / 2)));
-    const selected = Math.min(state.impostorCount, max);
+    const playerLimit = Math.max(1, state.players.length - 1);
+    const maximum = state.knowTeammates
+      ? Math.max(1, Math.floor((state.players.length - 1) / 2))
+      : Math.min(4, playerLimit);
+    const selected = Math.min(state.impostorCount, maximum);
     select.innerHTML = "";
-    for (let amount = 1; amount <= max; amount += 1) {
+    for (let amount = 1; amount <= maximum; amount += 1) {
       const option = document.createElement("option");
       option.value = String(amount);
       option.textContent = amount === 1 ? "1 impostor" : amount + " impostores";
@@ -90,7 +106,9 @@
           '<select class="settings-select" id="imp-category"><option value="all">Todas as categorias</option><option value="comida">Comida</option><option value="animais">Animais</option><option value="lugares">Lugares</option><option value="objetos">Objetos</option><option value="personagens">Personagens</option><option value="profissões">Profissões</option><option value="custom">Lista personalizada</option></select>' +
           '<div id="imp-custom-wrap" class="custom-words-wrap hidden"><label class="field-label" for="imp-custom">Suas palavras</label><textarea id="imp-custom" class="settings-textarea" rows="3" placeholder="Ex.: Minecraft, praia, bicicleta...&#10;Separe por vírgula ou linha."></textarea><small>Adicione pelo menos uma palavra. O jogo sorteará uma delas.</small></div>' +
           '<label class="field-label impostor-count-label" for="imp-amount">Quantidade de impostores</label><select class="settings-select" id="imp-amount"><option value="1">1 impostor</option></select>' +
-          '<p class="settings-hint">Sempre haverá pelo menos uma pessoa que conhece a palavra.</p>' +
+          '<label class="field-label teammate-label" for="imp-know">Os impostores sabem quem são os outros?</label>' +
+          '<select class="settings-select" id="imp-know"><option value="no">Não, cada um joga por conta própria</option><option value="yes">Sim, conhecem os aliados</option></select>' +
+          '<p class="settings-hint" id="imp-know-hint">A partida só termina quando todos os impostores forem eliminados.</p>' +
         '</div>' +
         '<form id="imp-player-form"><label class="field-label" for="imp-player-name">Nome do participante</label><div class="add-player-row"><input id="imp-player-name" maxlength="18" autocomplete="off" placeholder="Ex.: Ana" required><button type="submit" class="add-button" aria-label="Adicionar participante">+</button></div></form>' +
         '<div class="player-list-heading"><span>PARTICIPANTES</span><b id="imp-player-count">0</b></div><ul id="imp-player-list" class="player-list"><li class="empty-players">Adicione pelo menos 3 pessoas para começar.</li></ul>' +
@@ -101,12 +119,20 @@
     $("#imp-category", overlay).value = state.category;
     $("#imp-custom", overlay).value = state.customWords;
     $("#imp-custom-wrap", overlay).classList.toggle("hidden", state.category !== "custom");
+    $("#imp-know", overlay).value = state.knowTeammates ? "yes" : "no";
     $("#imp-category", overlay).addEventListener("change", (event) => {
       state.category = event.target.value;
       $("#imp-custom-wrap", overlay).classList.toggle("hidden", state.category !== "custom");
     });
     $("#imp-custom", overlay).addEventListener("input", (event) => { state.customWords = event.target.value; });
     $("#imp-amount", overlay).addEventListener("change", (event) => { state.impostorCount = Number(event.target.value); });
+    $("#imp-know", overlay).addEventListener("change", (event) => {
+      state.knowTeammates = event.target.value === "yes";
+      $("#imp-know-hint", overlay).textContent = state.knowTeammates
+        ? "Os impostores conhecem os aliados. Eles vencem quando restarem tantos impostores quanto jogadores normais."
+        : "A partida só termina quando todos os impostores forem eliminados.";
+      updateImpostorCountOptions();
+    });
     $("#imp-player-form", overlay).addEventListener("submit", addPlayer);
     updateImpostorCountOptions();
     renderPlayers();
@@ -130,7 +156,6 @@
         $("button", item).addEventListener("click", () => {
           state.players.splice(index, 1);
           renderPlayers();
-          updateImpostorCountOptions();
         });
         list.append(item);
       });
@@ -177,20 +202,27 @@
       $("#imp-error", overlay).textContent = "Adicione pelo menos uma palavra à lista personalizada.";
       return;
     }
-    const roles = shuffle(state.players.map((_, index) => index)).slice(0, state.impostorCount);
+    const impostorIds = new Set(shuffle(state.players.map((_, index) => index)).slice(0, state.impostorCount));
     state.match = {
       word,
       category: categoryNames[state.category],
-      impostors: new Set(roles),
+      impostorIds,
+      knowTeammates: state.knowTeammates,
+      alive: state.players.map((_, index) => index),
       roleOrder: shuffle(state.players.map((_, index) => index)),
       roleIndex: 0,
-      hintOrder: shuffle(state.players.map((_, index) => index)),
+      round: 1,
+      hintOrder: [],
       hintIndex: 0,
-      voteOrder: shuffle(state.players.map((_, index) => index)),
+      voteOrder: [],
       voteIndex: 0,
       selectedVote: null,
       votes: Object.create(null),
-      scored: false
+      skips: 0,
+      roundParticipants: [],
+      history: [],
+      scored: false,
+      result: null
     };
     renderRoleHandoff();
   }
@@ -202,7 +234,7 @@
       '<div class="game-progress"><span>REVELAÇÃO DE PAPÉIS</span><b>' + (m.roleIndex + 1) + ' / ' + state.players.length + '</b></div>' +
       '<div class="game-heading"><p class="eyebrow">MODO SIGILO ATIVADO</p><h1>É sua vez, <span class="game-gradient">' + escapeHTML(name) + '.</span></h1><p>Pegue o celular. Ninguém além de você deve olhar para a tela.</p></div>' +
       '<div class="privacy-card"><div class="privacy-icon">⌑</div><strong>Não deixe ninguém ver seu papel.</strong><p>Quando estiver a sós com a tela, toque para revelar sua identidade.</p><button class="primary-button full-button" data-imp-action="reveal">Revelar meu papel <span>◉</span></button></div>' +
-      '<p class="game-footnote">O papel fica escondido até você tocar no botão.</p>', true
+      '<p class="game-footnote">O papel fica escondido até você tocar no botão.</p>'
     );
   }
 
@@ -210,27 +242,37 @@
     const m = state.match;
     const index = m.roleOrder[m.roleIndex];
     const name = state.players[index];
-    const impostor = m.impostors.has(index);
-    const role = impostor
-      ? '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">Você não conhece a palavra secreta. Disfarce-se, acompanhe as dicas e tente não ser descoberto.</p><div class="category-hint"><small>CATEGORIA</small><strong>' + escapeHTML(m.category) + '</strong></div>'
-      : '<div class="role-symbol civilian-symbol">✦</div><p class="role-label">SEU PAPEL</p><h2 class="role-title civilian-title">Você não é o impostor.</h2><p class="role-description">Memorize a palavra e dê uma dica que ajude o grupo, mas não entregue tudo de bandeja.</p><div class="secret-word"><small>PALAVRA SECRETA</small><strong>' + escapeHTML(m.word) + '</strong></div>';
+    const impostor = m.impostorIds.has(index);
+    let role;
+    if (impostor) {
+      const allies = Array.from(m.impostorIds).filter((id) => id !== index).map((id) => state.players[id]);
+      const alliesHTML = m.knowTeammates
+        ? '<div class="allies-card"><small>SEUS ALIADOS</small><strong>' + (allies.length ? allies.map(escapeHTML).join(", ") : "Você é o único impostor.") + '</strong></div>'
+        : "";
+      role = '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">Você não conhece a palavra secreta. Disfarce-se, acompanhe as dicas e tente não ser descoberto.</p><div class="category-hint"><small>CATEGORIA</small><strong>' + escapeHTML(m.category) + '</strong></div>' + alliesHTML;
+    } else {
+      role = '<div class="role-symbol civilian-symbol">✦</div><p class="role-label">SEU PAPEL</p><h2 class="role-title civilian-title">Você não é o impostor.</h2><p class="role-description">Memorize a palavra e dê uma dica que ajude o grupo, mas não entregue tudo de bandeja.</p><div class="secret-word"><small>PALAVRA SECRETA</small><strong>' + escapeHTML(m.word) + '</strong></div>';
+    }
     showOverlay(
       '<div class="game-progress"><span>REVELAÇÃO DE PAPÉIS</span><b>' + (m.roleIndex + 1) + ' / ' + state.players.length + '</b></div>' +
       '<div class="game-heading compact-heading"><p class="eyebrow">VISUALIZAÇÃO PRIVADA</p><h1>Seu papel, ' + escapeHTML(name) + '.</h1><p>Memorize sua informação. Não conte a ninguém.</p></div>' +
       '<div class="role-card ' + (impostor ? "role-impostor" : "role-civilian") + '">' + role + '</div>' +
       '<button class="primary-button full-button" data-imp-action="next-role">Esconder e passar o celular <span>→</span></button>' +
-      '<p class="game-footnote">A próxima pessoa só deve revelar o papel quando estiver com o aparelho.</p>', true
+      '<p class="game-footnote">A próxima pessoa só deve revelar o papel quando estiver com o aparelho.</p>'
     );
   }
 
   function renderHintsIntro() {
+    const m = state.match;
+    m.hintOrder = shuffle(m.alive);
+    m.hintIndex = 0;
     showOverlay(
-      '<div class="game-progress"><span>FASE 02</span><b>DICAS</b></div>' +
-      '<div class="game-heading"><p class="eyebrow">TODO MUNDO NA RODA</p><h1>Hora das <span class="game-gradient">dicas.</span></h1><p>Cada pessoa deve falar uma dica curta relacionada à palavra. O impostor precisa improvisar sem saber qual é ela.</p></div>' +
-      '<div class="rule-card"><span>01</span><div><strong>Uma dica por pessoa</strong><p>Sigam a ordem que aparecer na tela.</p></div></div>' +
+      '<div class="game-progress"><span>FASE 02 · RODADA ' + m.round + '</span><b>' + m.alive.length + ' NA PARTIDA</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">TODO MUNDO NA RODA</p><h1>Hora das <span class="game-gradient">dicas.</span></h1><p>Cada pessoa que continua na partida deve falar uma dica curta relacionada à palavra. Os eliminados não participam mais.</p></div>' +
+      '<div class="rule-card"><span>01</span><div><strong>Uma dica por pessoa</strong><p>Sigam a ordem aleatória que aparecer na tela.</p></div></div>' +
       '<div class="rule-card"><span>02</span><div><strong>Não entregue a palavra</strong><p>Evite falar a palavra exata ou uma dica óbvia demais.</p></div></div>' +
-      '<div class="rule-card"><span>03</span><div><strong>Preste atenção</strong><p>As dicas vão ajudar vocês a decidir quem está fingindo.</p></div></div>' +
-      '<button class="primary-button full-button" data-imp-action="start-hints">Começar rodada de dicas <span>→</span></button>', true
+      '<div class="rule-card"><span>03</span><div><strong>Preste atenção</strong><p>As dicas ajudam a identificar quem está fingindo.</p></div></div>' +
+      '<button class="primary-button full-button" data-imp-action="start-hints">Começar rodada de dicas <span>→</span></button>'
     );
   }
 
@@ -239,21 +281,32 @@
     const name = state.players[m.hintOrder[m.hintIndex]];
     const last = m.hintIndex === m.hintOrder.length - 1;
     showOverlay(
-      '<div class="game-progress"><span>FASE 02 · DICAS</span><b>' + (m.hintIndex + 1) + ' / ' + state.players.length + '</b></div>' +
+      '<div class="game-progress"><span>FASE 02 · RODADA ' + m.round + '</span><b>' + (m.hintIndex + 1) + ' / ' + m.hintOrder.length + '</b></div>' +
       '<div class="game-heading"><p class="eyebrow">VEZ DE FALAR</p><h1>Passe para <span class="game-gradient">' + escapeHTML(name) + '.</span></h1><p>O jogador deve dar sua dica em voz alta. Não escreva a dica no celular.</p></div>' +
       '<div class="turn-card"><span class="turn-avatar">✦</span><strong>' + escapeHTML(name) + '</strong><small>É SUA VEZ DE DAR UMA DICA</small></div>' +
       '<button class="primary-button full-button" data-imp-action="' + (last ? "finish-hints" : "next-hint") + '">' + (last ? "Finalizar dicas e votar" : "Próximo jogador") + ' <span>→</span></button>' +
-      '<p class="game-footnote">Todo mundo participa, inclusive o impostor.</p>', true
+      '<p class="game-footnote">Todo mundo que continua na partida participa, inclusive os impostores.</p>'
     );
+  }
+
+  function beginVoting() {
+    const m = state.match;
+    m.roundParticipants = m.alive.slice();
+    m.voteOrder = shuffle(m.alive);
+    m.voteIndex = 0;
+    m.votes = Object.create(null);
+    m.skips = 0;
+    m.selectedVote = null;
+    renderVoteHandoff();
   }
 
   function renderVoteHandoff() {
     const m = state.match;
     const name = state.players[m.voteOrder[m.voteIndex]];
     showOverlay(
-      '<div class="game-progress"><span>FASE 03 · VOTAÇÃO</span><b>' + (m.voteIndex + 1) + ' / ' + state.players.length + '</b></div>' +
-      '<div class="game-heading"><p class="eyebrow">VOTO INDIVIDUAL E SECRETO</p><h1>Passe para <span class="game-gradient">' + escapeHTML(name) + '.</span></h1><p>Somente essa pessoa deve escolher em quem votar. Os votos anteriores não serão mostrados.</p></div>' +
-      '<div class="privacy-card"><div class="privacy-icon">▣</div><strong>Não mostre sua escolha.</strong><p>Conversem antes, mas cada pessoa registra apenas um voto.</p><button class="primary-button full-button" data-imp-action="open-vote">Estou com o celular <span>→</span></button></div>', true
+      '<div class="game-progress"><span>FASE 03 · RODADA ' + m.round + '</span><b>' + (m.voteIndex + 1) + ' / ' + m.voteOrder.length + '</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">VOTO INDIVIDUAL</p><h1>Passe para <span class="game-gradient">' + escapeHTML(name) + '.</span></h1><p>Somente essa pessoa deve registrar seu voto. Os votos anteriores não serão mostrados.</p></div>' +
+      '<div class="privacy-card"><div class="privacy-icon">▣</div><strong>Não mostre sua escolha.</strong><p>Conversem antes, mas cada pessoa registra seu próprio voto ou escolhe se abster.</p><button class="primary-button full-button" data-imp-action="open-vote">Estou com o celular <span>→</span></button></div>'
     );
   }
 
@@ -262,16 +315,18 @@
     const voterIndex = m.voteOrder[m.voteIndex];
     const voter = state.players[voterIndex];
     m.selectedVote = null;
-    const candidates = state.players.map((name, index) => {
+    const candidates = m.alive.map((index) => {
       if (index === voterIndex) return "";
+      const name = state.players[index];
       return '<button class="vote-option" type="button" data-vote-target="' + index + '"><span class="vote-avatar">' + escapeHTML(name.charAt(0).toUpperCase()) + '</span><span>' + escapeHTML(name) + '</span><i>○</i></button>';
     }).join("");
     showOverlay(
-      '<div class="game-progress"><span>VOTAÇÃO SECRETA</span><b>' + (m.voteIndex + 1) + ' / ' + state.players.length + '</b></div>' +
-      '<div class="game-heading compact-heading"><p class="eyebrow">SEU VOTO</p><h1>Quem é o <span class="game-gradient">impostor?</span></h1><p>' + escapeHTML(voter) + ', escolha uma pessoa. Você não pode votar em si mesmo.</p></div>' +
+      '<div class="game-progress"><span>VOTAÇÃO · RODADA ' + m.round + '</span><b>' + (m.voteIndex + 1) + ' / ' + m.voteOrder.length + '</b></div>' +
+      '<div class="game-heading compact-heading"><p class="eyebrow">SEU VOTO</p><h1>Quem é o <span class="game-gradient">impostor?</span></h1><p>' + escapeHTML(voter) + ', escolha uma pessoa ou pule seu voto. Você não pode votar em si mesmo.</p></div>' +
       '<div class="vote-list">' + candidates + '</div>' +
-      '<button class="primary-button full-button" id="imp-confirm-vote" data-imp-action="confirm-vote" disabled>Confirmar meu voto <span>→</span></button>' +
-      '<p class="game-footnote">Seu voto fica oculto dos próximos participantes.</p>', true
+      '<button class="vote-skip" type="button" data-vote-skip>↷ Pular meu voto nesta rodada</button>' +
+      '<button class="primary-button full-button" id="imp-confirm-vote" data-imp-action="confirm-vote" disabled>Confirmar escolha <span>→</span></button>' +
+      '<p class="game-footnote">Pular o voto conta como abstenção e não elimina ninguém por si só.</p>'
     );
     overlay.querySelectorAll("[data-vote-target]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -280,58 +335,140 @@
           option.classList.toggle("selected", option === button);
           $("i", option).textContent = option === button ? "●" : "○";
         });
+        $("[data-vote-skip]", overlay).classList.remove("selected");
         $("#imp-confirm-vote", overlay).disabled = false;
       });
     });
-  }
-
-  function scoreAndResult() {
-    const m = state.match;
-    const counts = state.players.map((_, index) => Number(m.votes[index] || 0));
-    const max = Math.max.apply(null, counts);
-    const top = counts.map((count, index) => ({ count, index })).filter((item) => item.count === max);
-    if (top.length !== 1) {
-      m.result = { type: "draw", title: "Deu empate!", description: "A votação não teve um único nome como mais votado. Ninguém venceu esta rodada." };
-    } else if (m.impostors.has(top[0].index)) {
-      m.result = { type: "group", title: "Impostor descoberto!", description: "O grupo identificou corretamente quem estava sem a palavra." };
-    } else {
-      m.result = { type: "impostor", title: "O impostor escapou!", description: "O grupo acusou a pessoa errada. Ponto para o time dos impostores." };
-    }
-    if (!m.scored && m.result.type !== "draw") {
-      const winners = m.result.type === "group"
-        ? state.players.map((_, index) => index).filter((index) => !m.impostors.has(index))
-        : Array.from(m.impostors);
-      const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
-      winners.forEach((index) => {
-        const name = state.players[index];
-        scores[name] = (scores[name] || 0) + 1;
+    $("[data-vote-skip]", overlay).addEventListener("click", (event) => {
+      m.selectedVote = "skip";
+      overlay.querySelectorAll("[data-vote-target]").forEach((option) => {
+        option.classList.remove("selected");
+        $("i", option).textContent = "○";
       });
-      m.scored = true;
+      event.currentTarget.classList.add("selected");
+      $("#imp-confirm-vote", overlay).disabled = false;
+    });
+  }
+
+  function resolveRound() {
+    const m = state.match;
+    const tally = m.roundParticipants.map((index) => ({
+      index,
+      name: state.players[index],
+      votes: Number(m.votes[index] || 0)
+    }));
+    const highest = Math.max(0, ...tally.map((entry) => entry.votes));
+    const leaders = highest > 0 ? tally.filter((entry) => entry.votes === highest) : [];
+    let eliminated = null;
+    let noEliminationReason = "";
+
+    if (leaders.length === 1) {
+      const candidate = leaders[0].index;
+      const remainingAfterVote = m.alive.filter((index) => index !== candidate);
+      const impostorsAfterVote = remainingAfterVote.filter((index) => m.impostorIds.has(index));
+      const normalsAfterVote = remainingAfterVote.filter((index) => !m.impostorIds.has(index));
+
+      // Without shared impostor knowledge, do not allow the last normal player
+      // to be removed and leave an unplayable room containing only impostors.
+      const wouldLeaveOnlyImpostors = !m.knowTeammates &&
+        impostorsAfterVote.length > 0 && normalsAfterVote.length === 0;
+
+      if (wouldLeaveOnlyImpostors) {
+        noEliminationReason = "Ninguém foi eliminado: ainda resta uma pessoa normal. A partida continua.";
+      } else {
+        eliminated = candidate;
+        m.alive = remainingAfterVote;
+      }
+    } else if (leaders.length > 1) {
+      noEliminationReason = "Empate na votação. Ninguém foi eliminado nesta rodada.";
+    } else {
+      noEliminationReason = "Todos pularam o voto. Ninguém foi eliminado nesta rodada.";
+    }
+
+    const record = {
+      round: m.round,
+      tally,
+      skips: m.skips,
+      eliminated,
+      eliminatedWasImpostor: eliminated !== null && m.impostorIds.has(eliminated),
+      reason: noEliminationReason
+    };
+    m.history.push(record);
+
+    const impostorsAlive = m.alive.filter((index) => m.impostorIds.has(index)).length;
+    const normalsAlive = m.alive.filter((index) => !m.impostorIds.has(index)).length;
+
+    if (impostorsAlive === 0) {
+      m.result = "group";
+      finishMatch();
+    } else if (m.knowTeammates && impostorsAlive === normalsAlive) {
+      m.result = "impostor";
+      finishMatch();
+    } else {
+      renderRoundSummary(record);
     }
   }
 
-  function renderResult() {
+  function renderRoundSummary(record) {
     const m = state.match;
-    scoreAndResult();
-    const r = m.result;
-    const label = r.type === "draw" ? "RESULTADO NEUTRO" : (r.type === "group" ? "VITÓRIA DO GRUPO" : "VITÓRIA DOS IMPOSTORES");
-    const tally = state.players.map((name, index) => ({
-      name, count: Number(m.votes[index] || 0), impostor: m.impostors.has(index)
-    })).sort((a, b) => b.count - a.count);
-    const votesHTML = tally.map((entry) =>
-      '<div class="result-vote-row"><span>' + escapeHTML(entry.name) + (entry.impostor ? '<em>IMPOSTOR</em>' : '') + '</span><strong>' + entry.count + (entry.count === 1 ? ' voto' : ' votos') + '</strong></div>'
-    ).join("");
-    const rolesHTML = state.players.map((name, index) =>
-      '<span class="revealed-player ' + (m.impostors.has(index) ? "is-impostor" : "") + '">' + escapeHTML(name) + (m.impostors.has(index) ? ' <b>IMPOSTOR</b>' : '') + '</span>'
-    ).join("");
+    const eliminationHTML = record.eliminated === null
+      ? '<div class="round-outcome no-elimination"><span>↻</span><strong>Ninguém foi eliminado.</strong><p>' + escapeHTML(record.reason) + '</p></div>'
+      : '<div class="round-outcome ' + (record.eliminatedWasImpostor ? "impostor-out" : "normal-out") + '"><span>' + (record.eliminatedWasImpostor ? "✦" : "○") + '</span><strong>' + escapeHTML(state.players[record.eliminated]) + ' foi eliminado(a).</strong><p>' + (record.eliminatedWasImpostor ? "Era um impostor! Ainda restam " + m.alive.filter((index) => m.impostorIds.has(index)).length + "." : "Não era impostor. A partida continua.") + '</p></div>';
+    const tallyHTML = record.tally.map((entry) =>
+      '<div class="result-vote-row"><span>' + escapeHTML(entry.name) + '</span><strong>' + entry.votes + (entry.votes === 1 ? ' voto' : ' votos') + '</strong></div>'
+    ).join("") + '<div class="result-vote-row abstention-row"><span>Votos pulados</span><strong>' + record.skips + (record.skips === 1 ? ' abstenção' : ' abstenções') + '</strong></div>';
     showOverlay(
-      '<div class="game-progress"><span>FIM DA PARTIDA</span><b>RESULTADO</b></div>' +
-      '<div class="result-hero result-' + r.type + '"><p class="eyebrow">' + label + '</p><div class="result-symbol">' + (r.type === "group" ? "✦" : (r.type === "impostor" ? "☻" : "＝")) + '</div><h1>' + r.title + '</h1><p>' + r.description + '</p></div>' +
+      '<div class="game-progress"><span>FIM DA RODADA ' + m.round + '</span><b>' + m.alive.length + ' AINDA NA PARTIDA</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">RESULTADO DA VOTAÇÃO</p><h1>A rodada <span class="game-gradient">acabou.</span></h1><p>Confira o resultado. Os jogadores eliminados não participam das próximas rodadas.</p></div>' +
+      eliminationHTML +
+      '<div class="result-section"><div class="result-section-title">CONTAGEM DE VOTOS</div><div class="result-votes">' + tallyHTML + '</div></div>' +
+      '<button class="primary-button full-button" data-imp-action="next-round">Começar rodada ' + (m.round + 1) + ' <span>→</span></button>' +
+      '<button class="secondary-button full-button" data-imp-action="home">Encerrar partida</button>'
+    );
+  }
+
+  function finishMatch() {
+    const m = state.match;
+    if (m.scored) return;
+    const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
+    const winners = m.result === "group"
+      ? state.players.map((_, index) => index).filter((index) => !m.impostorIds.has(index))
+      : Array.from(m.impostorIds);
+    winners.forEach((index) => {
+      const name = state.players[index];
+      scores[name] = (scores[name] || 0) + 1;
+    });
+    m.scored = true;
+    renderFinalResult();
+  }
+
+  function renderFinalResult() {
+    const m = state.match;
+    const groupWon = m.result === "group";
+    const title = groupWon ? "Todos os impostores foram eliminados!" : "Os impostores dominaram!";
+    const description = groupWon
+      ? "O grupo conseguiu identificar e eliminar todos os impostores."
+      : "Os impostores chegaram ao mesmo número de jogadores normais e venceram.";
+    const rolesHTML = state.players.map((name, index) => {
+      const impostor = m.impostorIds.has(index);
+      const alive = m.alive.includes(index);
+      return '<span class="revealed-player ' + (impostor ? "is-impostor" : "") + '">' +
+        escapeHTML(name) + (impostor ? ' <b>IMPOSTOR</b>' : '') + (!alive ? ' <small>ELIMINADO</small>' : '') + '</span>';
+    }).join("");
+    const historyHTML = m.history.map((record) => {
+      const outcome = record.eliminated === null
+        ? "Ninguém eliminado"
+        : escapeHTML(state.players[record.eliminated]) + (record.eliminatedWasImpostor ? " — impostor" : " — não era impostor");
+      return '<div class="result-vote-row"><span>Rodada ' + record.round + '</span><strong>' + outcome + '</strong></div>';
+    }).join("");
+    showOverlay(
+      '<div class="game-progress"><span>FIM DA PARTIDA</span><b>RESULTADO FINAL</b></div>' +
+      '<div class="result-hero ' + (groupWon ? "result-group" : "result-impostor") + '"><p class="eyebrow">' + (groupWon ? "VITÓRIA DO GRUPO" : "VITÓRIA DOS IMPOSTORES") + '</p><div class="result-symbol">' + (groupWon ? "✦" : "☻") + '</div><h1>' + title + '</h1><p>' + description + '</p></div>' +
       '<div class="result-word"><small>A PALAVRA SECRETA ERA</small><strong>' + escapeHTML(m.word) + '</strong><span>Categoria: ' + escapeHTML(m.category) + '</span></div>' +
       '<div class="result-section"><div class="result-section-title">QUEM ERA QUEM?</div><div class="revealed-players">' + rolesHTML + '</div></div>' +
-      '<div class="result-section"><div class="result-section-title">CONTAGEM DE VOTOS</div><div class="result-votes">' + votesHTML + '</div></div>' +
-      '<button class="primary-button full-button" data-imp-action="rematch">Outra rodada com a mesma galera <span>↻</span></button>' +
-      '<button class="secondary-button full-button" data-imp-action="home">Voltar ao início</button>', true
+      '<div class="result-section"><div class="result-section-title">HISTÓRICO DAS RODADAS</div><div class="result-votes">' + historyHTML + '</div></div>' +
+      '<button class="primary-button full-button" data-imp-action="rematch">Outra partida com a mesma galera <span>↻</span></button>' +
+      '<button class="secondary-button full-button" data-imp-action="home">Voltar ao início</button>'
     );
   }
 
@@ -347,8 +484,7 @@
       : '<div class="empty-ranking"><span>♛</span><strong>Nenhuma vitória por enquanto.</strong><p>As vitórias do Impostor aparecerão aqui durante esta visita.</p></div>';
     $("#app").classList.add("hidden");
     if (overlay) overlay.classList.add("hidden");
-    $("#setup-screen").classList.add("hidden");
-    $("#lobby-screen").classList.add("hidden");
+    ["#setup-screen", "#lobby-screen"].forEach((selector) => $(selector).classList.add("hidden"));
     $("#ranking-screen").classList.remove("hidden");
     $("#ranking-open").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -368,37 +504,39 @@
       if (m.roleIndex >= m.roleOrder.length) renderHintsIntro();
       else renderRoleHandoff();
     } else if (action === "start-hints") {
-      m.hintIndex = 0;
       renderHintTurn();
     } else if (action === "next-hint") {
       m.hintIndex += 1;
       renderHintTurn();
     } else if (action === "finish-hints") {
-      m.voteIndex = 0;
-      renderVoteHandoff();
+      beginVoting();
     } else if (action === "open-vote") {
       renderVoteTurn();
     } else if (action === "confirm-vote") {
       if (m.selectedVote === null) return;
-      const target = m.selectedVote;
-      m.votes[target] = (m.votes[target] || 0) + 1;
+      if (m.selectedVote === "skip") m.skips += 1;
+      else m.votes[m.selectedVote] = (m.votes[m.selectedVote] || 0) + 1;
       m.voteIndex += 1;
-      if (m.voteIndex >= m.voteOrder.length) renderResult();
+      if (m.voteIndex >= m.voteOrder.length) resolveRound();
       else renderVoteHandoff();
+    } else if (action === "next-round") {
+      m.round += 1;
+      renderHintsIntro();
     } else if (action === "rematch") {
       startMatch();
     }
   }
 
   document.addEventListener("click", (event) => {
-    const gameButton = event.target.closest('[data-game="impostor"]');
-    if (gameButton) {
+    const impostorButton = event.target.closest('[data-game="impostor"]');
+    if (impostorButton) {
       event.preventDefault();
       event.stopImmediatePropagation();
       state.players = [];
       state.category = "all";
       state.customWords = "";
       state.impostorCount = 1;
+      state.knowTeammates = false;
       state.match = null;
       renderSetup();
       return;
