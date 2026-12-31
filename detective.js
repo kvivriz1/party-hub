@@ -168,6 +168,36 @@
         else m.notes[playerIndex].delete(input.dataset.noteId);
       });
     });
+    overlay.querySelectorAll("[data-suggest-suspect]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.match.suggestionPick.suspectId = button.dataset.suggestSuspect;
+        renderSuggestion();
+      });
+    });
+    overlay.querySelectorAll("[data-suggest-weapon]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.match.suggestionPick.weaponIndex = Number(button.dataset.suggestWeapon);
+        renderSuggestion();
+      });
+    });
+    overlay.querySelectorAll("[data-accuse-suspect]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.match.accusationPick.suspectId = button.dataset.accuseSuspect;
+        renderAccusation();
+      });
+    });
+    overlay.querySelectorAll("[data-accuse-weapon]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.match.accusationPick.weaponIndex = Number(button.dataset.accuseWeapon);
+        renderAccusation();
+      });
+    });
+    overlay.querySelectorAll("[data-accuse-room]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.match.accusationPick.roomId = button.dataset.accuseRoom;
+        renderAccusation();
+      });
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -219,6 +249,8 @@
       const used = state.players.filter((entry, otherIndex) => otherIndex !== index).map((entry) => entry.suspectId);
       const row = document.createElement("div");
       row.className = "detective-player-row";
+      const portrait = document.createElement("span");
+      portrait.innerHTML = characterArt(player.suspectId, "detective-player-portrait");
       const name = document.createElement("span");
       name.className = "detective-player-name";
       name.textContent = String(index + 1).padStart(2, "0") + " · " + player.name;
@@ -246,7 +278,7 @@
         state.players.splice(index, 1);
         renderPlayers();
       });
-      row.append(name, select, remove);
+      row.append(portrait, name, select, remove);
       list.append(row);
     });
   }
@@ -307,7 +339,7 @@
       '<div class="detective-note-group"><h3>' + title + "</h3>" +
       cards.map((card) =>
         '<label class="detective-note-item"><input type="checkbox" data-note-id="' + card.id + '" data-note-player="' + playerIndex + '"' +
-        (known.has(card.id) ? " checked" : "") + '><span>' + escapeHTML(card.name) + "</span></label>"
+        (known.has(card.id) ? " checked" : "") + '><span class="detective-note-art">' + cardArt(card) + '</span><span>' + escapeHTML(card.name) + "</span></label>"
       ).join("") + "</div>"
     ).join("");
   }
@@ -318,7 +350,7 @@
     const player = state.players[playerIndex];
     const hand = m.hands[playerIndex];
     const cards = hand.map((card) =>
-      '<div class="detective-hand-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
+      '<div class="detective-hand-card"><span class="detective-card-visual">' + cardArt(card) + '</span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
     ).join("");
     show(
       '<div class="game-progress"><span>INFORMAÇÃO CONFIDENCIAL</span><b>SÓ ' + escapeHTML(player.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
@@ -348,6 +380,37 @@
 
   function roomName(roomId) {
     return roomById[roomId] ? roomById[roomId].name : "Corredor";
+  }
+
+  function characterArt(suspectId, extraClass = "") {
+    const index = suspects.findIndex((suspect) => suspect.id === suspectId);
+    const safeIndex = Math.max(0, index);
+    const x = (safeIndex % 4) * 100 / 3;
+    const y = Math.floor(safeIndex / 4) * 100;
+    return '<span class="detective-character-art ' + extraClass + '" style="--portrait-x:' + x + '%;--portrait-y:' + y + '%" aria-hidden="true"></span>';
+  }
+
+  function roomArt(roomId, extraClass = "") {
+    return '<svg class="detective-art-svg ' + extraClass + '" viewBox="0 0 120 88" aria-hidden="true"><use href="./assets/detective/rooms.svg#' + roomId + '"></use></svg>';
+  }
+
+  function weaponArt(weaponIndex, extraClass = "") {
+    const ids = ["shovel", "revolver", "knife", "rope", "poison", "candlestick", "axe", "wrench"];
+    const symbol = ids[weaponIndex] || "shovel";
+    return '<svg class="detective-art-svg ' + extraClass + '" viewBox="0 0 100 100" aria-hidden="true"><use href="./assets/detective/weapons.svg#' + symbol + '"></use></svg>';
+  }
+
+  function cardArt(card, extraClass = "") {
+    if (card.type === "suspect") return characterArt(card.ref, extraClass);
+    if (card.type === "weapon") return weaponArt(card.ref, extraClass);
+    return roomArt(card.ref, extraClass);
+  }
+
+  function nodeCoordinates(nodeId) {
+    if (pathPoints[nodeId]) return { x: pathPoints[nodeId].x, y: pathPoints[nodeId].y };
+    const room = roomById[nodeId];
+    if (!room) return { x: 50, y: 50 };
+    return { x: room.x + room.w / 2, y: room.y + room.h / 2 };
   }
 
   function renderTurnStart() {
@@ -400,7 +463,7 @@
     const m = state.match;
     if (!m.movement || m.movement.remaining < 1) return false;
     if (!getNeighbors(currentPawn().position).includes(nodeId)) return false;
-    if (nodeId === m.movement.startNode) return false;
+    if (nodeId === m.movement.startNode || m.movement.visited.has(nodeId)) return false;
     if (pathPoints[nodeId] && occupiedPath(nodeId)) return false;
     if (roomById[nodeId]) {
       const room = roomById[nodeId];
@@ -418,7 +481,8 @@
       getNeighbors(id).forEach((next) => {
         if (pathPoints[next] && id < next) {
           const target = pathPoints[next];
-          lines.push('<line x1="' + point.x + '" y1="' + point.y + '" x2="' + target.x + '" y2="' + target.y + '"/>');
+          const attrs = 'x1="' + point.x + '" y1="' + point.y + '" x2="' + target.x + '" y2="' + target.y + '"';
+          lines.push('<line class="board-path-edge" ' + attrs + '/><line class="board-path-center" ' + attrs + '/>');
         }
       });
     });
@@ -427,21 +491,23 @@
         const point = pathPoints[room.door];
         const centerX = room.x + room.w / 2;
         const centerY = room.y + room.h / 2;
-        lines.push('<line class="room-connector" x1="' + centerX + '" y1="' + centerY + '" x2="' + point.x + '" y2="' + point.y + '"/>');
+        const attrs = 'x1="' + centerX + '" y1="' + centerY + '" x2="' + point.x + '" y2="' + point.y + '"';
+        lines.push('<line class="board-door-edge" ' + attrs + '/><line class="board-door-center" ' + attrs + '/>');
       }
     });
     ["p-1-2", "p-2-1", "p-2-3", "p-3-2"].forEach((id) => {
       const point = pathPoints[id];
-      lines.push('<line class="room-connector" x1="50" y1="49" x2="' + point.x + '" y2="' + point.y + '"/>');
+      const attrs = 'x1="50" y1="49" x2="' + point.x + '" y2="' + point.y + '"';
+      lines.push('<line class="board-path-edge" ' + attrs + '/><line class="board-path-center" ' + attrs + '/>');
     });
     return lines.join("");
   }
 
   function roomTokens(roomId) {
     const pawnTokens = suspects.filter((suspect) => state.match.pawns[suspect.id].position === roomId)
-      .map((suspect) => '<span class="detective-pawn-dot" style="--pawn:' + suspect.color + '" title="' + escapeHTML(suspect.name) + '">' + escapeHTML(suspect.short.slice(0, 1)) + "</span>").join("");
+      .map((suspect) => '<span class="detective-room-token" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + '</span>').join("");
     const weaponTokens = weapons.map((weapon, index) => state.match.weaponPositions[index] === roomId
-      ? '<span class="detective-weapon-dot" title="' + escapeHTML(weapon) + '">⚒</span>' : "").join("");
+      ? '<span class="detective-room-weapon" title="' + escapeHTML(weapon) + '">' + weaponArt(index) + '</span>' : "").join("");
     return '<span class="detective-room-tokens">' + pawnTokens + weaponTokens + "</span>";
   }
 
@@ -451,24 +517,78 @@
     const roomsHTML = rooms.map((room) => {
       const reachable = m.movement && canStepTo(room.id);
       const here = activePosition === room.id;
-      const classes = "detective-room-tile" + (reachable ? " is-reachable" : "") + (here ? " is-current" : "");
+      const visited = m.movement && m.movement.visited.has(room.id);
+      const classes = "detective-room-tile" + (reachable ? " is-reachable" : "") +
+        (here ? " is-current" : "") + (visited ? " is-visited" : "");
       return '<button type="button" class="' + classes + '" style="left:' + room.x + "%;top:" + room.y + "%;width:" + room.w + "%;height:" + room.h + '" data-step="' + room.id + '"' +
         (reachable ? "" : " disabled") + ' aria-label="' + escapeHTML(room.name) + (reachable ? ", entrar" : "") + '">' +
-        '<strong>' + escapeHTML(room.name) + "</strong>" + roomTokens(room.id) + "</button>";
+        '<span class="detective-room-scene">' + roomArt(room.id) + '</span><span class="detective-room-label">' + escapeHTML(room.name) + "</span>" +
+        roomTokens(room.id) + "</button>";
     }).join("");
 
     const pathsHTML = Object.entries(pathPoints).map(([id, point]) => {
       const reachable = m.movement && canStepTo(id);
       const occupants = suspects.filter((suspect) => m.pawns[suspect.id].position === id);
-      const marker = occupants.length ? '<span class="detective-path-pawn" style="--pawn:' + suspectById[occupants[0].id].color + '">' + escapeHTML(suspectById[occupants[0].id].short.slice(0, 1)) + "</span>" : "";
-      return '<button type="button" class="detective-path-tile' + (reachable ? " is-reachable" : "") + (activePosition === id ? " is-current" : "") + '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
+      const marker = occupants.map((suspect) => '<span class="detective-path-avatar" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + "</span>").join("");
+      const visited = m.movement && m.movement.visited.has(id);
+      return '<button type="button" class="detective-path-tile' + (reachable ? " is-reachable" : "") +
+        (activePosition === id ? " is-current" : "") + (visited ? " is-visited" : "") + '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
         (reachable ? "" : " disabled") + ' aria-label="Corredor ' + (point.row + 1) + ", " + (point.col + 1) + '">' + marker + "</button>";
     }).join("");
 
-    return '<div class="detective-map-legend"><span><i class="legend-corridor"></i> Corredores</span><span><i class="legend-door"></i> Salas</span><span>Toque uma casa destacada para mover</span></div>' +
-      '<div class="detective-board" role="group" aria-label="Mapa interativo da cidade">' +
+    return '<div class="detective-map-legend"><span><i class="legend-corridor"></i> Caminho</span><span><i class="legend-door"></i> Sala</span><span><i class="legend-active"></i> Sua posição</span><span>Toque no mapa ou use as setas</span></div>' +
+      '<div class="detective-board-frame"><div class="detective-board" role="group" aria-label="Mapa interativo da cidade">' +
       '<svg class="detective-board-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + mapLines() + "</svg>" +
-      roomsHTML + pathsHTML + "</div>";
+      roomsHTML + pathsHTML + '</div></div>';
+  }
+
+  function directionFor(fromId, toId) {
+    const from = nodeCoordinates(fromId);
+    const to = nodeCoordinates(toId);
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    if (Math.abs(dx) > Math.abs(dy)) return dx < 0 ? "left" : "right";
+    return dy < 0 ? "up" : "down";
+  }
+
+  function renderMovementControls() {
+    const m = state.match;
+    const position = currentPawn().position;
+    const neighbors = getNeighbors(position).filter((nodeId) => canStepTo(nodeId));
+    if (roomById[position]) {
+      const exit = neighbors[0];
+      return '<div class="detective-move-controls"><p class="detective-controls-title">SAÍDA DA SALA</p>' +
+        (exit
+          ? '<button class="detective-exit-control" data-step="' + exit + '"><span>↗</span><b>Sair para o corredor</b><small>1 passo · ' + (m.movement.remaining - 1) + ' restantes depois</small></button>'
+          : '<p class="detective-blocked-message">A porta está bloqueada por outro peão.</p>') + '</div>';
+    }
+
+    const labels = { up: "Cima", left: "Esquerda", down: "Baixo", right: "Direita" };
+    const arrows = { up: "↑", left: "←", down: "↓", right: "→" };
+    const options = { up: null, left: null, down: null, right: null };
+    const roomEntries = [];
+    neighbors.forEach((nodeId) => {
+      if (roomById[nodeId]) {
+        roomEntries.push(nodeId);
+        return;
+      }
+      const direction = directionFor(position, nodeId);
+      options[direction] = nodeId;
+    });
+    const dpad = ["up", "left", "down", "right"].map((direction) => {
+      const target = options[direction];
+      return '<button type="button" class="detective-direction-button" data-step="' + (target || "") + '"' +
+        (target ? "" : " disabled") + ' aria-label="' + labels[direction] + '">' +
+        '<strong>' + arrows[direction] + '</strong><small>' + labels[direction] + '</small></button>';
+    }).join("");
+    const rooms = roomEntries.map((roomId) =>
+      '<button type="button" class="detective-enter-room" data-step="' + roomId + '">' +
+      roomArt(roomId) + '<span>Entrar em ' + escapeHTML(roomName(roomId)) + '</span><b>↗</b></button>'
+    ).join("");
+    return '<div class="detective-move-controls"><p class="detective-controls-title">ESCOLHA O PRÓXIMO PASSO</p>' +
+      '<div class="detective-direction-pad">' + dpad + '</div>' +
+      (rooms ? '<div class="detective-room-shortcuts">' + rooms + '</div>' : "") +
+      '</div>';
   }
 
   function renderMovement() {
@@ -484,6 +604,8 @@
       '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
       '<div class="detective-move-counter"><span>PASSOS RESTANTES</span><strong>' + remaining + "</strong><small>" + escapeHTML(roomName(currentPos)) + "</small></div>" +
       renderMap() +
+      renderMovementControls() +
+      (move.history.length ? '<button class="secondary-button full-button detective-undo" data-detective-action="undo-step">↶ Desfazer último passo</button>' : "") +
       (canEndHere ? '<button class="secondary-button full-button" data-detective-action="end-move">' + (remaining > 0 ? "Sem casas livres — encerrar turno" : "Encerrar turno") + '</button>' :
         (remaining === 0 ? '<p class="game-footnote">Movimento concluído.</p>' : "")) +
       '<button class="vote-skip" data-detective-action="accuse-open">Fazer acusação antes de encerrar o turno</button>'
@@ -500,7 +622,8 @@
       remaining: roll,
       startNode: pawn.position,
       stepsTaken: 0,
-      visited: new Set([pawn.position])
+      visited: new Set([pawn.position]),
+      history: []
     };
     pawn.pulled = false;
     renderMovement();
@@ -510,6 +633,8 @@
     const m = state.match;
     if (!canStepTo(nodeId)) return;
     const pawn = currentPawn();
+    const previousPosition = pawn.position;
+    m.movement.history.push({ from: previousPosition, to: nodeId, hadVisitedFirstRoom: currentPlayer().visitedFirstRoom });
     pawn.position = nodeId;
     m.movement.remaining -= 1;
     m.movement.stepsTaken += 1;
@@ -522,6 +647,18 @@
     } else {
       renderMovement();
     }
+  }
+
+  function undoStep() {
+    const m = state.match;
+    if (!m.movement || !m.movement.history.length) return;
+    const last = m.movement.history.pop();
+    currentPawn().position = last.from;
+    currentPlayer().visitedFirstRoom = last.hadVisitedFirstRoom;
+    m.movement.visited.delete(last.to);
+    m.movement.remaining = Math.min(m.movement.roll, m.movement.remaining + 1);
+    m.movement.stepsTaken = Math.max(0, m.movement.stepsTaken - 1);
+    renderMovement();
   }
 
   function endMovement() {
@@ -542,20 +679,24 @@
       advanceTurn();
       return;
     }
+    m.suggestionPick = m.suggestionPick || { suspectId: suspects[0].id, weaponIndex: 0 };
     const suspectOptions = suspects.map((suspect) =>
-      '<option value="' + suspect.id + '">' + escapeHTML(suspect.name) + "</option>"
+      '<button type="button" class="detective-choice-card' + (m.suggestionPick.suspectId === suspect.id ? " is-selected" : "") + '" data-suggest-suspect="' + suspect.id + '">' +
+      characterArt(suspect.id) + '<strong>' + escapeHTML(suspect.name) + '</strong></button>'
     ).join("");
     const weaponOptions = weapons.map((weapon, index) =>
-      '<option value="' + index + '">' + escapeHTML(weapon) + "</option>"
+      '<button type="button" class="detective-choice-card weapon-choice' + (m.suggestionPick.weaponIndex === index ? " is-selected" : "") + '" data-suggest-weapon="' + index + '">' +
+      weaponArt(index) + '<strong>' + escapeHTML(weapon) + '</strong></button>'
     ).join("");
     show(
       '<div class="game-progress"><span>DETETIVE · SUGESTÃO</span><b>VOCÊ ESTÁ EM ' + escapeHTML(roomName(roomId).toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">INVESTIGUE ESTE LOCAL</p><h1>Quem esteve aqui?</h1><p>Escolha um suspeito e uma arma. O local da sugestão é obrigatoriamente a sala onde seu peão está.</p></div>' +
-      '<div class="detective-suggestion-card"><small>LOCAL FIXO DA SUGESTÃO</small><strong>' + escapeHTML(roomName(roomId)) + "</strong></div>" +
-      '<label class="field-label" for="detective-suggest-suspect">Suspeito</label><select class="settings-select" id="detective-suggest-suspect">' + suspectOptions + "</select>" +
-      '<label class="field-label detective-field-gap" for="detective-suggest-weapon">Arma</label><select class="settings-select" id="detective-suggest-weapon">' + weaponOptions + "</select>" +
+      '<div class="detective-suggestion-card"><span class="detective-card-visual">' + roomArt(roomId) + '</span><small>LOCAL FIXO DA SUGESTÃO</small><strong>' + escapeHTML(roomName(roomId)) + "</strong></div>" +
+      '<p class="field-label">Escolha o suspeito</p><div class="detective-choice-grid suspect-choice-grid">' + suspectOptions + "</div>" +
+      '<p class="field-label detective-field-gap">Escolha a arma</p><div class="detective-choice-grid weapon-choice-grid">' + weaponOptions + "</div>" +
       '<p class="game-footnote">Seu palpite move o peão do suspeito e a arma escolhidos para esta sala. Depois, os outros jogadores tentam mostrar uma carta que refute a hipótese.</p>' +
       '<button class="primary-button full-button" data-detective-action="suggest-confirm">Fazer sugestão <span>→</span></button>' +
+      (m.movement && m.movement.history.length ? '<button class="secondary-button full-button" data-detective-action="undo-step">↶ Voltar um passo no mapa</button>' : "") +
       '<button class="secondary-button full-button" data-detective-action="skip-suggestion">Pular sugestão e encerrar o turno</button>' +
       '<button class="vote-skip" data-detective-action="accuse-open">Em vez disso, fazer acusação final</button>'
     );
@@ -563,8 +704,8 @@
 
   function confirmSuggestion() {
     const m = state.match;
-    const suspectId = $("#detective-suggest-suspect", overlay).value;
-    const weaponIndex = Number($("#detective-suggest-weapon", overlay).value);
+    const suspectId = m.suggestionPick && m.suggestionPick.suspectId;
+    const weaponIndex = m.suggestionPick && m.suggestionPick.weaponIndex;
     const roomId = currentPawn().position;
     if (!suspectById[suspectId] || !Number.isInteger(weaponIndex) || !weapons[weaponIndex] || !roomById[roomId]) return;
 
@@ -627,7 +768,7 @@
     const matches = m.disproof.cards;
     const options = matches.map((card) =>
       '<label class="detective-disproof-option"><input type="radio" name="detective-disproof-card" value="' + card.id + '"' +
-      (matches.length === 1 ? " checked" : "") + '><span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></span></label>"
+      (matches.length === 1 ? " checked" : "") + '<span class="detective-card-visual">' + cardArt(card) + '</span><span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></span></label>"
     ).join("");
     show(
       '<div class="game-progress"><span>REFUTAÇÃO</span><b>ESCOLHA UMA CARTA</b></div>' +
@@ -655,7 +796,7 @@
     show(
       '<div class="game-progress"><span>PISTA RECEBIDA</span><b>SÓ PARA ' + escapeHTML(state.players[suggesterIndex].name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">CARTA MOSTRADA POR ' + escapeHTML(holder.name.toLocaleUpperCase("pt-BR")) + "</p><h1>Esta carta <span class=\"game-gradient\">não está no envelope.</span></h1><p>Marque-a no seu bloco de anotações. Não revele o conteúdo aos demais.</p></div>" +
-      '<div class="detective-hand-card detective-shown-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>" +
+      '<div class="detective-hand-card detective-shown-card"><span class="detective-card-visual">' + cardArt(card) + '</span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>" +
       '<button class="primary-button full-button" data-detective-action="disproof-done">Guardar pista e continuar <span>→</span></button>'
     );
   }
@@ -681,30 +822,35 @@
   }
 
   function renderAccusation() {
+    m.accusationPick = m.accusationPick || { suspectId: suspects[0].id, weaponIndex: 0, roomId: rooms[0].id };
     const suspectsOptions = cardSet.suspectCards.map((card) =>
-      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+      '<button type="button" class="detective-choice-card' + (m.accusationPick.suspectId === card.ref ? " is-selected" : "") + '" data-accuse-suspect="' + card.ref + '">' +
+      cardArt(card) + '<strong>' + escapeHTML(card.name) + '</strong></button>'
     ).join("");
     const weaponOptions = cardSet.weaponCards.map((card) =>
-      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+      '<button type="button" class="detective-choice-card weapon-choice' + (m.accusationPick.weaponIndex === card.ref ? " is-selected" : "") + '" data-accuse-weapon="' + card.ref + '">' +
+      cardArt(card) + '<strong>' + escapeHTML(card.name) + '</strong></button>'
     ).join("");
     const roomOptions = cardSet.roomCards.map((card) =>
-      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+      '<button type="button" class="detective-choice-card room-choice' + (m.accusationPick.roomId === card.ref ? " is-selected" : "") + '" data-accuse-room="' + card.ref + '">' +
+      cardArt(card) + '<strong>' + escapeHTML(card.name) + '</strong></button>'
     ).join("");
     show(
       '<div class="game-progress"><span>ACUSAÇÃO FINAL</span><b>UMA CHANCE POR JOGADOR</b></div>' +
       '<div class="game-heading compact-heading"><p class="eyebrow">ATENÇÃO: É DEFINITIVO</p><h1>Resolva o <span class="game-gradient">crime.</span></h1><p>Escolha o suspeito, a arma e o local. A acusação errada tira você das jogadas, mas ainda poderá mostrar cartas.</p></div>' +
-      '<label class="field-label" for="detective-accuse-suspect">Quem foi?</label><select class="settings-select" id="detective-accuse-suspect">' + suspectsOptions + "</select>" +
-      '<label class="field-label detective-field-gap" for="detective-accuse-weapon">Qual arma?</label><select class="settings-select" id="detective-accuse-weapon">' + weaponOptions + "</select>" +
-      '<label class="field-label detective-field-gap" for="detective-accuse-room">Em qual local?</label><select class="settings-select" id="detective-accuse-room">' + roomOptions + "</select>" +
+      '<p class="field-label">Suspeito</p><div class="detective-choice-grid suspect-choice-grid">' + suspectsOptions + "</div>" +
+      '<p class="field-label detective-field-gap">Arma</p><div class="detective-choice-grid weapon-choice-grid">' + weaponOptions + "</div>" +
+      '<p class="field-label detective-field-gap">Local</p><div class="detective-choice-grid room-choice-grid">' + roomOptions + "</div>" +
       '<button class="primary-button full-button" data-detective-action="accuse-confirm">Conferir o envelope confidencial <span>▤</span></button>' +
       '<button class="secondary-button full-button" data-detective-action="cancel-accuse">Voltar ao turno</button>'
     );
   }
 
   function confirmAccusation() {
-    const suspectId = $("#detective-accuse-suspect", overlay).value;
-    const weaponIndex = Number($("#detective-accuse-weapon", overlay).value);
-    const roomId = $("#detective-accuse-room", overlay).value;
+    const pick = state.match.accusationPick;
+    const suspectId = pick && pick.suspectId;
+    const weaponIndex = pick && pick.weaponIndex;
+    const roomId = pick && pick.roomId;
     const guess = ["suspect:" + suspectId, "weapon:" + weaponIndex, "room:" + roomId];
     const m = state.match;
     if (guess.every((id) => m.solution.includes(id))) {
@@ -743,7 +889,7 @@
     }
     const solutionCards = m.solution.map((id) => cardById[id]);
     const solutionMarkup = solutionCards.map((card) =>
-      '<div class="detective-solution-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
+      '<div class="detective-solution-card"><span class="detective-card-visual">' + cardArt(card) + '</span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
     ).join("");
     show(
       '<div class="game-progress"><span>DETETIVE · FIM DE JOGO</span><b>ENVELOPE ABERTO</b></div>' +
@@ -771,6 +917,7 @@
     else if (action === "private-return") renderTurnStart();
     else if (action === "roll") startRoll();
     else if (action === "end-move") endMovement();
+    else if (action === "undo-step") undoStep();
     else if (action === "suggest-open") renderSuggestion();
     else if (action === "suggest-confirm") confirmSuggestion();
     else if (action === "skip-suggestion") advanceTurn();
