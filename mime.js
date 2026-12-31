@@ -148,6 +148,10 @@
     state.category = $("#mime-category", overlay).value;
     state.seconds = Number($("#mime-seconds", overlay).value);
     state.match = {
+      categoryLabel: state.category === "all" ? "Variado" : ({
+        comida: "Comida", animais: "Animais", lugares: "Lugares", objetos: "Objetos",
+        personagens: "Personagens", filmes: "Filmes e séries", jogos: "Jogos", esportes: "Esportes"
+      })[state.category],
       order: shuffle(state.players.map((_, index) => index)),
       turn: 0,
       scores: state.players.map(() => 0),
