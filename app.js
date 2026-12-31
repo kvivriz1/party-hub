@@ -21,6 +21,11 @@
       name: "Mímica",
       icon: "✳",
       description: "Faça a equipe acertar usando gestos e criatividade, sem falar."
+    },
+    stop: {
+      name: "Stop! (Adedonha)",
+      icon: "✎",
+      description: "Uma letra, várias categorias. Preencha sua folha em segredo e dispute a maior pontuação."
     }
   };
 
