@@ -404,6 +404,13 @@
     return roomById[roomId] ? roomById[roomId].name : "Corredor";
   }
 
+  function positionLabel(nodeId) {
+    if (roomById[nodeId]) return roomName(nodeId);
+    const point = pathPoints[nodeId];
+    if (point) return "Corredor " + String.fromCharCode(65 + point.col) + (point.row + 1);
+    return "Corredor";
+  }
+
   function characterArt(suspectId, extraClass = "") {
     const index = suspects.findIndex((suspect) => suspect.id === suspectId);
     const safeIndex = Math.max(0, index);
@@ -448,7 +455,7 @@
     }
 
     const pawn = currentPawn();
-    const positionName = roomById[pawn.position] ? roomName(pawn.position) : "Corredor";
+    const positionName = positionLabel(pawn.position);
     const pulled = pawn.pulled === true && roomById[pawn.position];
     const passage = secretPassages[pawn.position] && m.passageUses[m.current] < 3;
     const pulledNotice = pulled
