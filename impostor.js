@@ -80,6 +80,7 @@
   }
 
   function showOverlay(html) {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays("impostor-overlay");
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "impostor-overlay";
