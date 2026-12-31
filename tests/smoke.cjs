@@ -68,7 +68,7 @@ async function testStop(page) {
   }
 
   await page.locator('[data-stop-action="finish"]').click();
-  assert.equal(await page.locator(".ranking-list .ranking-row").count(), 2, "Stop should show a final ranking");
+  assert.equal(await page.locator("#stop-game-overlay .ranking-list .ranking-row").count(), 2, "Stop should show a final ranking");
   await page.locator('[data-stop-action="home"]').click();
 }
 
@@ -88,7 +88,7 @@ async function testWhoAmI(page) {
   await page.locator('[data-who-action="begin-turn"]').click();
   await page.locator('[data-who-action="end-turn"]').click();
   await page.locator('[data-who-action="next-player"]').click();
-  assert.equal(await page.locator(".ranking-list .ranking-row").count(), 2, "Who Am I should show a final ranking");
+  assert.equal(await page.locator("#whoami-game-overlay .ranking-list .ranking-row").count(), 2, "Who Am I should show a final ranking");
   await page.locator('[data-who-action="home"]').click();
 }
 
@@ -99,21 +99,21 @@ async function testBattleship(page) {
   await page.locator('[data-naval-action="start"]').click();
 
   await page.locator('[data-naval-action="see-fleet"]').click();
-  assert.equal(await page.locator(".naval-private-grid .naval-cell.has-ship").count(), 7, "First player fleet should contain seven ship cells");
+  assert.equal(await page.locator("#battleship-game-overlay .naval-private-grid .naval-cell.has-ship").count(), 7, "First player fleet should contain seven ship cells");
   await page.locator('[data-naval-action="confirm-fleet"]').click();
 
   await page.locator('[data-naval-action="see-fleet"]').click();
-  assert.equal(await page.locator(".naval-private-grid .naval-cell.has-ship").count(), 7, "Second player fleet should contain seven ship cells");
+  assert.equal(await page.locator("#battleship-game-overlay .naval-private-grid .naval-cell.has-ship").count(), 7, "Second player fleet should contain seven ship cells");
   await page.locator('[data-naval-action="confirm-fleet"]').click();
 
   await page.locator('[data-naval-action="ready-turn"]').click();
-  assert.equal(await page.locator(".naval-target-grid [data-naval-cell]").count(), 49, "Target ocean should contain 49 coordinates");
-  await page.locator(".naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
+  assert.equal(await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]").count(), 49, "Target ocean should contain 49 coordinates");
+  await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
   assert.equal(await page.locator(".result-hero").count(), 1, "First shot should produce a result");
   await page.locator('[data-naval-action="next-turn"]').click();
 
   await page.locator('[data-naval-action="ready-turn"]').click();
-  assert.equal(await page.locator(".naval-target-grid [data-naval-cell]").count(), 49, "Second player should receive a separate target ocean");
+  assert.equal(await page.locator("#battleship-game-overlay .naval-target-grid [data-naval-cell]").count(), 49, "Second player should receive a separate target ocean");
   await page.locator(".naval-target-grid [data-naval-cell]:not(:disabled)").first().click();
   assert.equal(await page.locator(".result-hero").count(), 1, "Second shot should produce a result");
   await page.locator('[data-naval-action="home"]').click();
