@@ -98,3 +98,26 @@
   .game-heading h1{font-size:39px;letter-spacing:-2px}
   .privacy-card,.role-card{padding:20px 16px}
 }
+
+
+/* Impostor rules: teammate visibility, abstention and multi-round eliminations */
+.teammate-label{margin-top:16px}
+#imp-know-hint{padding-left:1px}
+.allies-card{margin-top:13px;padding:13px;border:1px solid #f28acb45;border-radius:11px;background:#f28acb0c;text-align:left}
+.allies-card small,.allies-card strong{display:block}
+.allies-card small{margin-bottom:5px;color:#d99abe;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.allies-card strong{color:#f5d4e8;font-size:12px;line-height:1.5}
+.vote-skip{width:100%;min-height:45px;margin-top:9px;padding:0 13px;border:1px dashed #ffffff30;border-radius:11px;background:#ffffff05;color:#bfc2d2;font-size:11px;font-weight:700;cursor:pointer}
+.vote-skip.selected{border:1px solid #a78bfa;background:#a78bfa20;color:#dfd2ff}
+.round-outcome{margin:14px 0;padding:19px;border:1px solid var(--line);border-radius:16px;background:#ffffff06;text-align:center}
+.round-outcome>span{display:block;margin-bottom:5px;font-size:30px}
+.round-outcome>strong{display:block;font:700 18px "Space Grotesk"}
+.round-outcome>p{max-width:420px;margin:7px auto 0;color:var(--muted);font-size:10px;line-height:1.5}
+.round-outcome.impostor-out{border-color:#f28acb48;background:#f28acb0b}
+.round-outcome.impostor-out>span{color:var(--pink)}
+.round-outcome.normal-out{border-color:#65d9d044;background:#65d9d008}
+.round-outcome.normal-out>span{color:var(--cyan)}
+.round-outcome.no-elimination{border-color:#c4ed8340;background:#c4ed8308}
+.round-outcome.no-elimination>span{color:var(--lime)}
+.abstention-row{border-style:dashed;color:#a8adbf}
+.revealed-player small{margin-left:5px;color:#9ca1b4;font-size:7px;letter-spacing:.5px}
