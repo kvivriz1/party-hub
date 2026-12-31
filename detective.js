@@ -139,7 +139,7 @@
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "detective-game-overlay";
-      overlay.className = "sub-screen detective-game-overlay hidden";
+      overlay.className = "sub-screen impostor-overlay detective-game-overlay hidden";
       document.body.append(overlay);
     }
     [
@@ -370,7 +370,7 @@
       '<div class="game-progress"><span>DETETIVE · TURNO ' + m.turn + "</span><b>JOGADOR " + (m.current + 1) + " / " + state.players.length + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1><span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>Personagem: " + escapeHTML(suspectById[player.suspectId].name) + " · Posição atual: " + escapeHTML(positionName) + ".</p></div>" +
       pulledNotice +
-      '<button class="secondary-button full-button" data-detective-action="private-return">Ver minhas cartas e anotações <span>▤</span></button>' +
+      '<button class="secondary-button full-button" data-detective-action="open-private">Ver minhas cartas e anotações <span>▤</span></button>' +
       (pulled ? '<button class="primary-button full-button" data-detective-action="suggest-open">Dar sugestão nesta sala <span>→</span></button>' : "") +
       '<button class="primary-button full-button" data-detective-action="roll">' + (roomById[pawn.position] ? "Rolar dado para sair da sala" : "Rolar o dado e mover") + " <span>🎲</span></button>" +
       passageButton +
@@ -739,7 +739,8 @@
       m.dealIndex += 1;
       if (m.dealIndex >= state.players.length) beginTurns();
       else renderDealHandoff();
-    } else if (action === "private-return") renderPrivateHand(false);
+    } else if (action === "open-private") renderPrivateHand(false);
+    else if (action === "private-return") renderTurnStart();
     else if (action === "roll") startRoll();
     else if (action === "end-move") endMovement();
     else if (action === "suggest-open") renderSuggestion();
@@ -755,7 +756,10 @@
     else if (action === "disproof-done") advanceTurn();
     else if (action === "accuse-open") renderAccusation();
     else if (action === "accuse-confirm") confirmAccusation();
-    else if (action === "cancel-accuse") renderTurnStart();
+    else if (action === "cancel-accuse") {
+      if (m.movement) renderMovement();
+      else renderTurnStart();
+    }
     else if (action === "next-turn") advanceTurn();
     else if (action === "secret-passage") {
       const destination = secretPassages[currentPawn().position];
