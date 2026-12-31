@@ -662,6 +662,7 @@
     const player = currentPlayer();
     const pawn = currentPawn();
     const roll = Math.floor(Math.random() * 6) + 1;
+    if (window.partyHubSound) window.partyHubSound("dice");
     m.movement = {
       roll,
       remaining: roll,
@@ -677,6 +678,7 @@
   function moveOneStep(nodeId) {
     const m = state.match;
     if (!canStepTo(nodeId)) return;
+    if (window.partyHubSound) window.partyHubSound("move");
     const pawn = currentPawn();
     const previousPosition = pawn.position;
     m.movement.history.push({
@@ -704,6 +706,7 @@
     const m = state.match;
     if (!m.movement || !m.movement.history.length) return;
     const last = m.movement.history.pop();
+    if (window.partyHubSound) window.partyHubSound("move");
     currentPawn().position = last.from;
     currentPlayer().visitedFirstRoom = last.hadVisitedFirstRoom;
     m.movement.visited.delete(last.to);
@@ -908,9 +911,11 @@
     const guess = ["suspect:" + suspectId, "weapon:" + weaponIndex, "room:" + roomId];
     const m = state.match;
     if (guess.every((id) => m.solution.includes(id))) {
+      if (window.partyHubSound) window.partyHubSound("success");
       finishGame(currentPlayer());
       return;
     }
+    if (window.partyHubSound) window.partyHubSound("warning");
     currentPlayer().eliminated = true;
     show(
       '<div class="game-progress"><span>ENVELOPE CONFIDENCIAL</span><b>RESULTADO PRIVADO</b></div>' +
