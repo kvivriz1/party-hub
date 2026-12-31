@@ -86,7 +86,7 @@
       '<div class="wave-reveal-values"><span>Alvo: <b>'+m.target+'%</b></span><span>Palpite: <b>'+m.guess+'%</b></span></div></div>'+
       '<div class="result-hero '+(points>=2?"result-group":"result-draw")+'"><p class="eyebrow">'+points+' PONTOS</p><div class="result-symbol">'+(points?"✦":"↔")+'</div><h1>'+(points>=3?"Na mosca!":points?"Boa leitura!":"A onda passou longe.")+'</h1><p>Diferença de '+distance+' pontos na escala.</p></div>'+
       '<div class="wave-score-strip"><span>AZUL <b>'+m.scores[0]+'</b></span><span>LARANJA <b>'+m.scores[1]+'</b></span></div>'+
-      '<button class="primary-button full-button" data-wave-action="next">'+(m.round+1<m.total?"Próxima equipe":"Ver resultado final")+' <span>→</span></button>');
+      '<button class="primary-button full-button" data-wave-action="next">'+(m.round+1<m.total?"Próxima equipe":"Ver resultado final")+' <span>→</span></button><button class="secondary-button full-button" data-wave-action="home">Voltar aos jogos</button>');
   }
   function finish(){
     const m=state.match,highest=Math.max(...m.scores),winners=m.scores.map((score,index)=>score===highest?index:-1).filter(x=>x>=0);
