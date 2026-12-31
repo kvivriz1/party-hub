@@ -190,7 +190,20 @@ async function testDetectivePawn(page) {
     await testDetectivePawn(page);
 
     assert.deepEqual(errors, [], "No uncaught browser exceptions should occur");
-    console.log("Party Hub browser smoke tests passed.");
+
+    await page.reload({ waitUntil: "networkidle" });
+    const controllerActive = await page.evaluate(() => Boolean(navigator.serviceWorker && navigator.serviceWorker.controller));
+    assert.equal(controllerActive, true, "The service worker should control the loaded page before the offline check");
+    await page.context().setOffline(true);
+    try {
+      await page.reload({ waitUntil: "domcontentloaded", timeout: 15000 });
+      await page.locator(".game-card").first().waitFor({ state: "visible", timeout: 10000 });
+      assert.equal(await page.locator(".game-card").count(), 7, "The cached home page should load all games while offline");
+    } finally {
+      await page.context().setOffline(false);
+    }
+
+    console.log("Party Hub browser smoke tests passed, including offline navigation.");
   } finally {
     await browser.close();
     server.close();
