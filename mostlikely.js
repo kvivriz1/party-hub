@@ -86,7 +86,7 @@
       '<p>'+(winners.length?high+' voto(s) nesta situação.':'Todo mundo se absteve.')+'</p></div>'+
       '<div class="most-prompt-card compact-most-prompt"><small>SITUAÇÃO</small><strong>'+UI.escape(m.prompt)+'</strong></div>'+
       '<div class="ranking-list">'+result.map((entry,index)=>'<div class="ranking-row"><span class="ranking-position">'+(index+1)+'</span><strong>'+UI.escape(entry.name)+'</strong><b>'+entry.count+' voto(s)</b></div>').join("")+'</div>'+
-      '<button class="primary-button full-button" data-most-action="next">'+(m.round+1<m.rounds?"Próxima situação":"Ver resultado geral")+' <span>→</span></button>');
+      '<button class="primary-button full-button" data-most-action="next">'+(m.round+1<m.rounds?"Próxima situação":"Ver resultado geral")+' <span>→</span></button><button class="secondary-button full-button" data-most-action="home">Voltar aos jogos</button>');
   }
   function finish(){
     const m=state.match,high=Math.max(...m.totalVotes),winners=m.players.filter((_,index)=>m.totalVotes[index]===high&&high>0);
