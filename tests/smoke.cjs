@@ -125,7 +125,7 @@ async function testStop(page) {
     for (let category = 0; category < 8; category += 1) {
       await page.locator('[data-stop-action="review-next"]').click();
     }
-    assert.equal(await page.locator(".result-hero").count(), 1, "Stop should resolve a completed round");
+    assert.equal(await page.locator("#stop-game-overlay .result-hero").count(), 1, "Stop should resolve a completed round in its active overlay");
     if (round < 2) await page.locator('[data-stop-action="next-round"]').click();
   }
 
