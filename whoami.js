@@ -258,8 +258,13 @@
   function drawNextWord() {
     const m = state.match;
     if (!m.deck.length) {
-      finishTurn(false);
-      return;
+      const previous = m.activeCard;
+      m.deck = shuffle(m.used.filter((card) => !previous || card.word !== previous.word));
+      m.used = previous ? [previous] : [];
+      if (!m.deck.length) {
+        finishTurn(false);
+        return;
+      }
     }
     const card = m.deck.pop();
     m.activeCard = card;
