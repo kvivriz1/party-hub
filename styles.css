@@ -302,3 +302,133 @@
   .detective-path-tile{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px);touch-action:manipulation}
   .detective-room-tile{touch-action:manipulation}
 }
+
+
+/* Detective board redesign: illustrated rooms, readable corridors and thumb controls */
+.detective-stage{width:min(100%,900px)}
+.detective-board-frame{padding:9px;border:1px solid #c99b5e55;border-radius:20px;background:linear-gradient(145deg,#252a34,#171b25);box-shadow:0 18px 50px #0005,inset 0 1px #fff1}
+.detective-board{position:relative;aspect-ratio:1/1.02;min-height:390px;max-height:760px;overflow:hidden;border:1px solid #d8b67b66;border-radius:13px;background:
+  radial-gradient(ellipse at 50% 50%,#495052 0%,#343a3f 55%,#242b31 100%),
+  linear-gradient(135deg,#423d35,#202830);box-shadow:inset 0 0 50px #080b11a6}
+.detective-board:before{content:"";position:absolute;inset:3%;border:1px solid #f0d6a31f;border-radius:10px;pointer-events:none;z-index:1}
+.detective-board:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:
+  repeating-linear-gradient(0deg,transparent 0 24px,#ffffff08 25px 26px),
+  repeating-linear-gradient(90deg,transparent 0 24px,#ffffff08 25px 26px);opacity:.38}
+.detective-board-lines{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.detective-board-lines .board-path-edge{stroke:#13191f;stroke-width:6.3;stroke-linecap:round;opacity:.88}
+.detective-board-lines .board-path-center{stroke:#b5aa91;stroke-width:4.5;stroke-linecap:round;opacity:.95}
+.detective-board-lines .board-door-edge{stroke:#171c22;stroke-width:5.4;stroke-linecap:round}
+.detective-board-lines .board-door-center{stroke:#d9ad6c;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2.2 1.1}
+.detective-room-tile{z-index:3;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-items:stretch;gap:0;padding:3px;border:2px solid #b48a50;border-radius:9px;background:linear-gradient(145deg,#584532,#28262a);box-shadow:0 3px 8px #0009,inset 0 1px #fff3;overflow:hidden;color:#fff0d6;cursor:default}
+.detective-room-tile:disabled{opacity:1}
+.detective-room-tile.is-current{border:2px solid #63e1d7;box-shadow:0 0 0 3px #65d9d033,0 0 17px #65d9d088;z-index:4}
+.detective-room-tile.is-reachable{border:2px solid #ffe19a;box-shadow:0 0 0 3px #f6c96d33,0 0 18px #f6c96d8a;cursor:pointer;animation:detective-room-pulse 1.5s ease-in-out infinite}
+.detective-room-tile.is-visited:not(.is-current){filter:saturate(.7);border-color:#6fc8b5}
+.detective-room-scene{display:block;min-height:0;overflow:hidden;border-radius:5px;background:#24282d}
+.detective-room-scene .detective-art-svg{width:100%;height:100%;display:block;object-fit:cover}
+.detective-room-label{position:relative;z-index:1;display:block;min-height:18px;padding:3px 2px 2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#1b2028,#2c3036);color:#ffebc9;font:700 clamp(7px,1.65vw,11px)/1.05 "Space Grotesk";text-align:center;text-shadow:0 1px 2px #000;overflow-wrap:anywhere}
+.detective-room-tokens{position:absolute;top:4px;right:4px;z-index:5;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;max-width:50%}
+.detective-room-token,.detective-room-weapon{width:18px;height:18px;display:block;padding:1px;border:1px solid #ffe7af;border-radius:50%;background:#14191e;box-shadow:0 1px 3px #0009;overflow:hidden}
+.detective-room-weapon{border-radius:5px}
+.detective-room-weapon .detective-art-svg{width:100%;height:100%}
+.detective-path-tile{z-index:4;width:clamp(34px,9.5vw,45px);height:clamp(34px,9.5vw,45px);border:2px solid #e2d4b8;border-radius:11px;background:linear-gradient(145deg,#b8aa91,#6a665d);box-shadow:0 2px 5px #000a,inset 0 1px #fff8;touch-action:manipulation}
+.detective-path-tile:disabled{opacity:1}
+.detective-path-tile.is-current{border:3px solid #69f2e5;background:#245b5f;box-shadow:0 0 0 4px #63e1d733,0 0 18px #63e1d7a8}
+.detective-path-tile.is-reachable{border:3px solid #ffdf98;background:linear-gradient(145deg,#ffdf9b,#ad7438);box-shadow:0 0 0 4px #f6c96d2b,0 0 16px #f6c96d88;cursor:pointer;animation:detective-room-pulse 1.5s ease-in-out infinite}
+.detective-path-tile.is-visited:not(.is-current){background:#537e76;border-color:#9dd6c5}
+.detective-path-avatar{position:absolute;inset:2px;display:block;overflow:hidden;border:1px solid #f7e1b1;border-radius:8px;background:#14191e}
+.detective-path-avatar .detective-character-art{width:100%;height:100%;border-radius:6px}
+.detective-character-art{display:block;flex:none;width:52px;height:62px;border-radius:9px;background-image:url("./assets/detective/characters.webp");background-size:400% 200%;background-position:var(--portrait-x,0%) var(--portrait-y,0%);background-repeat:no-repeat;background-color:#35303a;box-shadow:inset 0 0 0 1px #f1d7a455}
+.detective-player-portrait .detective-character-art{width:48px;height:55px}
+.detective-player-portrait{display:block;flex:none}
+.detective-art-svg{display:block;width:100%;height:100%;overflow:visible}
+.detective-room-weapon .detective-art-svg{width:100%;height:100%}
+.detective-map-legend{gap:8px 13px;margin:13px 2px;color:#c2c5ce;font-size:10px}
+.detective-map-legend>span{min-height:22px}
+.legend-corridor{width:11px;height:11px;border:2px solid #e5d2ad;border-radius:4px;background:#8e8677}
+.legend-door{width:11px;height:11px;border:2px solid #e4b76f;border-radius:3px;background:#574330}
+.legend-active{width:11px;height:11px;border:2px solid #69f2e5;border-radius:4px;background:#245b5f}
+@keyframes detective-room-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+
+/* Thumb-first map controls */
+.detective-move-controls{margin:15px 0 12px;padding:15px;border:1px solid #c89b5d55;border-radius:16px;background:linear-gradient(145deg,#242936,#1a1f29)}
+.detective-controls-title{margin:0 0 12px;color:#d9bd8e;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.detective-direction-pad{width:min(100%,270px);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,58px);grid-template-areas:". up ." "left . right" ". down .";gap:5px}
+.detective-direction-button{min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;border:1px solid #c89b5d77;border-radius:12px;background:linear-gradient(145deg,#39404b,#262c36);color:#f3dfba;cursor:pointer;touch-action:manipulation}
+.detective-direction-button:disabled{opacity:.25;filter:grayscale(1);cursor:not-allowed}
+.detective-direction-button strong{font:700 22px "Space Grotesk"}
+.detective-direction-button small{font-size:8px;font-weight:800}
+.detective-direction-button.dir-up{grid-area:up}
+.detective-direction-button.dir-left{grid-area:left}
+.detective-direction-button.dir-right{grid-area:right}
+.detective-direction-button.dir-down{grid-area:down}
+.detective-direction-button:not(:disabled):active,.detective-enter-room:active,.detective-exit-control:active{transform:scale(.96)}
+.detective-room-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.detective-enter-room{min-width:0;min-height:54px;display:flex;align-items:center;gap:8px;padding:7px;border:1px solid #dbac67;border-radius:10px;background:#4b3929;color:#f8e4bd;text-align:left;cursor:pointer}
+.detective-enter-room .detective-art-svg{width:40px;height:32px;flex:none;border-radius:5px}
+.detective-enter-room span{min-width:0;flex:1;font-size:10px;font-weight:800;overflow-wrap:anywhere}
+.detective-enter-room b{font-size:17px}
+.detective-exit-control{width:100%;min-height:58px;display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;gap:1px 9px;padding:9px 13px;border:1px solid #dbac67;border-radius:12px;background:#4b3929;color:#f8e4bd;text-align:left;cursor:pointer}
+.detective-exit-control>span{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:#725638;font-size:23px}
+.detective-exit-control>b{font-size:12px}
+.detective-exit-control>small{color:#c6ad86;font-size:9px}
+.detective-blocked-message{margin:0;color:#a9adbd;font-size:11px;line-height:1.5}
+.detective-undo{border-color:#65d9d066;color:#a7e7de}
+
+/* Visual cards for people, rooms and weapons */
+.detective-choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0 14px}
+.detective-choice-card{min-width:0;min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:7px 5px;border:1px solid #ffffff20;border-radius:11px;background:linear-gradient(145deg,#2b303c,#202530);color:#e9e5db;text-align:center;cursor:pointer}
+.detective-choice-card .detective-character-art{width:100%;height:auto;aspect-ratio:1/1.1;border-radius:7px}
+.detective-choice-card .detective-art-svg{width:100%;height:49px;padding:3px}
+.detective-choice-card strong{font-size:9px;line-height:1.2;overflow-wrap:anywhere}
+.detective-choice-card.is-selected{border:2px solid #e8c07a;background:linear-gradient(145deg,#57452f,#34303a);box-shadow:0 0 0 2px #e8c07a22,0 0 15px #e8c07a33}
+.weapon-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.weapon-choice{min-height:84px}
+.room-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.room-choice .detective-art-svg{height:58px;padding:0;border-radius:6px}
+.room-choice strong{font-size:9px}
+.detective-suggestion-card{display:grid;grid-template-columns:74px 1fr;grid-template-rows:auto auto;gap:3px 12px;align-items:center;text-align:left}
+.detective-suggestion-card .detective-card-visual{grid-row:1/3;width:74px;height:56px;margin:0}
+.detective-suggestion-card small{align-self:end}
+.detective-suggestion-card strong{align-self:start;font-size:19px}
+.detective-card-visual{width:46px;height:46px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:#171d26}
+.detective-card-visual .detective-art-svg{width:100%;height:100%}
+.detective-card-visual .detective-character-art{width:100%;height:100%;border-radius:0}
+.detective-hand-card{display:grid;grid-template-columns:58px 1fr;grid-template-rows:auto auto;gap:3px 10px;align-items:center;min-height:82px}
+.detective-hand-card .detective-card-visual{grid-row:1/3;width:58px;height:66px}
+.detective-hand-card small{align-self:end}
+.detective-hand-card strong{align-self:start}
+.detective-note-art{width:27px;height:27px;flex:none;display:inline-flex;overflow:hidden;border-radius:5px;background:#222a34}
+.detective-note-art .detective-art-svg,.detective-note-art .detective-character-art{width:100%;height:100%}
+.detective-disproof-option{min-height:74px}
+.detective-disproof-option .detective-card-visual{width:54px;height:54px;flex:none}
+.detective-solution-card{min-height:114px}
+.detective-solution-card .detective-card-visual{width:70px;height:58px;margin:0 auto}
+.detective-solution-card .detective-character-art{width:100%;height:100%}
+.detective-player-row{grid-template-columns:54px minmax(75px,1fr) minmax(0,1.45fr) 34px}
+.detective-player-row>.detective-player-portrait{grid-column:auto;grid-row:auto}
+.detective-player-row .detective-character-art{width:48px;height:55px}
+.detective-player-name{font-size:11px}
+@media(max-width:620px){
+  .detective-stage{width:100%}
+  .detective-board-frame{padding:5px;border-radius:14px}
+  .detective-board{min-height:370px;border-radius:9px}
+  .detective-room-tile{padding:2px;border-radius:7px}
+  .detective-room-label{min-height:17px;font-size:clamp(7px,1.8vw,9px)}
+  .detective-room-token,.detective-room-weapon{width:15px;height:15px}
+  .detective-path-tile{width:clamp(34px,9vw,39px);height:clamp(34px,9vw,39px);border-radius:9px}
+  .detective-path-avatar{inset:1px;border-radius:7px}
+  .detective-direction-pad{grid-template-rows:repeat(3,54px);width:min(100%,245px)}
+  .detective-room-shortcuts{grid-template-columns:1fr}
+  .detective-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .detective-choice-card{min-height:82px;padding:5px 3px}
+  .detective-choice-card strong{font-size:8px}
+  .detective-choice-card .detective-art-svg{height:43px}
+  .room-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .room-choice .detective-art-svg{height:48px}
+  .detective-player-row{grid-template-columns:48px minmax(0,1fr) 34px}
+  .detective-player-row>.detective-player-portrait{grid-column:1;grid-row:1/3}
+  .detective-player-row .detective-character-select{grid-column:2;grid-row:2}
+  .detective-player-row .detective-player-name{grid-column:2;grid-row:1}
+  .detective-player-row .remove-player{grid-column:3;grid-row:1/3}
+}
