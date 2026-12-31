@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.8.0 — peão destacado, sons opcionais e Stop!
+## Versão 0.9.0 — novos jogos, peão destacado e sons opcionais
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -48,6 +48,12 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - Conferência coletiva por categoria, com opção de contestar respostas.
 - Pontuação: 10 pontos por resposta válida única, 5 por resposta válida repetida e 0 por resposta vazia, com letra errada ou invalidada.
 
+### Quem Sou Eu?
+- De 2 a 12 participantes, com baralhos de animais, personagens, profissões, comidas, objetos, lugares, filmes/séries e jogos.
+- Tempo configurável de 45, 60, 90 ou 120 segundos por participante.
+- A palavra fica visível para o grupo; a pessoa da vez segura o celular voltado para os demais e tenta adivinhar pelas pistas.
+- Cada acerto vale 1 ponto; é possível pular palavras ou encerrar o turno antes do tempo.
+
 ## Guia de regras
 A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
 
@@ -78,5 +84,6 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `assets/detective/weapons.svg` — ilustrações das armas.
 - `mime.js` — palavras, cronômetro e pontuação da Mímica.
 - `stop.js` — Stop/Adedonha com folhas privadas, conferência e pontuação.
+- `whoami.js` — Quem Sou Eu com baralhos, cronômetro e pontuação por acertos.
 - `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
 - `README.md` — documentação do projeto.
