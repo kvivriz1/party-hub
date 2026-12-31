@@ -716,3 +716,187 @@
 @media(max-width:370px){
   .game-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Discovery tools for the expanded 14-game catalog */
+.game-discovery{display:grid;gap:10px;margin:0 0 16px}
+.game-search-wrap{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#ffffff06;color:#9ca4b8}
+.game-search-wrap>span{font-size:20px}
+.game-search-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f3f1ec;font-size:12px}
+.game-search-wrap input::placeholder{color:#81889a}
+.game-filters{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
+.game-filter{flex:none;min-height:33px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#ffffff05;color:#aeb5c7;font-size:9px;font-weight:900;cursor:pointer}
+.game-filter.is-active{border-color:#9d8de9aa;background:#9d8de922;color:#e2d8ff}
+.game-card.is-filtered-out{display:none}
+#game-empty{margin:15px 0;padding:20px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);text-align:center;font-size:12px}
+.game-count{white-space:nowrap}
+.rules-tabs{scrollbar-width:thin;overscroll-behavior-x:contain}
+.rules-tab{flex:none}
+.party-game-stage{width:min(100%,720px)}
+.party-game-stage .game-heading{max-width:640px}
+.party-game-stage .game-heading p{line-height:1.55}
+
+/* Ito */
+.card-ito{--card-accent:#d7b36e}.card-ito .game-tag{color:#e6c88f}
+.ito-art{display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#70552b,#24232d 72%)}
+.ito-art span,.ito-art b{width:55px;height:70px;display:grid;place-items:center;border:1px solid #e7c785;border-radius:10px;background:linear-gradient(145deg,#ffe4a6,#b98b49);color:#392b1b;font:700 25px "Space Grotesk";box-shadow:0 8px 20px #0006}
+.ito-art span{transform:rotate(-10deg)}.ito-art b{transform:rotate(8deg)}.ito-art i{color:#f7e6be;font:700 26px "Space Grotesk";font-style:normal}
+.ito-game-overlay{--game-accent:#e4bd76}
+.ito-how-card{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:14px;border:1px solid #d6ae6744;border-radius:13px;background:#d6ae670d}
+.ito-how-card>b{flex:none;color:#f4d59b;font:700 19px "Space Grotesk"}
+.ito-how-card strong{display:block;color:#f0d5a5;font:700 13px "Space Grotesk"}
+.ito-how-card p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.ito-theme-card{display:flex;flex-direction:column;gap:8px;margin:18px 0;padding:18px;border:1px solid #d6ae6770;border-radius:15px;background:radial-gradient(circle at 50% 0%,#594324,#24232b 80%);text-align:center}
+.ito-theme-card small,.ito-secret-card small{color:#e7c991;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.ito-theme-card strong{color:#fff0d1;font:700 19px "Space Grotesk"}
+.ito-secret-card{display:flex;flex-direction:column;align-items:center;gap:13px;margin:20px 0;padding:30px 15px;border:2px solid #e4bd76;border-radius:20px;background:radial-gradient(circle at 50% 5%,#6f5229,#26232b 80%);box-shadow:0 15px 35px #0005}
+.ito-secret-card strong{color:#ffe6b3;font:700 clamp(58px,14vw,92px)/1 "Space Grotesk"}
+.ito-secret-card span{color:#e3cfad;font-size:11px}
+.ito-clue-form{display:grid;gap:10px}
+.ito-order-list,.ito-reveal-list{display:grid;gap:8px;margin:18px 0}
+.ito-order-card{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:10px;border:1px solid #d6ae6744;border-radius:11px;background:#ffffff05}
+.ito-order-number{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#d6ae671a;color:#f1d39c;font:700 11px "Space Grotesk"}
+.ito-order-card>div:nth-child(2){min-width:0;display:flex;flex-direction:column;gap:4px}
+.ito-order-card small{color:#b9a9c1;font-size:9px;font-weight:800}
+.ito-order-card strong{color:#f5eee2;font-size:12px;overflow-wrap:anywhere}
+.ito-order-controls{display:flex;gap:5px}
+.ito-order-controls button{width:34px;height:34px;border:1px solid #d6ae6755;border-radius:8px;background:#d6ae6710;color:#f3d49a;font-size:16px;cursor:pointer}
+.ito-order-controls button:disabled{opacity:.25;cursor:default}
+.ito-team-note{margin:12px 0;padding:11px;border:1px solid #d6ae6744;border-radius:10px;color:#e3c99c;background:#d6ae670b;text-align:center;font-size:10px}
+.ito-reveal-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#ffffff05}
+.ito-reveal-row>span{color:#c7b48c;font-size:10px}.ito-reveal-row strong{font-size:11px}.ito-reveal-row>b{color:#f2d29a;font:700 18px "Space Grotesk"}
+.ito-reveal-row.is-wrong{border-color:#d97e7966;background:#d97e790b}
+
+/* Spyfall */
+.card-spyfall{--card-accent:#8fa1c9}.card-spyfall .game-tag{color:#aebee1}
+.spyfall-art{display:flex;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#364469,#1e2333 72%)}
+.spyfall-art span{color:#d5dff9;font-size:58px}.spyfall-art i{color:#f3d08e;font:700 36px "Space Grotesk";font-style:normal}.spyfall-art b{color:#9faee0;font-size:28px}
+.spyfall-game-overlay{--game-accent:#9daee1}
+.spy-how-card{display:flex;gap:12px;align-items:center;margin-bottom:16px;padding:14px;border:1px solid #90a5d255;border-radius:13px;background:#90a5d20d}
+.spy-how-card>b{width:45px;height:45px;display:grid;place-items:center;flex:none;border-radius:12px;background:#90a5d222;color:#d6e0fb;font:700 25px "Space Grotesk"}
+.spy-how-card strong{display:block;color:#d6e0fb;font:700 13px "Space Grotesk"}.spy-how-card p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.spy-player-list,.just-player-list{display:grid;gap:7px;margin-bottom:16px}
+.spy-handoff-card{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px 0;padding:22px;border:1px solid #90a5d266;border-radius:16px;background:radial-gradient(circle at 50% 0%,#3a4d78,#222633 78%)}
+.spy-handoff-card>span{color:#e0e7fc;font-size:45px}.spy-handoff-card strong{color:#f3f4ff;font:700 19px "Space Grotesk"}.spy-handoff-card small{color:#b8c6e8;font-size:8px;font-weight:900;letter-spacing:1px}
+.spy-secret-card{display:flex;flex-direction:column;align-items:center;gap:11px;margin:20px 0;padding:26px 18px;border:2px solid #91a7db88;border-radius:17px;background:radial-gradient(circle at 50% 0%,#364b75,#222634 80%);text-align:center}
+.spy-secret-card small{color:#bdcbed;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.spy-secret-card strong{color:#f3f4fd;font:700 clamp(28px,7vw,42px) "Space Grotesk"}
+.spy-secret-card p{margin:0;color:#c0cae1;font-size:11px;line-height:1.5}
+.spy-secret-card.is-spy{border-color:#e2a46f88;background:radial-gradient(circle at 50% 0%,#67422e,#2c2527 80%)}
+.spy-secret-card.is-spy strong{color:#ffc18d}
+.spy-timer-card{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0;padding:21px;border:1px solid #90a5d255;border-radius:14px;background:#90a5d20c}
+.spy-timer-card small{color:#b7c5e8;font-size:8px;font-weight:900;letter-spacing:1px}.spy-timer-card strong{color:#eef2ff;font:700 38px "Space Grotesk"}
+.spy-round-controls{display:grid;gap:9px}
+.spy-location-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.spy-location-grid button{justify-content:center;min-height:42px;padding:8px;font-size:10px}
+.spy-vote-list{display:grid;gap:7px;margin:18px 0}
+
+/* Just One */
+.card-justone{--card-accent:#c9a3e8}.card-justone .game-tag{color:#d6b8ef}
+.justone-art{display:flex;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#56406c,#252333 72%)}
+.justone-art span{color:#e2cafa;font-size:46px}.justone-art i{color:#f3d49e;font-size:30px;font-style:normal}.justone-art b{color:#bda1ed;font:700 40px "Space Grotesk"}
+.justone-game-overlay{--game-accent:#c5a4e7}
+.just-secret-word{display:flex;flex-direction:column;align-items:center;gap:12px;margin:18px 0;padding:27px 16px;border:2px solid #c5a4e777;border-radius:19px;background:radial-gradient(circle at 50% 0%,#503b65,#23232f 80%)}
+.just-secret-word small{color:#d7c1f1;font-size:8px;font-weight:900;letter-spacing:1px}.just-secret-word strong{color:#fff0cd;font:700 clamp(32px,8vw,52px) "Space Grotesk"}
+.just-clue-list,.just-visible-clues{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:18px 0}
+.just-clue-chip{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;padding:10px;border:1px solid #b99bdc66;border-radius:10px;background:#b99bdc0d;min-width:125px}
+.just-clue-chip input{grid-row:span 2;accent-color:#b99bdc}
+.just-clue-chip span{color:#f1e7f8;font-weight:800;font-size:12px}
+.just-clue-chip small{color:#bda9d2;font-size:8px;font-weight:900}
+.just-clue-chip.is-cancelled{border-color:#db817c66;background:#db817c0d;opacity:.55}
+.just-visible-clues span{padding:11px 15px;border:1px solid #b99bdc88;border-radius:10px;background:#b99bdc12;color:#f5eafa;font:700 14px "Space Grotesk"}
+.just-score-strip{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border:1px solid #b99bdc55;border-radius:11px;background:#b99bdc0e;color:#d7c4e9;font-size:9px;font-weight:900}
+.just-score-strip b{color:#f5d89d;font:700 22px "Space Grotesk"}
+
+/* Wavelength */
+.card-wavelength{--card-accent:#70cbd1}.card-wavelength .game-tag{color:#8ae4e4}
+.wavelength-art{display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle,#245c68,#202433 72%)}
+.wavelength-art span,.wavelength-art b{color:#9aebe5;font-size:43px}.wavelength-art i{color:#f2d191;font-size:34px;font-style:normal}
+.wavelength-game-overlay{--game-accent:#79d5d2}
+.wave-team-pill{display:inline-flex;margin:14px 0;padding:7px 13px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:1px}
+.wave-team-pill.team-blue{background:#5c8dc633;color:#b8d5ff;border:1px solid #81aee766}
+.wave-team-pill.team-orange{background:#d58f4a22;color:#ffd1a1;border:1px solid #d9a36c66}
+.wave-secret-spectrum,.wave-guess-panel,.wave-reveal-card{display:grid;gap:15px;margin:18px 0;padding:18px;border:1px solid #72cbd166;border-radius:15px;background:linear-gradient(145deg,#1d3b46,#222735)}
+.wave-extremes{display:flex;justify-content:space-between;gap:14px;color:#dbf1ed;font-size:11px;font-weight:800}
+.wave-extremes span:last-child{text-align:right}
+.wave-track{position:relative;height:15px;border:1px solid #9bdedc77;border-radius:999px;background:linear-gradient(90deg,#477a9a,#8b85a8,#d9a56b)}
+.wave-secret-dot,.wave-guess-dot,.wave-target-band{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.wave-secret-dot{width:22px;height:22px;border:3px solid #fef2d1;border-radius:50%;background:#e8ba70;box-shadow:0 0 0 4px #e8ba7044}
+.wave-guess-dot{width:8px;height:26px;border:2px solid white;border-radius:6px;background:#69e1d8;box-shadow:0 0 8px #69e1d8}
+.wave-target-band{height:28px;width:10%;border:1px solid #e8c47e88;border-radius:6px;background:#f6d59c66}
+.wave-secret-spectrum>strong{color:#f5d99f;font:700 24px "Space Grotesk";text-align:center}
+.wave-secret-spectrum>small{color:#a9d8d5;text-align:center;font-size:8px;font-weight:900;letter-spacing:1px}
+.wave-guess-panel input[type=range]{width:100%;accent-color:#77ded7}
+.wave-slider-value{display:flex;justify-content:space-between;align-items:center;color:#b8d9d6;font-size:9px;font-weight:900}
+.wave-slider-value strong{color:#fff0c9;font:700 23px "Space Grotesk"}
+.wave-reveal-values{display:flex;justify-content:space-between;color:#bbd9d6;font-size:10px}
+.wave-reveal-values b{color:#f5d49c}
+.wave-score-strip{display:flex;justify-content:space-around;gap:10px;margin:16px 0;padding:12px;border:1px solid #72cbd144;border-radius:12px;background:#72cbd10d}
+.wave-score-strip span{display:flex;flex-direction:column;align-items:center;gap:5px;color:#b8d9d6;font-size:8px;font-weight:900;letter-spacing:1px}
+.wave-score-strip b{color:#f5d49c;font:700 22px "Space Grotesk"}
+
+/* 5 Second Rule */
+.card-fivesecond{--card-accent:#e6a66b}.card-fivesecond .game-tag{color:#f1bd8c}
+.fivesecond-art{display:flex;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle,#76502e,#29232c 75%)}
+.fivesecond-art span{color:#ffdaa1;font:700 75px "Space Grotesk";text-shadow:0 6px 18px #0008}.fivesecond-art i{color:#f38d73;font-size:34px;font-style:normal}
+.fivesecond-game-overlay{--game-accent:#e7ae75}
+.five-turn-card{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px auto;padding:20px;width:170px;border:1px solid #e8b47777;border-radius:18px;background:radial-gradient(circle at 50% 0%,#704a2c,#27232b 80%)}
+.five-turn-card strong{color:#ffe0af;font:700 74px/1 "Space Grotesk"}.five-turn-card small{color:#e3ba88;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.five-question-card{margin:22px 0;padding:22px 17px;border:1px solid #e6ad7566;border-radius:17px;background:radial-gradient(circle at 50% 0%,#5a3a28,#24232b 80%);text-align:center}
+.five-question-card small{color:#efc18e;font-size:8px;font-weight:900;letter-spacing:1px}.five-question-card h1{margin:12px 0;color:#fff0d5;font:700 clamp(23px,6vw,35px)/1.2 "Space Grotesk"}
+.five-clock{display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px auto}
+.five-clock strong{color:#ffe0ac;font:700 65px/1 "Space Grotesk"}.five-clock small{color:#e6ba88;font-size:9px;font-weight:900;letter-spacing:1px}
+.five-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.five-actions button{min-height:54px;justify-content:center}
+
+/* Two Truths and a Lie */
+.card-twotruths{--card-accent:#b49de4}.card-twotruths .game-tag{color:#c8b8f1}
+.twotruths-art{display:flex;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#49406c,#252433 75%)}
+.twotruths-art span,.twotruths-art i,.twotruths-art b{font-size:42px;font-style:normal}.twotruths-art span{color:#91dfbf}.twotruths-art i{color:#80c3ee}.twotruths-art b{color:#ed8d89}
+.twotruths-game-overlay{--game-accent:#b8a5e7}
+.truth-statements-form{display:grid;gap:10px}
+.truth-statement-field{display:grid;gap:7px;padding:12px;border:1px solid #b8a5e755;border-radius:12px;background:#b8a5e70b}
+.truth-statement-field>span{color:#dacdf6;font-size:8px;font-weight:900;letter-spacing:1px}
+.truth-statement-field textarea{width:100%;min-height:64px;padding:10px;border:1px solid #ffffff1c;border-radius:8px;background:#171824;color:#f3edf9;font:inherit;font-size:12px;resize:vertical}
+.truth-radio{display:flex;align-items:center;gap:8px;color:#c5b8d9;font-size:10px}
+.truth-radio input{accent-color:#b49de4}
+.truth-public-statements{display:grid;gap:8px;margin:18px 0}
+.truth-public-statement,.truth-vote-option,.truth-result-statement{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:10px;padding:12px;border:1px solid #b8a5e755;border-radius:11px;background:#b8a5e70b}
+.truth-public-statement>b,.truth-vote-option>b,.truth-result-statement>b{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#b8a5e722;color:#ddd0f5;font:700 11px "Space Grotesk"}
+.truth-public-statement span,.truth-vote-option span,.truth-result-statement span{color:#f0eaf8;font-size:12px;line-height:1.5}
+.truth-vote-option{width:100%;text-align:left;cursor:pointer}
+.truth-vote-option:active{transform:scale(.99);border-color:#d9c7f4}
+.truth-result-statement{grid-template-columns:30px 1fr auto}
+.truth-result-statement strong{color:#8cdeb9;font-size:8px;letter-spacing:.6px}
+.truth-result-statement.is-lie{border-color:#dc898366;background:#dc89830f}
+.truth-result-statement.is-lie strong{color:#f0a09b}
+.truth-result-list{display:grid;gap:7px;margin:17px 0}
+.truth-vote-counts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.truth-vote-counts span{padding:7px 9px;border:1px solid var(--line);border-radius:8px;color:#c4bed1;font-size:9px}
+.truth-vote-counts b{margin-right:6px;color:#f0d49d}
+
+/* Most Likely */
+.card-mostlikely{--card-accent:#e2b979}.card-mostlikely .game-tag{color:#eed09a}
+.mostlikely-art{display:flex;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#70592f,#27232d 75%)}
+.mostlikely-art span{color:#f1d4a0;font:700 45px "Space Grotesk"}.mostlikely-art i{color:#9de1d8;font-size:33px;font-style:normal}.mostlikely-art b{color:#f5d99d;font-size:26px}
+.mostlikely-game-overlay{--game-accent:#dfbb7a}
+.most-prompt-card{display:flex;flex-direction:column;gap:10px;margin:18px 0;padding:20px;border:1px solid #dfbb7a66;border-radius:16px;background:radial-gradient(circle at 50% 0%,#5d4928,#25232d 78%);text-align:center}
+.most-prompt-card small{color:#eacb91;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.most-prompt-card strong{color:#fff0d3;font:700 clamp(21px,5.8vw,31px)/1.2 "Space Grotesk"}
+.most-prompt-card.compact-most-prompt{padding:13px;margin:12px 0}
+.most-prompt-card.compact-most-prompt strong{font-size:13px}
+.most-vote-list{display:grid;gap:7px;margin:17px 0}
+.most-vote-list button{justify-content:center}
+
+/* Shared layout polish */
+@media(max-width:620px){
+  .game-discovery{gap:8px;margin-bottom:12px}
+  .game-filters{margin-right:-4px;padding-bottom:7px}
+  .game-filter{min-height:34px}
+  .ito-order-card{grid-template-columns:27px minmax(0,1fr) auto;padding:8px;gap:7px}
+  .ito-order-controls button{width:31px;height:31px}
+  .spy-location-grid{grid-template-columns:1fr}
+  .truth-result-statement{grid-template-columns:25px 1fr}
+  .truth-result-statement strong{grid-column:2}
+  .five-actions{grid-template-columns:1fr}
+}
