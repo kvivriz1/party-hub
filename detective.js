@@ -461,13 +461,14 @@
     const active = currentPlayer();
     const currentPos = currentPawn().position;
     const remaining = move.remaining;
+    const canEndHere = !roomById[currentPos] && (remaining === 0 || move.visited.size > 1);
     show(
       '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
       '<div class="detective-move-counter"><span>PASSOS RESTANTES</span><strong>' + remaining + "</strong><small>" + escapeHTML(roomName(currentPos)) + "</small></div>" +
       renderMap() +
-      (remaining > 0 ? '<button class="secondary-button full-button" data-detective-action="end-move">Encerrar movimento aqui</button>' :
-        '<p class="game-footnote">Movimento concluído.</p>') +
+      (canEndHere ? '<button class="secondary-button full-button" data-detective-action="end-move">' + (remaining > 0 ? "Encerrar movimento aqui" : "Encerrar turno") + '</button>' :
+        (remaining === 0 ? '<p class="game-footnote">Movimento concluído.</p>' : "")) +
       '<button class="vote-skip" data-detective-action="accuse-open">Fazer acusação antes de encerrar o turno</button>'
     );
   }
@@ -505,7 +506,8 @@
   function endMovement() {
     const position = currentPawn().position;
     if (roomById[position]) {
-      renderSuggestion();
+      if (m.movement && m.movement.visited.size > 1) renderSuggestion();
+      else renderMovement();
       return;
     }
     advanceTurn();
@@ -531,7 +533,8 @@
       '<label class="field-label" for="detective-suggest-suspect">Suspeito</label><select class="settings-select" id="detective-suggest-suspect">' + suspectOptions + "</select>" +
       '<label class="field-label detective-field-gap" for="detective-suggest-weapon">Arma</label><select class="settings-select" id="detective-suggest-weapon">' + weaponOptions + "</select>" +
       '<p class="game-footnote">Seu palpite move o peão do suspeito e a arma escolhidos para esta sala. Depois, os outros jogadores tentam mostrar uma carta que refute a hipótese.</p>' +
-      '<button class="primary-button full-button" data-detective-action="suggest-confirm">Fazer sugestão <span>→</span></button>'
+      '<button class="primary-button full-button" data-detective-action="suggest-confirm">Fazer sugestão <span>→</span></button>' +
+      '<button class="vote-skip" data-detective-action="accuse-open">Em vez disso, fazer acusação final</button>'
     );
   }
 
