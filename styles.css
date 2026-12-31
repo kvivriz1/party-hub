@@ -644,3 +644,62 @@
 
 .install-app{min-height:38px;padding:0 12px;border:1px solid #e1bd7955;border-radius:11px;background:#e1bd7912;color:#f0d29a;font-size:10px;font-weight:900;cursor:pointer}
 @media(max-width:620px){.install-app{min-height:35px;padding:0 8px;font-size:9px}}
+
+
+/* Battleship board */
+.card-battleship{--card-accent:#70c9d8}
+.card-battleship .game-tag{color:#80d4e0}
+.battleship-art{display:flex;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 50%,#246a7d,#1a2436 72%)}
+.battleship-art span{font-size:39px;color:#d2e7e9;text-shadow:0 5px 12px #0008;transform:rotate(-8deg)}
+.battleship-art i{font-size:37px;color:#91dce1;font-style:normal}
+.battleship-art b{font-size:25px;color:#f4d294}
+.battleship-game-overlay{padding-bottom:55px}
+.battleship-stage{width:min(100%,700px)}
+.naval-how-card{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding:14px;border:1px solid #65c7d855;border-radius:13px;background:#65c7d80c}
+.naval-how-card>span{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:11px;background:#65c7d822;color:#a6e8ee;font-size:25px}
+.naval-how-card strong{display:block;margin-bottom:4px;color:#b8edf0;font:700 13px "Space Grotesk"}
+.naval-how-card p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+.naval-player-list{display:grid;gap:8px;margin-bottom:15px}
+.naval-player-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#ffffff05}
+.naval-player-row strong{flex:1;font-size:12px}
+.naval-setup-fleet-list{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0}
+.naval-setup-fleet-list span{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #65c7d844;border-radius:9px;background:#65c7d80b;color:#c6dce0;font-size:10px}
+.naval-setup-fleet-list b{color:#91dce1;font-size:17px}
+.naval-handoff-card{display:flex;flex-direction:column;align-items:center;gap:8px;margin:20px 0;padding:23px;border:1px solid #65c7d866;border-radius:16px;background:radial-gradient(circle at 50% 0%,#235b6d,#202633 76%);text-align:center}
+.naval-handoff-card>span{width:64px;height:64px;display:grid;place-items:center;border:1px solid #a7e5e8;border-radius:17px;background:#65c7d81c;color:#c0f0ee;font-size:35px}
+.naval-handoff-card strong{color:#e1f5f0;font:700 19px "Space Grotesk"}
+.naval-handoff-card p{margin:0;color:#b0cbd0;font-size:11px}
+.naval-grid-wrap{width:min(100%,430px);margin:18px auto;padding:9px;border:1px solid #7dcbd966;border-radius:16px;background:linear-gradient(145deg,#1c3443,#182330);box-shadow:0 15px 35px #0005}
+.naval-grid{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));grid-template-rows:24px repeat(7,minmax(0,1fr));gap:4px;aspect-ratio:1}
+.naval-grid-corner,.naval-axis{display:grid;place-items:center;color:#a8cbd1;font:800 10px "Space Grotesk"}
+.naval-cell{display:grid;place-items:center;min-width:0;min-height:0;border:1px solid #8ebcc755;border-radius:6px;background:linear-gradient(145deg,#39758a,#275369);color:#e1f2ec;font-size:clamp(11px,3.2vw,18px)}
+.naval-private-grid .naval-cell.has-ship{border-color:#f0cb84;background:linear-gradient(145deg,#d5a85c,#8b6537);color:#382b20;box-shadow:inset 0 1px #fff5}
+.naval-private-grid .naval-cell.is-hit{border-color:#ed8c81;background:#873e4a;color:#fff}
+.naval-target-cell{width:100%;aspect-ratio:1;border:1px solid #8ebcc755;background:linear-gradient(145deg,#39758a,#275369);cursor:pointer;touch-action:manipulation}
+.naval-target-cell:not(:disabled):active{transform:scale(.93);filter:brightness(1.25)}
+.naval-target-cell:disabled{opacity:1;cursor:default}
+.naval-target-cell.is-hit{border:2px solid #f4a08d;background:linear-gradient(145deg,#b95c57,#733b4c);color:white}
+.naval-target-cell.is-miss{border:2px solid #8dbbc9;background:linear-gradient(145deg,#e1edf0,#8bb7c5);color:#314d5a}
+.naval-own-legend,.naval-key{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin:13px 0;color:#c1ccd6;font-size:9px}
+.naval-own-legend span,.naval-key span{display:flex;align-items:center;gap:6px}
+.naval-legend-ship,.naval-legend-empty,.naval-legend-hit,.naval-legend-miss,.naval-legend-unknown{width:13px;height:13px;display:inline-block;border:1px solid #d4b16d;border-radius:4px;background:#c89c59}
+.naval-legend-empty{border-color:#8ebcc7;background:#39758a}
+.naval-legend-hit{border-color:#f4a08d;background:#b95c57}
+.naval-legend-miss{border-color:#8dbbc9;background:#d7e7eb}
+.naval-legend-unknown{border-color:#8ebcc7;background:#39758a}
+.naval-fleet-count{margin:8px 0 16px;color:#a7d7db;font-size:10px;text-align:center}
+.naval-score-strip{display:flex;justify-content:space-around;gap:8px;margin:13px 0;padding:12px;border:1px solid #65c7d844;border-radius:12px;background:#65c7d80c}
+.naval-score-strip span{display:flex;flex-direction:column;align-items:center;gap:4px;color:#b0cbd0;font-size:8px;font-weight:900;letter-spacing:.9px}
+.naval-score-strip b{color:#f1d49e;font:700 21px "Space Grotesk"}
+.naval-final-fleets{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
+.naval-final-fleets>div{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #65c7d844;border-radius:11px;background:#65c7d80b}
+.naval-final-fleets small{color:#9dcad0;font-size:8px;font-weight:900;letter-spacing:1px}
+.naval-final-fleets strong{color:#f3e4c5;font:700 13px "Space Grotesk"}
+.naval-final-fleets span{color:var(--muted);font-size:9px;line-height:1.4}
+@media(max-width:520px){
+  .naval-grid-wrap{padding:6px;border-radius:12px}
+  .naval-grid{grid-template-columns:21px repeat(7,minmax(0,1fr));grid-template-rows:21px repeat(7,minmax(0,1fr));gap:3px}
+  .naval-cell{border-radius:4px;font-size:12px}
+  .naval-axis{font-size:9px}
+  .naval-final-fleets{grid-template-columns:1fr}
+}
