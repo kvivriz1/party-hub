@@ -389,9 +389,11 @@
   function activePlayerBadge() {
     const player = currentPlayer();
     const suspect = suspectById[player.suspectId];
+    const position = currentPawn().position;
     return '<div class="detective-active-player">' + characterArt(player.suspectId) +
-      '<span><small>SEU PERSONAGEM</small><strong>' + escapeHTML(suspect.name) +
-      '</strong><em>' + escapeHTML(suspect.role) + '</em></span></div>';
+      '<span><small>SEU PEÃO NO TABULEIRO</small><strong>' + escapeHTML(suspect.name) +
+      '</strong><em>' + escapeHTML(suspect.role) + ' · ' + escapeHTML(roomName(position)) + '</em></span>' +
+      '<b class="detective-active-pin">VOCÊ</b></div>';
   }
 
   function currentPawn() {
@@ -524,11 +526,20 @@
   }
 
   function roomTokens(roomId) {
-    const pawnTokens = suspects.filter((suspect) => state.match.pawns[suspect.id].position === roomId)
-      .map((suspect) => '<span class="detective-room-token" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + '</span>').join("");
+    const occupants = suspects.filter((suspect) => state.match.pawns[suspect.id].position === roomId);
+    const activeId = currentPlayer().suspectId;
+    const active = occupants.find((suspect) => suspect.id === activeId);
+    const others = occupants.filter((suspect) => suspect.id !== activeId);
+    const pawnTokens = others.map((suspect) =>
+      '<span class="detective-room-token" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + '</span>'
+    ).join("");
+    const activeToken = active
+      ? '<span class="detective-room-token is-active" title="VOCÊ · ' + escapeHTML(active.name) + '">' +
+        characterArt(active.id) + '<b>VOCÊ</b></span>'
+      : "";
     const weaponTokens = weapons.map((weapon, index) => state.match.weaponPositions[index] === roomId
       ? '<span class="detective-room-weapon" title="' + escapeHTML(weapon) + '">' + weaponArt(index) + '</span>' : "").join("");
-    return '<span class="detective-room-tokens">' + pawnTokens + weaponTokens + "</span>";
+    return '<span class="detective-room-tokens">' + activeToken + pawnTokens + weaponTokens + "</span>";
   }
 
   function renderMap() {
@@ -549,11 +560,21 @@
     const pathsHTML = Object.entries(pathPoints).map(([id, point]) => {
       const reachable = m.movement && canStepTo(id);
       const occupants = suspects.filter((suspect) => m.pawns[suspect.id].position === id);
-      const marker = occupants.map((suspect) => '<span class="detective-path-avatar" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + "</span>").join("");
+      const activeId = currentPlayer().suspectId;
+      const activeOccupant = occupants.find((suspect) => suspect.id === activeId);
+      const otherOccupants = occupants.filter((suspect) => suspect.id !== activeId);
+      const marker = (activeOccupant
+        ? '<span class="detective-path-avatar is-active" title="VOCÊ · ' + escapeHTML(activeOccupant.name) + '">' +
+          characterArt(activeOccupant.id) + '<b>VOCÊ</b></span>'
+        : "") + otherOccupants.map((suspect, index) =>
+          '<span class="detective-path-avatar is-other other-' + (index % 3) + '" title="' + escapeHTML(suspect.name) + '">' + characterArt(suspect.id) + "</span>"
+        ).join("");
       const visited = m.movement && m.movement.visited.has(id);
       return '<button type="button" class="detective-path-tile' + (reachable ? " is-reachable" : "") +
-        (activePosition === id ? " is-current" : "") + (visited ? " is-visited" : "") + '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
-        (reachable ? "" : " disabled") + ' aria-label="Corredor ' + (point.row + 1) + ", " + (point.col + 1) + '">' + marker + "</button>";
+        (activePosition === id ? " is-current" : "") + (visited ? " is-visited" : "") + (activeOccupant ? " has-active-player" : "") +
+        '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
+        (reachable ? "" : " disabled") + ' aria-label="' + (activeOccupant ? "SEU PERSONAGEM: " + escapeHTML(activeOccupant.name) + ". " : "") +
+        "Corredor " + (point.row + 1) + ", " + (point.col + 1) + '">' + marker + "</button>";
     }).join("");
 
     return '<div class="detective-map-legend"><span><i class="legend-corridor"></i> Caminho</span><span><i class="legend-door"></i> Sala</span><span><i class="legend-active"></i> Sua posição</span><span>Toque no mapa ou use as setas</span></div>' +
