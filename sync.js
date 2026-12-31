@@ -60,7 +60,7 @@
       document.body.append(overlay);
     }
     ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#impostor-overlay",
-      "#detective-game-overlay", "#mime-game-overlay"].forEach((selector) => {
+      "#detective-game-overlay", "#mime-game-overlay", "#battleship-game-overlay", "#battleship-game-overlay"].forEach((selector) => {
       const el = $(selector);
       if (el) el.classList.add("hidden");
     });
