@@ -155,3 +155,11 @@
     state.visitWins = Object.create(null);
   });
 })();
+
+// Load the Impostor mode as an isolated game module.
+(() => {
+  const script = document.createElement("script");
+  script.src = "./impostor.js";
+  script.defer = true;
+  document.head.append(script);
+})();
