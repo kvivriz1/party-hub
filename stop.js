@@ -60,7 +60,7 @@
     }
     [
       "#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen",
-      "#impostor-overlay", "#sync-game-overlay", "#detective-game-overlay", "#mime-game-overlay"
+      "#impostor-overlay", "#sync-game-overlay", "#detective-game-overlay", "#mime-game-overlay", "#whoami-game-overlay", "#battleship-game-overlay"
     ].forEach((selector) => {
       const element = $(selector);
       if (element) element.classList.add("hidden");
