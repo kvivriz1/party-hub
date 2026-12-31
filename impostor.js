@@ -711,16 +711,5 @@
       renderSetup();
       return;
     }
-    if (event.target.closest("#ranking-open")) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      renderRanking();
-      return;
-    }
-    if (event.target.closest("#ranking-back")) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      goHome();
-    }
   }, true);
 })();
