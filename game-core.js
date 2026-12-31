@@ -6,7 +6,8 @@
     "mime-game-overlay", "stop-game-overlay", "whoami-game-overlay",
     "battleship-game-overlay", "ito-game-overlay", "spyfall-game-overlay",
     "justone-game-overlay", "wavelength-game-overlay", "fivesecond-game-overlay",
-    "twotruths-game-overlay", "mostlikely-game-overlay"
+    "twotruths-game-overlay", "mostlikely-game-overlay", "roulette-game-overlay",
+    "dicerace-game-overlay", "resistance-game-overlay", "werewolf-game-overlay"
   ];
   const baseScreens = [
     "#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen"

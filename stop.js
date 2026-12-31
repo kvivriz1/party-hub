@@ -270,9 +270,14 @@
       invalid: letters.map(() => state.players.map(() => Array(state.categories.length).fill(false))),
       immutableInvalid: letters.map(() => state.players.map(() => Array(state.categories.length).fill(false))),
       scores: state.players.map(() => 0),
+      baseScores: state.players.map(() => 0),
+      timeScores: state.players.map(() => 0),
+      timeBonuses: letters.map(() => state.players.map(() => 0)),
+      elapsedSeconds: letters.map(() => state.players.map(() => 0)),
       roundScores: [],
       reviewCategoryIndex: 0,
       timeRemaining: state.seconds,
+      startedAt: 0,
       timerId: null
     };
     renderEntryHandoff();
@@ -328,6 +333,7 @@
   function startTimer() {
     const m = state.match;
     m.timeRemaining = m.seconds;
+    m.startedAt = Date.now();
     stopTimer();
     m.timerId = setInterval(() => {
       m.timeRemaining = Math.max(0, m.timeRemaining - 1);
@@ -347,6 +353,10 @@
       const input = $('input[name="answer-' + index + '"]', overlay);
       return input ? input.value.trim().replace(/\s+/g, " ") : "";
     });
+    const elapsed = Math.max(0, Math.min(m.seconds, (Date.now() - m.startedAt) / 1000));
+    const timeBonus = timedOut ? 0 : Math.round(((m.seconds - elapsed) / m.seconds) * 10);
+    m.timeBonuses[m.roundIndex][m.entryIndex] = Math.max(0, Math.min(10, timeBonus));
+    m.elapsedSeconds[m.roundIndex][m.entryIndex] = elapsed;
     stopTimer();
     m.answers[m.roundIndex][m.entryIndex] = answers;
     m.immutableInvalid[m.roundIndex][m.entryIndex] = answers.map((answer) =>
@@ -413,9 +423,8 @@
   }
 
   function scoreRound() {
-    const m = state.match;
-    const round = m.roundIndex;
-    const scores = m.players.map(() => 0);
+    const m = state.match, round = m.roundIndex;
+    const baseScores = m.players.map(() => 0);
     m.categories.forEach((_, categoryIndex) => {
       const groups = new Map();
       m.players.forEach((_, playerIndex) => {
@@ -427,27 +436,32 @@
         groups.get(key).push(playerIndex);
       });
       groups.forEach((group) => group.forEach((playerIndex) => {
-        scores[playerIndex] += group.length === 1 ? 10 : 5;
+        baseScores[playerIndex] += group.length === 1 ? 10 : 5;
       }));
     });
-    scores.forEach((score, index) => { m.scores[index] += score; });
-    m.roundScores.push(scores);
+    const timeBonuses = m.timeBonuses[round].slice();
+    const totalScores = baseScores.map((score, index) => score + timeBonuses[index]);
+    baseScores.forEach((score, index) => { m.baseScores[index] += score; });
+    timeBonuses.forEach((score, index) => { m.timeScores[index] += score; });
+    totalScores.forEach((score, index) => { m.scores[index] += score; });
+    m.roundScores.push({ base: baseScores.slice(), time: timeBonuses.slice(), total: totalScores.slice() });
     sound("success");
-    renderRoundResult(scores);
+    renderRoundResult(totalScores, baseScores, timeBonuses);
   }
 
-  function scoreRows(scores) {
+  function scoreRows(scores, baseScores, timeBonuses) {
     return state.match.players.map((player, index) => ({ player, score: scores[index], index }))
       .sort((a, b) => b.score - a.score || a.index - b.index)
       .map((row, index) =>
         '<div class="ranking-row"><span class="ranking-position">' + (index + 1) + '</span><strong>' +
-        escapeHTML(row.player) + '</strong><b>' + row.score + (row.score === 1 ? " ponto" : " pontos") + "</b></div>"
+        escapeHTML(row.player) + '</strong><div class="stop-score-value"><b>' + row.score + (row.score === 1 ? " ponto" : " pontos") + '</b>' +
+        (baseScores ? '<small class="stop-score-detail">' + baseScores[row.index] + ' base + ' + (timeBonuses[row.index] || 0) + ' tempo</small>' : "") +
+        '</div></div>'
       ).join("");
   }
 
-  function renderRoundResult(scores) {
-    const m = state.match;
-    const leaders = Math.max(...scores);
+  function renderRoundResult(scores, baseScores, timeBonuses) {
+    const m = state.match, leaders = Math.max(...scores);
     const leadText = leaders > 0
       ? m.players.filter((_, index) => scores[index] === leaders).join(", ")
       : "Ninguém pontuou nesta rodada";
@@ -455,13 +469,12 @@
       '<div class="game-progress"><span>STOP! · RESULTADO</span><b>LETRA ' + currentLetter() + "</b></div>" +
       '<div class="result-hero ' + (leaders > 0 ? "result-group" : "result-draw") + '"><p class="eyebrow">RODADA ' + (m.roundIndex + 1) + '</p><div class="result-symbol">✎</div>' +
       '<h1>' + (leaders > 0 ? "Boa, " + escapeHTML(leadText) + "!" : "Rodada zerada.") + "</h1>" +
-      "<p>Respostas únicas valem 10 pontos; respostas iguais valem 5 para cada pessoa; inválidas ou vazias valem zero.</p></div>" +
-      '<div class="result-section"><div class="result-section-title">PONTOS DESTA RODADA</div><div class="ranking-list">' + scoreRows(scores) + "</div></div>" +
+      "<p>Respostas únicas valem 10; repetidas, 5; inválidas, 0. O bônus de velocidade acrescenta até 10 pontos: quanto menos tempo você usar, maior o bônus.</p></div>" +
+      '<div class="result-section"><div class="result-section-title">PONTOS DESTA RODADA</div><div class="ranking-list">' + scoreRows(scores, baseScores, timeBonuses) + "</div></div>" +
       '<button class="primary-button full-button" data-stop-action="' + (m.roundIndex + 1 >= m.rounds ? "finish" : "next-round") + '">' +
       (m.roundIndex + 1 >= m.rounds ? "Ver resultado final" : "Sortear próxima letra") + " <span>→</span></button>"
     );
   }
-
   function nextRound() {
     const m = state.match;
     m.roundIndex += 1;
@@ -481,12 +494,12 @@
       const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
       winners.forEach((winner) => { scores[winner.player] = (scores[winner.player] || 0) + 1; });
     }
-    const rows = scoreRows(m.scores);
+    const rows = scoreRows(m.scores, m.baseScores, m.timeScores);
     show(
       '<div class="game-progress"><span>STOP! · FIM DE JOGO</span><b>' + m.rounds + " RODADAS</b></div>" +
       '<div class="result-hero ' + (winners.length ? "result-group" : "result-draw") + '"><p class="eyebrow">PLACAR FINAL</p><div class="result-symbol">✎</div>' +
       "<h1>" + (winners.length ? (winners.length === 1 ? escapeHTML(winners[0].player) + " venceu!" : "Empate no topo!") : "Ninguém pontuou.") + "</h1>" +
-      "<p>" + (winners.length ? "Maior pontuação: " + highest + (highest === 1 ? " ponto." : " pontos.") : "Tentem outra partida com letras diferentes.") + "</p></div>" +
+      "<p>" + (winners.length ? "Maior pontuação: " + highest + (highest === 1 ? " ponto." : " pontos.") : "Tentem outra partida com letras diferentes.") + " O placar combina respostas e bônus por velocidade.</p></div>" +
       '<div class="result-section"><div class="result-section-title">CLASSIFICAÇÃO</div><div class="ranking-list">' + rows + "</div></div>" +
       '<button class="primary-button full-button" data-stop-action="rematch">Jogar novamente <span>↻</span></button>' +
       '<button class="secondary-button full-button" data-stop-action="home">Voltar aos jogos</button>'

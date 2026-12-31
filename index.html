@@ -30,6 +30,10 @@
   <script src="./fivesecond.js" defer></script>
   <script src="./twotruths.js" defer></script>
   <script src="./mostlikely.js" defer></script>
+  <script src="./roulette.js" defer></script>
+  <script src="./dice-race.js" defer></script>
+  <script src="./resistance.js" defer></script>
+  <script src="./werewolf.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -82,7 +86,7 @@
         <span class="game-count" id="game-count">14 JOGOS</span>
       </div>
 
-      <div class="game-discovery"><label class="game-search-wrap" for="game-search"><span>⌕</span><input id="game-search" type="search" autocomplete="off" placeholder="Buscar jogo..."></label><div class="game-filters" role="group" aria-label="Filtrar jogos"><button class="game-filter is-active" data-game-filter="all" type="button">Todos</button><button class="game-filter" data-game-filter="words" type="button">Palavras</button><button class="game-filter" data-game-filter="deduction" type="button">Dedução</button><button class="game-filter" data-game-filter="teams" type="button">Equipes</button><button class="game-filter" data-game-filter="social" type="button">Social</button><button class="game-filter" data-game-filter="board" type="button">Tabuleiro</button></div></div>
+      <div class="game-discovery"><label class="game-search-wrap" for="game-search"><span>⌕</span><input id="game-search" type="search" autocomplete="off" placeholder="Buscar jogo..."></label><div class="game-filters" role="group" aria-label="Filtrar jogos"><button class="game-filter is-active" data-game-filter="all" type="button">Todos</button><button class="game-filter" data-game-filter="words" type="button">Palavras</button><button class="game-filter" data-game-filter="deduction" type="button">Dedução</button><button class="game-filter" data-game-filter="teams" type="button">Equipes</button><button class="game-filter" data-game-filter="social" type="button">Social</button><button class="game-filter" data-game-filter="chance" type="button">Sorte</button><button class="game-filter" data-game-filter="board" type="button">Tabuleiro</button></div></div>
       <div class="game-grid">
         <article class="game-card card-impostor">
           <div class="card-top"><span class="game-icon">◉</span><span class="game-tag">BLEFE & DEDUÇÃO</span></div>
@@ -140,6 +144,10 @@
         <article class="game-card card-fivesecond"><div class="card-top"><span class="game-icon">5″</span><span class="game-tag">PRESSÃO & VELOCIDADE</span></div><div class="card-illustration fivesecond-art" aria-hidden="true"><span>5</span><i>!</i></div><div class="game-info"><h3>5 Segundos</h3><p>Três respostas, cinco segundos. Parece fácil até o cronômetro começar.</p></div><button class="game-action" data-game="fivesecond">Escolher jogo <span>↗</span></button></article>
         <article class="game-card card-twotruths"><div class="card-top"><span class="game-icon">2+1</span><span class="game-tag">BLEFE & CONHECIMENTO</span></div><div class="card-illustration twotruths-art" aria-hidden="true"><span>✓</span><i>✓</i><b>✕</b></div><div class="game-info"><h3>Duas Verdades e Uma Mentira</h3><p>Três afirmações sobre você. Duas são reais. Uma é puro blefe.</p></div><button class="game-action" data-game="twotruths">Escolher jogo <span>↗</span></button></article>
         <article class="game-card card-mostlikely"><div class="card-top"><span class="game-icon">☝</span><span class="game-tag">VOTAÇÃO & AMIZADE</span></div><div class="card-illustration mostlikely-art" aria-hidden="true"><span>?</span><i>☝</i><b>✦</b></div><div class="game-info"><h3>Quem é Mais Provável?</h3><p>Uma situação aparece e todo mundo vota em segredo em quem combina mais.</p></div><button class="game-action" data-game="mostlikely">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-roulette"><div class="card-top"><span class="game-icon">◉</span><span class="game-tag">SORTE & CAOS</span></div><div class="card-illustration roulette-art" aria-hidden="true"><span>◉</span><i>★</i><b>?</b></div><div class="game-info"><h3>Roleta da Sorte</h3><p>Gire a roleta. Você pode sair com jackpot ou perder pontos num azar daqueles.</p></div><button class="game-action" data-game="roulette">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-dicerace"><div class="card-top"><span class="game-icon">⚄</span><span class="game-tag">SORTE & RISCO</span></div><div class="card-illustration dicerace-art" aria-hidden="true"><span>⚄</span><i>↗</i></div><div class="game-info"><h3>Corrida dos Dados</h3><p>Arrisque mais um lançamento ou guarde os pontos antes de tirar 1.</p></div><button class="game-action" data-game="dicerace">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-resistance"><div class="card-top"><span class="game-icon">◈</span><span class="game-tag">TRAIDOR & BLEFE</span></div><div class="card-illustration resistance-art" aria-hidden="true"><span>◈</span><i>?</i><b>×</b></div><div class="game-info"><h3>A Resistência</h3><p>Montem equipes para missões. Os espiões podem sabotar sem revelar a identidade.</p></div><button class="game-action" data-game="resistance">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-werewolf"><div class="card-top"><span class="game-icon">☾</span><span class="game-tag">SEGREDO & TRAIÇÃO</span></div><div class="card-illustration werewolf-art" aria-hidden="true"><span>☾</span><i>✦</i><b>!</b></div><div class="game-info"><h3>Lobisomem</h3><p>Descubram quem está caçando a vila antes que os traidores dominem a maioria.</p></div><button class="game-action" data-game="werewolf">Escolher jogo <span>↗</span></button></article>
       </div>
       <p id="game-empty" class="hidden">Nenhum jogo encontrado. Tente outro termo ou filtro.</p>
     </section>
@@ -150,7 +158,7 @@
       <div class="how-steps"><span><b>01</b> Escolha</span><span><b>02</b> Configure</span><span><b>03</b> Passe o celular</span></div>
     </section>
 
-    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.11.1</span></footer>
+    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.12.0</span></footer>
   </main>
 
   <section id="rules-screen" class="sub-screen hidden" aria-labelledby="rules-title">
@@ -177,6 +185,10 @@
         <button class="rules-tab" id="rule-tab-fivesecond" role="tab" aria-selected="false" aria-controls="rule-panel-fivesecond" data-rule-tab="fivesecond">5″ 5 Segundos</button>
         <button class="rules-tab" id="rule-tab-twotruths" role="tab" aria-selected="false" aria-controls="rule-panel-twotruths" data-rule-tab="twotruths">2+1 Verdades</button>
         <button class="rules-tab" id="rule-tab-mostlikely" role="tab" aria-selected="false" aria-controls="rule-panel-mostlikely" data-rule-tab="mostlikely">☝ Mais Provável</button>
+        <button class="rules-tab" id="rule-tab-roulette" role="tab" aria-selected="false" aria-controls="rule-panel-roulette" data-rule-tab="roulette">◉ Roleta</button>
+        <button class="rules-tab" id="rule-tab-dicerace" role="tab" aria-selected="false" aria-controls="rule-panel-dicerace" data-rule-tab="dicerace">⚄ Corrida dos Dados</button>
+        <button class="rules-tab" id="rule-tab-resistance" role="tab" aria-selected="false" aria-controls="rule-panel-resistance" data-rule-tab="resistance">◈ A Resistência</button>
+        <button class="rules-tab" id="rule-tab-werewolf" role="tab" aria-selected="false" aria-controls="rule-panel-werewolf" data-rule-tab="werewolf">☾ Lobisomem</button>
       </div>
 
       <article class="rules-panel" id="rule-panel-impostor" role="tabpanel" aria-labelledby="rule-tab-impostor" data-rule-panel="impostor">
@@ -220,7 +232,7 @@
         <section class="rules-block"><h3>Objetivo</h3><p>Somar mais pontos que os outros participantes ao final das rodadas.</p></section>
         <section class="rules-block"><h3>Preparação</h3><ol><li>Cadastre de 2 a 12 participantes.</li><li>Escolha de 4 a 10 categorias, de 3 a 7 rodadas e o tempo por participante.</li><li>O jogo sorteia uma letra por rodada sem repetir letras na mesma partida.</li></ol></section>
         <section class="rules-block"><h3>Como funciona no celular compartilhado</h3><ol><li>O aparelho passa para cada participante, um de cada vez.</li><li>Cada pessoa recebe o mesmo tempo para preencher sua folha em segredo com respostas que começam com a letra sorteada.</li><li>Quando todos enviarem suas respostas, o grupo confere uma categoria por vez. Respostas em branco ou que não começam com a letra já não pontuam.</li><li>O grupo pode contestar uma resposta que não combina com a categoria. A decisão é coletiva.</li></ol></section>
-        <section class="rules-block"><h3>Pontuação</h3><p>Resposta válida que ninguém mais escreveu: 10 pontos. Resposta válida repetida: 5 pontos para cada participante que repetiu. Resposta vazia, com a letra errada ou invalidada pelo grupo: 0 ponto.</p></section>
+        <section class="rules-block"><h3>Pontuação</h3><p>Resposta válida que ninguém mais escreveu: 10 pontos. Resposta válida repetida: 5 pontos para cada participante que repetiu. Resposta vazia, com a letra errada ou invalidada pelo grupo: 0 ponto. Além disso, cada pessoa recebe um bônus de velocidade de 0 a 10 pontos: quanto menos tempo usar, maior o bônus. Quem envia a folha quando o cronômetro acaba recebe zero de bônus.</p></section>
         <section class="rules-block"><h3>Como vencer</h3><p>Depois da última rodada, vence quem somar mais pontos. Empates na maior pontuação compartilham a vitória.</p></section>
         <p class="rules-note">Adaptação para um único aparelho: todos recebem o mesmo tempo em turnos privados, em vez de preencher simultaneamente como na versão tradicional.</p>
       </article>
@@ -281,6 +293,30 @@
         <div class="rules-panel-heading"><span>☝</span><div><p class="eyebrow">VOTAÇÃO & AMIZADE</p><h2>Quem é Mais Provável?</h2><p>Todos votam em segredo na pessoa que combina com uma situação.</p></div></div>
         <section class="rules-block"><h3>Como jogar</h3><ol><li>De 3 a 20 participantes, com 5, 10 ou 15 situações.</li><li>O celular passa por todos. Cada pessoa escolhe outro participante, sem votar em si mesma.</li><li>Os votos só são revelados quando todo mundo responder.</li></ol></section>
         <section class="rules-block"><h3>Resultado</h3><p>O placar final mostra quem recebeu mais votos durante a partida. Mantenham as situações respeitosas.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-roulette" role="tabpanel" aria-labelledby="rule-tab-roulette" data-rule-panel="roulette">
+        <div class="rules-panel-heading"><span>◉</span><div><p class="eyebrow">SORTE & ALEATORIEDADE</p><h2>Roleta da Sorte</h2><p>Um giro pode mudar completamente a classificação.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 2 a 12 participantes. Escolham 1, 2 ou 3 giros por pessoa. Cada um recebe o celular na sua vez.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Gire a roleta e aguarde o resultado aleatório.</li><li>Há oito resultados possíveis: +6, +4, +3, +2, +1, 0, −2 ou −4 pontos. Todos têm a mesma chance.</li><li>As penalidades nunca reduzem o placar abaixo de zero.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>Depois de todos os giros, vence quem tiver mais pontos. Empate na maior pontuação compartilha a vitória.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-dicerace" role="tabpanel" aria-labelledby="rule-tab-dicerace" data-rule-panel="dicerace">
+        <div class="rules-panel-heading"><span>⚄</span><div><p class="eyebrow">SORTE & RISCO</p><h2>Corrida dos Dados</h2><p>Decida quando parar antes que a sorte vire contra você.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 2 a 8 participantes. Escolham a meta de 20, 30 ou 40 pontos.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Na sua vez, lance um dado de seis lados. Resultados de 2 a 6 são somados ao pote provisório.</li><li>Depois de cada lançamento, escolha guardar o pote ou arriscar outro lançamento.</li><li>Se sair 1, você perde todos os pontos provisórios da vez. O placar já guardado não é afetado.</li><li>Ao guardar, os pontos passam definitivamente para seu placar.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>O primeiro a alcançar a meta escolhida vence imediatamente.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-resistance" role="tabpanel" aria-labelledby="rule-tab-resistance" data-rule-panel="resistance">
+        <div class="rules-panel-heading"><span>◈</span><div><p class="eyebrow">IDENTIDADES SECRETAS & SABOTAGEM</p><h2>A Resistência</h2><p>Uma adaptação pass-and-play do jogo de missões e espiões.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 5 a 10 participantes. O jogo distribui identidades secretas entre resistência e espiões; os espiões reconhecem seus aliados.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>O líder escolhe a equipe da missão. O tamanho depende do número de participantes e da missão.</li><li>Todos votam em segredo para aprovar ou rejeitar a equipe. A maioria precisa aprovar; empate rejeita.</li><li>Com a equipe aprovada, cada integrante escolhe em segredo apoiar ou sabotar. A resistência só pode apoiar; espiões podem escolher qualquer opção.</li><li>Uma sabotagem normalmente faz a missão falhar. Na quarta missão, com 7 ou mais jogadores, são necessárias duas sabotagens.</li><li>Se cinco equipes forem rejeitadas na mesma missão, os espiões vencem.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>A resistência vence ao concluir três missões. Os espiões vencem ao sabotar três missões ou impedir cinco equipes seguidas.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-werewolf" role="tabpanel" aria-labelledby="rule-tab-werewolf" data-rule-panel="werewolf">
+        <div class="rules-panel-heading"><span>☾</span><div><p class="eyebrow">PAPÉIS SECRETOS & ELIMINAÇÃO</p><h2>Lobisomem</h2><p>Uma vila tenta identificar os lobisomens escondidos entre os moradores.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 5 a 12 participantes. Há um lobisomem até 6 jogadores e dois a partir de 7, além de uma vidente, um médico e moradores.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Cada pessoa vê seu papel em segredo. Os lobisomens reconhecem seus aliados.</li><li>Durante a noite, os lobisomens escolhem uma vítima, o médico escolhe alguém para proteger e a vidente investiga uma pessoa.</li><li>Ao amanhecer, o grupo conversa e todos os sobreviventes votam em segredo para expulsar alguém. Empate não elimina ninguém.</li><li>O celular conduz as ações privadas e mantém os votos ocultos até o resultado.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>A vila vence quando todos os lobisomens são eliminados. Os lobisomens vencem quando sua quantidade viva fica igual ou maior que a dos demais moradores vivos.</p></section>
       </article>
     </div>
   </section>

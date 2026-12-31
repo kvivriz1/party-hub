@@ -113,6 +113,7 @@ async function testStop(page) {
   for (let round = 0; round < 3; round += 1) {
     for (let player = 0; player < 2; player += 1) {
       await page.locator('[data-stop-action="begin-sheet"]').click();
+      if (round === 0 && player === 0) await page.waitForTimeout(2600);
       const letter = (await page.locator(".stop-answer-header > div:first-child strong").textContent()).trim();
       const fields = page.locator('input[name^="answer-"]');
       assert.equal(await fields.count(), 8, "Stop should render all eight default categories");
@@ -126,6 +127,13 @@ async function testStop(page) {
       await page.locator('[data-stop-action="review-next"]').click();
     }
     assert.equal(await page.locator("#stop-game-overlay .result-hero").count(), 1, "Stop should resolve a completed round in its active overlay");
+    if (round === 0) {
+      const anaText = await page.locator("#stop-game-overlay .ranking-row").filter({ hasText: "Ana" }).locator(".stop-score-detail").textContent();
+      const brunoText = await page.locator("#stop-game-overlay .ranking-row").filter({ hasText: "Bruno" }).locator(".stop-score-detail").textContent();
+      const anaBonus = Number((anaText.match(/([0-9]+) tempo/) || [0, 0])[1]);
+      const brunoBonus = Number((brunoText.match(/([0-9]+) tempo/) || [0, 0])[1]);
+      assert.ok(brunoBonus > anaBonus, "A faster submission should earn a larger time bonus");
+    }
     if (round < 2) await page.locator('[data-stop-action="next-round"]').click();
   }
 
@@ -357,6 +365,71 @@ async function testDetectivePawn(page) {
   await page.locator('#detective-game-overlay [data-detective-action="home"]').click();
 }
 
+
+async function testRoulette(page) {
+  await page.locator('[data-game="roulette"]').click();
+  await addPlayers(page, "#roulette-player-name", ["Rafa", "Sofia"]);
+  await page.locator("#roulette-turns").selectOption("1");
+  await page.locator('[data-roulette-action="start"]').click();
+  for (let turn = 0; turn < 2; turn += 1) {
+    await page.locator('[data-roulette-action="ready"]').click();
+    await page.locator('[data-roulette-action="spin"]').click();
+    await page.locator('[data-roulette-action="next"]').waitFor({ state: "visible", timeout: 5000 });
+    await page.locator('[data-roulette-action="next"]').click();
+  }
+  assert.equal(await page.locator("#roulette-game-overlay .ranking-list .ranking-row").count(), 2);
+  await page.locator('#roulette-game-overlay [data-roulette-action="home"]').click();
+}
+
+async function testDiceRace(page) {
+  await page.locator('[data-game="dicerace"]').click();
+  await addPlayers(page, "#dice-player-name", ["Téo", "Uma"]);
+  await page.locator("#dice-target").selectOption("20");
+  await page.locator('[data-dice-action="start"]').click();
+  await page.locator('[data-dice-action="ready"]').click();
+  await page.locator('[data-dice-action="roll"]').click();
+  assert.ok(await page.locator('#dicerace-game-overlay [data-dice-action="home"]').count());
+  await page.locator('#dicerace-game-overlay [data-dice-action="home"]').click();
+}
+
+async function testResistance(page) {
+  await page.locator('[data-game="resistance"]').click();
+  await addPlayers(page, "#res-player-name", ["Vivi", "Will", "Yasmin", "Zeca", "Ari"]);
+  await page.locator('[data-res-action="start"]').click();
+  for (let i = 0; i < 5; i += 1) await page.locator('[data-res-action="next-role"]').click();
+  assert.equal(await page.locator("#resistance-game-overlay [data-res-action=toggle-player]").count(), 5);
+  await page.locator("#resistance-game-overlay [data-res-action=toggle-player]").nth(0).click();
+  await page.locator("#resistance-game-overlay [data-res-action=toggle-player]").nth(1).click();
+  assert.equal(await page.locator("#res-propose").isEnabled(), true);
+  await page.locator("#res-propose").click();
+  for (let i = 0; i < 5; i += 1) await page.locator('[data-res-action="vote-yes"]').click();
+  await page.locator('[data-res-action="begin-mission"]').click();
+  await page.locator('[data-res-action="support"]').click();
+  await page.locator('[data-res-action="support"]').click();
+  assert.equal(await page.locator("#resistance-game-overlay .result-hero").count(), 1);
+  await page.locator('#resistance-game-overlay [data-res-action="home"]').click();
+}
+
+async function testWerewolf(page) {
+  await page.locator('[data-game="werewolf"]').click();
+  await addPlayers(page, "#wolf-player-name", ["Bia", "Caio", "Duda", "Enzo", "Fê"]);
+  await page.locator('[data-wolf-action="start"]').click();
+  for (let i = 0; i < 5; i += 1) await page.locator('[data-wolf-action="next-role"]').click();
+  while (await page.locator('#werewolf-game-overlay [data-wolf-action="wolf-target"]').count()) {
+    await page.locator('#werewolf-game-overlay [data-wolf-action="wolf-target"]').first().click();
+  }
+  await page.locator('#werewolf-game-overlay [data-wolf-action="doctor-target"]').first().click();
+  await page.locator('#werewolf-game-overlay [data-wolf-action="seer-target"]').first().click();
+  await page.locator('[data-wolf-action="continue-night"]').click();
+  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1);
+  await page.locator('[data-wolf-action="day-start"]').click();
+  while (await page.locator('#werewolf-game-overlay [data-wolf-action="day-vote"]').count()) {
+    await page.locator('#werewolf-game-overlay [data-wolf-action="day-vote"]').first().click();
+  }
+  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1);
+  await page.locator('#werewolf-game-overlay [data-wolf-action="home"]').click();
+}
+
 (async () => {
   const errors = [];
   await new Promise((resolve) => server.listen(4173, "127.0.0.1", resolve));
@@ -366,12 +439,15 @@ async function testDetectivePawn(page) {
 
   try {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
-    assert.equal(await page.locator(".game-card").count(), 14, "Home should list fourteen games");
+    assert.equal(await page.locator(".game-card").count(), 18, "Home should list eighteen games");
     await page.locator("#game-search").fill("Ito");
     assert.equal(await page.locator(".game-card:not(.is-filtered-out)").count(), 1, "Catalog search should isolate the matching game");
     await page.locator("#game-search").fill("");
     await page.locator('[data-game-filter="board"]').click();
     assert.equal(await page.locator(".game-card:not(.is-filtered-out)").count(), 1, "Board filter should isolate Battleship");
+    await page.locator("#game-search").fill("");
+    await page.locator('[data-game-filter="chance"]').click();
+    assert.equal(await page.locator(".game-card:not(.is-filtered-out)").count(), 2, "Chance filter should isolate two games");
     await page.locator('[data-game-filter="all"]').click();
     const firstCardBox = await page.locator(".game-card").first().boundingBox();
     assert.ok(firstCardBox && firstCardBox.width >= 145, "Mobile game cards should be wide enough to read");
@@ -389,7 +465,7 @@ async function testDetectivePawn(page) {
     ]);
     assert.equal(workerReady, true, "Offline service worker should install and activate");
     await page.locator("#rules-open").click();
-    assert.equal(await page.locator('[data-rule-tab]').count(), 14, "Rules should list fourteen game tabs");
+    assert.equal(await page.locator('[data-rule-tab]').count(), 18, "Rules should list eighteen game tabs");
     await page.locator("#rules-back").click();
 
     await testImpostor(page);
@@ -405,6 +481,10 @@ async function testDetectivePawn(page) {
     await testFiveSecond(page);
     await testTwoTruths(page);
     await testMostLikely(page);
+    await testRoulette(page);
+    await testDiceRace(page);
+    await testResistance(page);
+    await testWerewolf(page);
     await testDetectivePawn(page);
 
     await page.locator("#ranking-open").click();
@@ -420,12 +500,12 @@ async function testDetectivePawn(page) {
     try {
       await page.reload({ waitUntil: "domcontentloaded", timeout: 15000 });
       await page.locator(".game-card").first().waitFor({ state: "visible", timeout: 10000 });
-      assert.equal(await page.locator(".game-card").count(), 14, "The cached home page should load all games while offline");
+      assert.equal(await page.locator(".game-card").count(), 18, "The cached home page should load all games while offline");
     } finally {
       await page.context().setOffline(false);
     }
 
-    console.log("Party Hub browser smoke tests passed, including offline navigation.");
+    console.log("Party Hub browser smoke tests passed for all 18 games, including speed scoring and offline navigation.");
   } finally {
     await browser.close();
     server.close();

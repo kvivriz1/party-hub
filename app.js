@@ -43,7 +43,11 @@
     wavelength: { name: "Wavelength", icon: "↔", description: "Uma pista, dois extremos e uma equipe tentando entrar na mesma frequência." },
     fivesecond: { name: "5 Segundos", icon: "5″", description: "Três respostas antes que o cronômetro chegue a zero." },
     twotruths: { name: "Duas Verdades e Uma Mentira", icon: "2+1", description: "Três afirmações sobre você. Duas são reais. Uma é blefe." },
-    mostlikely: { name: "Quem é Mais Provável?", icon: "☝", description: "Uma situação aparece e todo mundo vota em segredo." }
+    mostlikely: { name: "Quem é Mais Provável?", icon: "☝", description: "Uma situação aparece e todo mundo vota em segredo." },
+    roulette: { name: "Roleta da Sorte", icon: "◉", description: "Gire e aceite o destino: prêmios e penalidades aleatórias." },
+    dicerace: { name: "Corrida dos Dados", icon: "⚄", description: "Continue arriscando ou guarde os pontos antes que o dado zere seu pote." },
+    resistance: { name: "A Resistência", icon: "◈", description: "Escolham equipes para missões. Os espiões estão entre vocês." },
+    werewolf: { name: "Lobisomem", icon: "☾", description: "Papéis secretos, ataques noturnos e uma vila tentando encontrar o traidor." }
   };
 
   const state = {
@@ -204,7 +208,8 @@
       impostor: "deduction", sync: "words", detective: "deduction", mime: "words",
       stop: "words", whoami: "words", battleship: "board", ito: "words",
       spyfall: "deduction", justone: "words", wavelength: "teams",
-      fivesecond: "words", twotruths: "social", mostlikely: "social"
+      fivesecond: "words", twotruths: "social", mostlikely: "social",
+      roulette: "chance", dicerace: "chance", resistance: "deduction", werewolf: "deduction"
     };
     const cards = Array.from(document.querySelectorAll(".game-card"));
     const visible = cards.filter((card) => {

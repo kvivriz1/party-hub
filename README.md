@@ -2,6 +2,13 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
+## Versão 0.12.0 — sorte, dados e jogos de traição
+
+- Stop agora soma bônus de velocidade de 0 a 10 pontos por rodada, calculado pelo tempo real usado para enviar a folha; folhas encerradas pelo cronômetro recebem zero de bônus.
+- Adicionados Roleta da Sorte (oito resultados equiprováveis), Corrida dos Dados (arriscar ou guardar), A Resistência (missões secretas e sabotagem) e Lobisomem (papéis ocultos, noite, investigação, proteção e votação).
+- Catálogo atualizado para 18 jogos, com filtro dedicado a jogos de sorte.
+- Ampliada a suíte Playwright e o cache offline para os quatro novos módulos.
+
 ## Versão 0.11.1 — correções de privacidade, navegação e ranking
 - Corrigida a distribuição de números do Ito e o envio de pistas do Just One para excluir o adivinhador.
 - Corrigida a passagem de votação no Duas Verdades e Uma Mentira quando o autor seria o primeiro a votar.
@@ -141,7 +148,7 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `whoami.js` — Quem Sou Eu com baralhos, cronômetro e pontuação por acertos.
 - `battleship.js` — Batalha Naval com frotas privadas e combate em grade 7×7.
 - `game-core.js` — navegação comum dos overlays e utilitários dos novos jogos.
-- `ito.js`, `spyfall.js`, `justone.js`, `wavelength.js`, `fivesecond.js`, `twotruths.js` e `mostlikely.js` — sete novos modos pass-and-play.
+- `ito.js`, `spyfall.js`, `justone.js`, `wavelength.js`, `fivesecond.js`, `twotruths.js`, `mostlikely.js`, `roulette.js`, `dice-race.js`, `resistance.js` e `werewolf.js` — modos adicionais pass-and-play.
 - `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
 - `pwa.js`, `manifest.webmanifest` e `service-worker.js` — instalação e cache offline.
 - `tests/smoke.cjs` e `.github/workflows/qa.yml` — testes automáticos de navegador.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "party-hub-v0.11.1";
+const CACHE_NAME = "party-hub-v0.12.0";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -22,6 +22,10 @@ const PRECACHE = [
   "./fivesecond.js",
   "./twotruths.js",
   "./mostlikely.js",
+  "./roulette.js",
+  "./dice-race.js",
+  "./resistance.js",
+  "./werewolf.js",
   "./manifest.webmanifest",
   "./assets/party-hub-icon.svg",
   "./assets/detective/characters.webp",
