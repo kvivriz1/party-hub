@@ -392,7 +392,7 @@
     const position = currentPawn().position;
     return '<div class="detective-active-player">' + characterArt(player.suspectId) +
       '<span><small>SEU PEÃO NO TABULEIRO</small><strong>' + escapeHTML(suspect.name) +
-      '</strong><em>' + escapeHTML(suspect.role) + ' · ' + escapeHTML(roomName(position)) + '</em></span>' +
+      '</strong><em>' + escapeHTML(suspect.role) + ' · ' + escapeHTML(positionLabel(position)) + '</em></span>' +
       '<b class="detective-active-pin">VOCÊ</b></div>';
   }
 
