@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.9.0 — novos jogos, peão destacado e sons opcionais
+## Versão 0.10.0 — Batalha Naval, jogos extras, peão destacado e PWA
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -54,6 +54,13 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - A palavra fica visível para o grupo; a pessoa da vez segura o celular voltado para os demais e tenta adivinhar pelas pistas.
 - Cada acerto vale 1 ponto; é possível pular palavras ou encerrar o turno antes do tempo.
 
+### Batalha Naval
+- Dois participantes, com frota privada de uma Fragata (3 casas), um Submarino (2) e um Patrulha (2).
+- Grade de 7×7, coordenadas A–G e 1–7.
+- Frotas sorteadas sem sobreposição, com opção de sortear novamente durante a etapa privada.
+- Ataques alternados por coordenada; acertos, água e navios afundados são identificados.
+- Vitória ao atingir todas as sete casas da frota adversária.
+
 ## Guia de regras
 A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
 
@@ -90,6 +97,7 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `mime.js` — palavras, cronômetro e pontuação da Mímica.
 - `stop.js` — Stop/Adedonha com folhas privadas, conferência e pontuação.
 - `whoami.js` — Quem Sou Eu com baralhos, cronômetro e pontuação por acertos.
+- `battleship.js` — Batalha Naval com frotas privadas e combate em grade 7×7.
 - `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
 - `pwa.js`, `manifest.webmanifest` e `service-worker.js` — instalação e cache offline.
 - `tests/smoke.cjs` e `.github/workflows/qa.yml` — testes automáticos de navegador.
