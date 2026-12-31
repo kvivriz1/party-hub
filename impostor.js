@@ -107,6 +107,10 @@
   function goHome() {
     state.match = null;
     state.players = [];
+    if (window.partyHubGameUI) {
+      window.partyHubGameUI.home();
+      return;
+    }
     if (overlay) overlay.classList.add("hidden");
     ["#setup-screen", "#lobby-screen", "#ranking-screen", "#battleship-game-overlay"].forEach((selector) => {
       const element = $(selector);
