@@ -436,7 +436,8 @@ async function testWerewolf(page) {
   assert.match(await page.locator("#werewolf-game-overlay").textContent(), /Vidente, acorde/i);
   await page.locator('[data-wolf-action="open-night-action"]').click();
   await page.locator('[data-wolf-action="night-target"]').first().click();
-  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1, "The seer should see a private investigation result");
+  await page.locator('[data-wolf-action="confirm-night-action"]').click();
+  assert.equal(await page.locator("#werewolf-game-overlay .result-hero").count(), 1, "The seer should see a private investigation result after confirming");
   await page.locator('[data-wolf-action="finish-seer-action"]').click();
 
   await page.locator('[data-wolf-action="day-start"]').waitFor({ state: "visible", timeout: 5000 });
