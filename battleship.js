@@ -388,7 +388,8 @@
       headline + "</h1><p>" + message + "</p></div>" +
       (result.allSunk
         ? '<button class="primary-button full-button" data-naval-action="finish">Ver vencedor <span>→</span></button>'
-        : '<button class="primary-button full-button" data-naval-action="next-turn">Passar para ' + escapeHTML(opponent) + " <span>→</span></button>")
+        : '<button class="primary-button full-button" data-naval-action="next-turn">Passar para ' + escapeHTML(opponent) + " <span>→</span></button>") +
+      '<button class="secondary-button full-button" data-naval-action="home">Encerrar batalha e sair</button>'
     );
   }
 
