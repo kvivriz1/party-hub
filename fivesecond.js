@@ -73,10 +73,10 @@
       '<button class="primary-button full-button" data-five-action="next">'+(m.turn+1<m.total?"Passar para o próximo":"Ver classificação")+' <span>→</span></button>');
   }
   function finish(){
-    const m=state.match,high=Math.max(...m.scores),winners=m.players.filter((_,index)=>m.scores[index]===high);
+    const m=state.match,high=Math.max(...m.scores),winners=high>0?m.players.filter((_,index)=>m.scores[index]===high):[];
     UI.award(winners);
     show('<div class="game-progress"><span>5 SEGUNDOS · FIM DE JOGO</span><b>PLACAR</b></div>'+
-      '<div class="result-hero result-group"><p class="eyebrow">MAIOR PONTUAÇÃO</p><div class="result-symbol">5″</div><h1>'+UI.escape(winners.join(", "))+'</h1><p>'+high+' ponto(s)</p></div>'+
+      '<div class="result-hero result-group"><p class="eyebrow">MAIOR PONTUAÇÃO</p><div class="result-symbol">5″</div><h1>'+(winners.length?UI.escape(winners.join(", ")):"Ninguém pontuou.")+'</h1><p>'+high+' ponto(s)</p></div>'+
       '<div class="ranking-list">'+m.players.map((name,index)=>({name,score:m.scores[index]})).sort((a,b)=>b.score-a.score).map((entry,index)=>'<div class="ranking-row"><span class="ranking-position">'+(index+1)+'</span><strong>'+UI.escape(entry.name)+'</strong><b>'+entry.score+' pts</b></div>').join("")+'</div>'+
       '<button class="primary-button full-button" data-five-action="rematch">Jogar novamente <span>↻</span></button><button class="secondary-button full-button" data-five-action="home">Voltar aos jogos</button>');
   }
