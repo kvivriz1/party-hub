@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.10.0 — Batalha Naval, jogos extras, peão destacado e PWA
+## Versão 0.10.1 — correções de mapa, Batalha Naval, PWA e mobile
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
