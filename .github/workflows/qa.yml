@@ -23,7 +23,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: |
-          for file in app.js impostor.js sync.js detective.js mime.js stop.js whoami.js sound.js; do
+          for file in app.js impostor.js sync.js detective.js mime.js stop.js whoami.js sound.js pwa.js service-worker.js; do
             node --check "$file"
           done
       - name: Run browser smoke tests
