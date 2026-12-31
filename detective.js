@@ -15,17 +15,17 @@
   const weapons = ["Pá", "Revólver", "Faca", "Corda", "Veneno", "Castiçal", "Machado", "Chave inglesa"];
 
   const rooms = [
-    { id: "prefeitura", name: "Prefeitura", x: 2, y: 2, w: 23, h: 12, door: "p-0-0" },
-    { id: "floricultura", name: "Floricultura", x: 38.5, y: 2, w: 23, h: 12, door: "p-0-2" },
-    { id: "restaurante", name: "Restaurante", x: 75, y: 2, w: 23, h: 12, door: "p-0-4" },
-    { id: "boate", name: "Boate", x: 1, y: 34, w: 20, h: 12, door: "p-1-0" },
-    { id: "hospital", name: "Hospital", x: 1, y: 68, w: 20, h: 12, door: "p-3-0" },
-    { id: "estacao", name: "Estação de trem", x: 79, y: 34, w: 20, h: 12, door: "p-1-4" },
-    { id: "cemiterio", name: "Cemitério", x: 79, y: 68, w: 20, h: 12, door: "p-3-4" },
-    { id: "mansao", name: "Mansão", x: 2, y: 86, w: 23, h: 12, door: "p-4-0" },
-    { id: "banco", name: "Banco", x: 38.5, y: 86, w: 23, h: 12, door: "p-4-2" },
-    { id: "hotel", name: "Hotel", x: 75, y: 86, w: 23, h: 12, door: "p-4-4" },
-    { id: "praca", name: "Praça", x: 38, y: 42, w: 24, h: 14, center: true }
+    { id: "prefeitura", name: "Prefeitura", x: 2, y: 1, w: 23, h: 15, door: "p-0-0" },
+    { id: "floricultura", name: "Floricultura", x: 38.5, y: 1, w: 23, h: 15, door: "p-0-2" },
+    { id: "restaurante", name: "Restaurante", x: 75, y: 1, w: 23, h: 15, door: "p-0-4" },
+    { id: "boate", name: "Boate", x: 1, y: 32, w: 20, h: 16, door: "p-1-0" },
+    { id: "hospital", name: "Hospital", x: 1, y: 67, w: 20, h: 16, door: "p-3-0" },
+    { id: "estacao", name: "Estação de trem", x: 79, y: 32, w: 20, h: 16, door: "p-1-4" },
+    { id: "cemiterio", name: "Cemitério", x: 79, y: 67, w: 20, h: 16, door: "p-3-4" },
+    { id: "mansao", name: "Mansão", x: 2, y: 84, w: 23, h: 15, door: "p-4-0" },
+    { id: "banco", name: "Banco", x: 38.5, y: 84, w: 23, h: 15, door: "p-4-2" },
+    { id: "hotel", name: "Hotel", x: 75, y: 84, w: 23, h: 15, door: "p-4-4" },
+    { id: "praca", name: "Praça", x: 38, y: 42, w: 24, h: 16, center: true }
   ];
 
   const roomById = Object.fromEntries(rooms.map((room) => [room.id, room]));
@@ -250,7 +250,8 @@
       const row = document.createElement("div");
       row.className = "detective-player-row";
       const portrait = document.createElement("span");
-      portrait.innerHTML = characterArt(player.suspectId, "detective-player-portrait");
+      portrait.className = "detective-player-portrait";
+      portrait.innerHTML = characterArt(player.suspectId);
       const name = document.createElement("span");
       name.className = "detective-player-name";
       name.textContent = String(index + 1).padStart(2, "0") + " · " + player.name;
@@ -637,7 +638,13 @@
     if (!canStepTo(nodeId)) return;
     const pawn = currentPawn();
     const previousPosition = pawn.position;
-    m.movement.history.push({ from: previousPosition, to: nodeId, hadVisitedFirstRoom: currentPlayer().visitedFirstRoom });
+    m.movement.history.push({
+      from: previousPosition,
+      to: nodeId,
+      hadVisitedFirstRoom: currentPlayer().visitedFirstRoom,
+      remaining: m.movement.remaining,
+      stepsTaken: m.movement.stepsTaken
+    });
     pawn.position = nodeId;
     m.movement.remaining -= 1;
     m.movement.stepsTaken += 1;
@@ -659,8 +666,8 @@
     currentPawn().position = last.from;
     currentPlayer().visitedFirstRoom = last.hadVisitedFirstRoom;
     m.movement.visited.delete(last.to);
-    m.movement.remaining = Math.min(m.movement.roll, m.movement.remaining + 1);
-    m.movement.stepsTaken = Math.max(0, m.movement.stepsTaken - 1);
+    m.movement.remaining = last.remaining;
+    m.movement.stepsTaken = last.stepsTaken;
     renderMovement();
   }
 
@@ -825,6 +832,7 @@
   }
 
   function renderAccusation() {
+    const m = state.match;
     m.accusationPick = m.accusationPick || { suspectId: suspects[0].id, weaponIndex: 0, roomId: rooms[0].id };
     const suspectsOptions = cardSet.suspectCards.map((card) =>
       '<button type="button" class="detective-choice-card' + (m.accusationPick.suspectId === card.ref ? " is-selected" : "") + '" data-accuse-suspect="' + card.ref + '">' +
