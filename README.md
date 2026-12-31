@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.6.0 — Detetive com tabuleiro e guia de regras
+## Versão 0.7.0 — tabuleiro ilustrado e movimentação melhorada
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -23,7 +23,9 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 ### Detetive
 - De 3 a 8 jogadores; cada participante escolhe um personagem diferente entre os oito suspeitos.
 - 8 suspeitos, 8 armas e 11 locais. Três cartas (uma de cada categoria) ficam no envelope confidencial; as outras 24 são distribuídas em mãos privadas.
-- Tabuleiro digital próprio em grade: rolagem de dado, movimento ortogonal por casas, portas, salas e passagens secretas.
+- Tabuleiro digital próprio com salas ilustradas, corredores conectados, peões com retratos e imagens para as armas.
+- Movimento por dado com controle direcional grande, atalhos para entrar em salas, casas visitadas destacadas e opção de desfazer o último passo.
+- Personagens ativos começam em casas próprias nos corredores; personagens não selecionados ficam em suas posições de espera.
 - Passagens secretas entre Prefeitura e Hospital, e entre Estação de trem e Mansão; limite de três usos por jogador.
 - Sugestões feitas dentro da sala atual movem o peão do suspeito e a arma citados para essa sala.
 - Refutação privada: a primeira pessoa com uma carta correspondente mostra apenas uma carta para quem fez a sugestão.
@@ -63,6 +65,9 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `app.js` — fluxo geral, ranking e navegação das regras.
 - `impostor.js` — lógica do Impostor e associações semânticas.
 - `sync.js` — lógica de Sincronia.
-- `detective.js` — tabuleiro digital, cartas, sugestões, refutações e acusações.
+- `detective.js` — tabuleiro digital, cartas ilustradas, controles direcionais, sugestões, refutações e acusações.
+- `assets/detective/characters.webp` — retratos dos personagens.
+- `assets/detective/rooms.svg` — ilustrações dos locais.
+- `assets/detective/weapons.svg` — ilustrações das armas.
 - `mime.js` — palavras, cronômetro e pontuação da Mímica.
 - `README.md` — documentação do projeto.
