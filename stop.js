@@ -333,7 +333,7 @@
       const bar = $("#stop-timer-bar", overlay);
       if (display) display.textContent = formatTime(m.timeRemaining);
       if (bar) bar.style.width = (m.timeRemaining / m.seconds * 100) + "%";
-      if (m.timeRemaining <= 10 && m.timeRemaining > 0) sound("timer");
+      if ([10, 5, 3, 2, 1].includes(m.timeRemaining)) sound("timer");
       if (m.timeRemaining <= 0) saveSheet(true);
     }, 1000);
   }
