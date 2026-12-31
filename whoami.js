@@ -67,6 +67,7 @@
   }
 
   function show(html) {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays("whoami-game-overlay");
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "whoami-game-overlay";
@@ -92,6 +93,7 @@
   }
 
   function home() {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays();
     stopTimer();
     state.match = null;
     state.players = [];
