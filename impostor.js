@@ -152,7 +152,7 @@
         '<div class="impostor-settings-block"><div class="settings-title"><span>⚙</span><div><strong>Regras da rodada</strong><small>PERSONALIZE A PARTIDA</small></div></div>' +
           '<label class="field-label" for="imp-category">Categoria da palavra</label>' +
           '<select class="settings-select" id="imp-category">' + categoryOptions + '</select>' +
-          '<div id="imp-custom-wrap" class="custom-words-wrap hidden"><label class="field-label" for="imp-custom">Suas palavras</label><textarea id="imp-custom" class="settings-textarea" rows="3" placeholder="Ex.: Minecraft, praia, bicicleta...&#10;Separe por vírgula ou linha."></textarea><small>Use o formato Palavra=Associação (uma por vírgula ou linha). Ex.: Minecraft=Blocos, Praia=Areia.</small></div>' +
+          '<div id="imp-custom-wrap" class="custom-words-wrap hidden"><label class="field-label" for="imp-custom">Suas palavras</label><textarea id="imp-custom" class="settings-textarea" rows="3" placeholder="Minecraft=Blocos, Praia=Areia&#10;Separe por vírgula ou linha."></textarea><small>Use o formato Palavra=Associação (uma por vírgula ou linha). Ex.: Minecraft=Blocos, Praia=Areia.</small></div>' +
           '<label class="field-label impostor-count-label" for="imp-amount">Quantidade de impostores</label><select class="settings-select" id="imp-amount"><option value="1">1 impostor</option></select>' +
           '<label class="field-label teammate-label" for="imp-know">Os impostores sabem quem são os outros?</label>' +
           '<select class="settings-select" id="imp-know"><option value="no">Não, cada um joga por conta própria</option><option value="yes">Sim, conhecem os aliados</option></select>' +
