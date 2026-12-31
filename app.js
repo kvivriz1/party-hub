@@ -31,6 +31,11 @@
       name: "Quem Sou Eu?",
       icon: "?",
       description: "O grupo vê a palavra, você não. Receba pistas e tente adivinhar antes do tempo acabar."
+    },
+    battleship: {
+      name: "Batalha Naval",
+      icon: "⚓",
+      description: "Esconda sua frota, escolha coordenadas e afunde os navios do adversário."
     }
   };
 
