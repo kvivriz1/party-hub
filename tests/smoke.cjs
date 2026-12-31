@@ -41,6 +41,68 @@ async function addPlayers(page, inputSelector, names) {
   }
 }
 
+
+async function testImpostor(page) {
+  await page.locator('[data-game="impostor"]').click();
+  await page.locator("#imp-events").selectOption("no");
+  await page.locator("#imp-category").selectOption("comida");
+  await addPlayers(page, "#imp-player-name", ["Aline", "Breno", "Cris"]);
+  await page.locator("#imp-start").click();
+
+  for (let player = 0; player < 3; player += 1) {
+    await page.locator('[data-imp-action="reveal"]').click();
+    assert.equal(await page.locator("#impostor-overlay .role-title").count(), 1, "Each participant should receive a private role reveal");
+    await page.locator('[data-imp-action="next-role"]').click();
+  }
+  await page.locator('[data-imp-action="start-hints"]').click();
+  for (let player = 0; player < 3; player += 1) {
+    await page.locator(player === 2 ? '[data-imp-action="finish-hints"]' : '[data-imp-action="next-hint"]').click();
+  }
+  for (let voter = 0; voter < 3; voter += 1) {
+    await page.locator('[data-imp-action="open-vote"]').click();
+    await page.locator("[data-vote-skip]").click();
+    await page.locator("#imp-confirm-vote").click();
+  }
+  assert.ok(await page.locator('#impostor-overlay [data-imp-action="next-round"]').isVisible(), "Impostor should resolve a no-elimination round");
+  await page.locator('[data-imp-action="home"]').click();
+}
+
+async function testSync(page) {
+  await page.locator('[data-game="sync"]').click();
+  await page.locator("#sync-rounds").selectOption("3");
+  await addPlayers(page, "#sync-player-name", ["Dani", "Eli", "Fábio"]);
+  await page.locator('[data-sync-action="start"]').click();
+  for (let round = 0; round < 3; round += 1) {
+    for (let player = 0; player < 3; player += 1) {
+      await page.locator('[data-sync-action="answer"]').click();
+      await page.locator("#sync-answer").fill("sol");
+      await page.locator("#sync-answer-form").locator('button[type="submit"]').click();
+    }
+    assert.equal(await page.locator("#sync-game-overlay .sync-answer-row.in-sync").count(), 3, "Matching answers should score all synchronized players");
+    await page.locator(round < 2 ? '[data-sync-action="next"]' : '[data-sync-action="finish"]').click();
+  }
+  assert.equal(await page.locator("#sync-game-overlay .ranking-list .ranking-row").count(), 3);
+  await page.locator('[data-sync-action="home"]').click();
+}
+
+async function testMime(page) {
+  await page.locator('[data-game="mime"]').click();
+  await page.locator("#mime-category").selectOption("animais");
+  await page.locator("#mime-seconds").selectOption("45");
+  await addPlayers(page, "#mime-player-name", ["Gabi", "Heitor", "Isa"]);
+  await page.locator('[data-mime-action="start"]').click();
+  for (let player = 0; player < 3; player += 1) {
+    await page.locator('[data-mime-action="reveal"]').click();
+    assert.ok((await page.locator(".mime-secret-card strong").textContent()).trim().length > 0, "Mímica should reveal a private word");
+    await page.locator('[data-mime-action="start-timer"]').click();
+    assert.equal(await page.locator("#mime-clock").textContent(), "45", "Mímica timer should start from the configured duration");
+    await page.locator('[data-mime-action="correct"]').click();
+    await page.locator('[data-mime-action="next"]').click();
+  }
+  assert.equal(await page.locator("#mime-game-overlay .ranking-list .ranking-row").count(), 3);
+  await page.locator('[data-mime-action="home"]').click();
+}
+
 async function testStop(page) {
   await page.locator('[data-game="stop"]').click();
   await addPlayers(page, "#stop-player-name", ["Ana", "Bruno"]);
@@ -326,6 +388,9 @@ async function testDetectivePawn(page) {
     assert.equal(await page.locator('[data-rule-tab]').count(), 14, "Rules should list fourteen game tabs");
     await page.locator("#rules-back").click();
 
+    await testImpostor(page);
+    await testSync(page);
+    await testMime(page);
     await testStop(page);
     await testWhoAmI(page);
     await testBattleship(page);
@@ -337,6 +402,10 @@ async function testDetectivePawn(page) {
     await testTwoTruths(page);
     await testMostLikely(page);
     await testDetectivePawn(page);
+
+    await page.locator("#ranking-open").click();
+    assert.ok(await page.locator("#ranking-screen .visit-ranking-list .ranking-row").count() >= 3, "The visit ranking should include winners from completed games");
+    await page.locator("#ranking-back").click();
 
     assert.deepEqual(errors, [], "No uncaught browser exceptions should occur");
 
