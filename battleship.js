@@ -40,7 +40,7 @@
   }
 
   function buildFleet() {
-    const cells = Array.from({ length: SIZE * SIZE }, () => ({ shipId: null, hit: false }));
+    const cells = Array.from({ length: SIZE * SIZE }, () => ({ shipId: null, hit: false, wasShot: false }));
     const ships = SHIPS.map((ship) => ({ ...ship, cells: [] }));
 
     ships.forEach((ship) => {
@@ -237,9 +237,10 @@
           const index = cellIndex(row, col);
           const cell = fleet.cells[index];
           const hit = cell.hit;
+          const missed = cell.wasShot && !cell.shipId;
           const ship = revealShips && cell.shipId;
-          return '<span class="naval-cell ' + (ship ? "has-ship" : "") + (hit ? " is-hit" : "") + '">' +
-            (hit ? "✕" : ship ? "▰" : "") + "</span>";
+          return '<span class="naval-cell ' + (ship ? "has-ship" : "") + (hit ? " is-hit" : "") + (missed ? " is-miss" : "") + '">' +
+            (hit ? "✕" : missed ? "·" : ship ? "▰" : "") + "</span>";
         }).join("")
       ).join("") +
     "</div></div>";
@@ -354,8 +355,9 @@
     const opponentIndex = 1 - m.current;
     const fleet = m.fleets[opponentIndex];
     const cell = fleet.cells[index];
-    cell.hit = true;
+    cell.wasShot = true;
     const hit = Boolean(cell.shipId);
+    cell.hit = hit;
     m.shots[m.current][index] = hit ? "hit" : "miss";
     m.shotsTaken += 1;
     sound(hit ? "success" : "warning");
@@ -398,8 +400,10 @@
 
   function finishGame() {
     const m = state.match;
-    const winner = m.players[m.current];
-    const loser = m.players[1 - m.current];
+    const winnerIndex = m.current;
+    const winner = m.players[winnerIndex];
+    const loser = m.players[1 - winnerIndex];
+    const winnerRemaining = m.fleets[winnerIndex].cells.filter((cell) => cell.shipId && !cell.hit).length;
     m.winner = winner;
     const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
     scores[winner] = (scores[winner] || 0) + 1;
@@ -408,8 +412,8 @@
       '<div class="game-progress"><span>BATALHA NAVAL · FIM DE JOGO</span><b>FROTA DESTRUÍDA</b></div>' +
       '<div class="result-hero result-group"><p class="eyebrow">VITÓRIA NAVAL</p><div class="result-symbol">⚓</div><h1>' +
       escapeHTML(winner) + " venceu!</h1><p>A frota de " + escapeHTML(loser) + " foi completamente afundada.</p></div>" +
-      '<div class="naval-final-fleets"><div><small>FROTA VENCEDORA</small><strong>' + escapeHTML(winner) + '</strong><span>7 casas preservadas ou não destruídas</span></div>' +
-      "<div><small>FROTA DERROTADA</small><strong>" + escapeHTML(loser) + "</strong><span>Todos os navios foram afundados</span></div></div>" +
+      '<div class="naval-final-fleets"><div><small>FROTA VENCEDORA</small><strong>' + escapeHTML(winner) + '</strong><span>' + winnerRemaining + ' casa(s) de navio ainda intacta(s)</span></div>' +
+      "<div><small>FROTA DERROTADA</small><strong>" + escapeHTML(loser) + "</strong><span>0 de 7 casas de navio restantes</span></div></div>" +
       '<button class="primary-button full-button" data-naval-action="rematch">Nova batalha <span>↻</span></button>' +
       '<button class="secondary-button full-button" data-naval-action="home">Voltar aos jogos</button>'
     );
