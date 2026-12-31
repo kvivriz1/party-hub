@@ -80,7 +80,11 @@
     }
     const button = event.target.closest("button");
     if (!button || button.disabled || button.closest(".rules-tabs")) return;
-    if (button.matches(".detective-direction-button,[data-step],.detective-enter-room,.detective-exit-control")) return;
+    if (button.matches(
+      ".detective-direction-button,[data-step],.detective-enter-room,.detective-exit-control,.naval-target-cell," +
+      '[data-detective-action="roll"],[data-detective-action="accuse-confirm"],' +
+      '[data-who-action="correct"],[data-who-action="skip"],#stop-answer-form button'
+    )) return;
     play("click");
   }, true);
 })();
