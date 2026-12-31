@@ -130,6 +130,13 @@ async function testDetectivePawn(page) {
   }
   await page.locator('[data-detective-action="roll"]').click();
 
+  const pathStyles = await page.locator(".detective-path-tile").evaluateAll((elements) =>
+    elements.map((element) => ({ left: element.style.left, top: element.style.top }))
+  );
+  assert.equal(pathStyles.length, 24, "Detective should render all 24 corridor spaces");
+  assert.equal(new Set(pathStyles.map((point) => point.left + "|" + point.top)).size, 24, "All corridor spaces should have unique coordinates");
+  assert.ok(pathStyles.every((point) => point.top.endsWith("%")), "Vertical map positions should use percentages, not pixels");
+
   const activePawn = page.locator(".detective-path-avatar.is-active").first();
   await activePawn.waitFor({ state: "visible" });
   const box = await activePawn.boundingBox();
