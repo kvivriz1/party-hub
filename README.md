@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.7.0 — tabuleiro ilustrado e movimentação melhorada
+## Versão 0.8.0 — peão destacado, sons opcionais e Stop!
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -41,6 +41,13 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - O grupo marca quando acertar; também é possível pular a palavra.
 - Placar por participante e ranking temporário da visita.
 
+### Stop! (Adedonha)
+- De 2 a 12 participantes, com 4 a 10 categorias personalizáveis.
+- Partidas de 3, 5 ou 7 rodadas e 45, 60 ou 90 segundos por participante.
+- Letras sorteadas sem repetição; cada pessoa preenche sua folha em segredo no celular compartilhado.
+- Conferência coletiva por categoria, com opção de contestar respostas.
+- Pontuação: 10 pontos por resposta válida única, 5 por resposta válida repetida e 0 por resposta vazia, com letra errada ou invalidada.
+
 ## Guia de regras
 A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
 
@@ -70,4 +77,6 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `assets/detective/rooms.svg` — ilustrações dos locais.
 - `assets/detective/weapons.svg` — ilustrações das armas.
 - `mime.js` — palavras, cronômetro e pontuação da Mímica.
+- `stop.js` — Stop/Adedonha com folhas privadas, conferência e pontuação.
+- `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
 - `README.md` — documentação do projeto.
