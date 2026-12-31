@@ -53,6 +53,7 @@
   }
 
   function show(html) {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays("sync-game-overlay");
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "sync-game-overlay";
@@ -75,6 +76,7 @@
   }
 
   function home() {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays();
     state.match = null;
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
