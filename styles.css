@@ -432,3 +432,17 @@
   .detective-player-row .detective-player-name{grid-column:2;grid-row:1}
   .detective-player-row .remove-player{grid-column:3;grid-row:1/3}
 }
+
+.detective-active-player{display:flex;align-items:center;gap:12px;margin:0 0 15px;padding:10px 13px;border:1px solid #cba2684a;border-radius:13px;background:linear-gradient(110deg,#322e2c,#202630)}
+.detective-active-player>.detective-character-art{width:58px;height:66px;border:1px solid #d9b47b;border-radius:9px}
+.detective-active-player>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.detective-active-player small{color:#cfad7c;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.detective-active-player strong{color:#f6e6c8;font:700 14px "Space Grotesk"}
+.detective-active-player em{color:#aeb4c3;font-size:10px;font-style:normal}
+.detective-suggestion-summary .suggestion-summary-item{min-width:70px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.detective-suggestion-summary .suggestion-summary-item>.detective-character-art{width:38px;height:42px}
+.detective-suggestion-summary .suggestion-summary-item>.detective-art-svg{width:42px;height:42px}
+.detective-suggestion-summary .suggestion-summary-item>small{max-width:95px;color:#d8dbe4;font-size:8px;text-align:center;line-height:1.2}
+@media(max-width:620px){
+  .detective-active-player>.detective-character-art{width:50px;height:58px}
+}
