@@ -81,6 +81,10 @@
   function saveClue(event){
     event.preventDefault();const m=state.match,input=$("#just-clue"),clue=input.value.trim().replace(/\s+/g," ");
     if(!clue)return;
+    input.setCustomValidity("");
+    if(/\s/.test(clue)){
+      input.setCustomValidity("Use apenas uma palavra como pista.");input.reportValidity();return;
+    }
     if(UI.normalize(clue)===UI.normalize(m.word)||UI.normalize(m.word).includes(UI.normalize(clue))){
       input.setCustomValidity("Essa pista revela parte da palavra secreta.");input.reportValidity();return;
     }
