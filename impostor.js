@@ -286,9 +286,11 @@
     let association = selectedEntry.association;
     const event = chooseEvent(pool);
     if (event === "false_association") {
-      const decoys = pool.filter((entry) => entry.word !== word);
-      if (decoys.length) {
-        const decoy = decoys[Math.floor(Math.random() * decoys.length)];
+      const decoys = pool.filter((entry) => entry.word !== word && entry.association !== association);
+      const fallbackDecoys = pool.filter((entry) => entry.word !== word);
+      const availableDecoys = decoys.length ? decoys : fallbackDecoys;
+      if (availableDecoys.length) {
+        const decoy = availableDecoys[Math.floor(Math.random() * availableDecoys.length)];
         association = decoy.association;
       }
     }
@@ -360,7 +362,7 @@
     let role;
     if (impostor) {
       const allies = Array.from(m.impostorIds).filter((id) => id !== index).map((id) => state.players[id]);
-      const alliesHTML = m.knowTeammates
+      const alliesHTML = m.knowTeammates && !m.allImpostorsEvent
         ? '<div class="allies-card"><small>SEUS ALIADOS</small><strong>' + (allies.length ? allies.map(escapeHTML).join(", ") : "Você é o único impostor.") + '</strong></div>'
         : "";
       const associationHTML = '<div class="association-card"><small>PALAVRA RELACIONADA</small><strong>' + escapeHTML(m.association) + '</strong><span>Esta palavra tem uma conexão com a palavra secreta.</span></div>';
