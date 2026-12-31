@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.5.0 — quatro jogos jogáveis
+## Versão 0.5.1 — quatro jogos jogáveis
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -11,7 +11,7 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - Na lista personalizada, cada entrada usa o formato `Palavra=Associação` (ex.: `Minecraft=Blocos`).
 - Configuração de um ou mais impostores e opção para eles conhecerem ou não seus aliados.
 - Partida por rodadas: dicas, votação secreta, abstenção, eliminações e condições de vitória.
-- Eventos surpresa secretos: todos impostores, sem associação, palavra diferente ou impostor extra.
+- Eventos surpresa secretos (30% de chance por partida): todos impostores, associação trocada (pista plausível ligada a outra palavra), palavra diferente ou impostor extra. O jogo nunca anuncia qual evento foi sorteado.
 - Histórico de rodadas e pontuação temporária.
 
 ### Sincronia
