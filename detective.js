@@ -45,7 +45,7 @@
       suspects: [
         { name: "Dora", role: "Bibliotecária", alibi: "Disse que catalogava livros no balcão principal." },
         { name: "Ícaro", role: "Estagiário", alibi: "Afirmou que digitalizava documentos na sala ao lado." },
-        { name: "Marta", role: "Restauradora", alibi: "Disse que trabalhou no laboratório até o fim do expediente." },
+        { name: "Marta", role: "Restauradora", alibi: "Disse que não tocou no manuscrito e que o estojo de instrumentos permaneceu trancado." },
         { name: "Vítor", role: "Pesquisador", alibi: "Afirmou que saiu da biblioteca às 17h30." }
       ],
       clues: [
