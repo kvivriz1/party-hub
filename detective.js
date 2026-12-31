@@ -275,7 +275,10 @@
   }
 
   function startMatch() {
-    state.players.forEach((player) => { player.eliminated = false; });
+    state.players.forEach((player) => {
+      player.eliminated = false;
+      player.visitedFirstRoom = false;
+    });
     state.match = makeMatch();
     renderDealHandoff();
   }
