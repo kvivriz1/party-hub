@@ -299,7 +299,7 @@
     show(
       '<div class="game-progress"><span>LOBISOMEM · NOITE ' + m.night + '</span><b>ESCOLHA PRIVADA</b></div>' +
       '<div class="game-heading"><p class="eyebrow">' + eyebrow + '</p><h1>' + title + '</h1><p>' + description + '</p></div>' +
-      '<div class="wolf-target-list">' + targetButtons(targets) + '</div>'
+      '<div class="wolf-target-list">' + targetButtons(targets, "night-target") + '</div>'
     );
   }
 
