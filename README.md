@@ -8,7 +8,7 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - Configuração de 3 a 20 participantes.
 - Temas: variada, comida, animais, lugares, objetos, personagens, profissões, tecnologia, transportes, esportes, filmes e séries, jogos, música, natureza, marcas, roupas, escola ou lista personalizada.
 - O impostor não recebe a categoria: recebe uma palavra associada à palavra secreta.
-- Na lista personalizada, cada entrada usa o formato `Palavra=Associação`.
+- Na lista personalizada, cada entrada usa o formato `Palavra=Associação` (ex.: `Minecraft=Blocos`).
 - Configuração de um ou mais impostores e opção para eles conhecerem ou não seus aliados.
 - Partida por rodadas: dicas, votação secreta, abstenção, eliminações e condições de vitória.
 - Eventos surpresa secretos: todos impostores, sem associação, palavra diferente ou impostor extra.
