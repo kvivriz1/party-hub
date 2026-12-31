@@ -60,8 +60,8 @@
       '<button class="primary-button full-button" data-truth-action="vote-start">Começar votação secreta <span>→</span></button>');
   }
   function voteHandoff(){
-    const m=state.match,entry=m.submissions[m.current],voter=m.voterIndex;
-    while(voter===entry.owner){m.voterIndex++;if(m.voterIndex>=m.players.length){resolveRound();return;} }
+    const m=state.match,entry=m.submissions[m.current];
+    while(m.voterIndex===entry.owner){m.voterIndex++;if(m.voterIndex>=m.players.length){resolveRound();return;} }
     const active=m.players[m.voterIndex];
     show('<div class="game-progress"><span>DUAS VERDADES · VOTO '+(m.voterIndex+1)+' / '+m.players.length+'</span><b>SECRETO</b></div>'+
       '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1>'+UI.escape(active)+'.</h1><p>Qual das três afirmações você acha que é mentira?</p></div>'+
