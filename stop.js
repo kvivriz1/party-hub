@@ -5,7 +5,7 @@
     "Nome", "Animal", "Cidade ou país", "Comida", "Objeto",
     "Profissão", "Marca", "Filme ou série"
   ];
-  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVZ".split("");
+  const LETTERS = "ABCDEFGHIJLMNOPQRSTUVZ".split("");
   const state = {
     players: [],
     categories: DEFAULT_CATEGORIES.slice(),
@@ -288,7 +288,7 @@
     show(
       '<div class="game-progress"><span>STOP! · RODADA ' + (m.roundIndex + 1) + " / " + m.rounds + '</span><b>LETRA ' + currentLetter() + "</b></div>" +
       '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR</p><h1>Vez de <span class="game-gradient">' + escapeHTML(player) + ".</span></h1>" +
-      '<p>Confira se ninguém está olhando para a tela. Você terá ' + Math.floor(m.seconds / 60) + (m.seconds % 60 ? "min " + (m.seconds % 60) + "s" : " minuto") + " para preencher sua folha.</p></div>" +
+      '<p>Confira se ninguém está olhando para a tela. Você terá ' + (m.seconds < 60 ? m.seconds + " segundos" : Math.floor(m.seconds / 60) + (m.seconds % 60 ? "min " + (m.seconds % 60) + "s" : " minuto")) + " para preencher sua folha.</p></div>" +
       '<div class="stop-letter-card"><small>LETRA DA RODADA</small><strong>' + currentLetter() + "</strong><span>" + m.categories.length + " categorias</span></div>" +
       '<div class="stop-private-notice"><span>◉</span><div><strong>Respostas privadas</strong><p>As respostas já enviadas não ficam visíveis para os próximos participantes.</p></div></div>' +
       '<button class="primary-button full-button" data-stop-action="begin-sheet">Começar meu tempo <span>▶</span></button>' +
