@@ -1,88 +1,53 @@
 (() => {
   "use strict";
 
-  const cases = [
-    {
-      title: "O troféu desaparecido",
-      setting: "Clube Esportivo Central · 21h",
-      story: "Na noite da final, o troféu ficou trancado na sala de reuniões. Quando a equipe voltou para comemorar, a vitrine estava vazia. Não havia sinal de arrombamento.",
-      suspects: [
-        { name: "Beto", role: "Auxiliar de limpeza", alibi: "Disse que terminou de limpar o corredor às 20h40." },
-        { name: "Caio", role: "Zelador", alibi: "Afirmou que entregou a chave da sala às 20h30." },
-        { name: "Nina", role: "Fisioterapeuta", alibi: "Disse que estava atendendo um atleta na enfermaria." },
-        { name: "Rafael", role: "Capitão do time", alibi: "Afirmou que ficou no vestiário até a cerimônia." }
-      ],
-      clues: [
-        "A vitrine foi aberta com a chave reserva; não há marcas de força na fechadura.",
-        "O livro de controle registra a devolução da chave reserva às 21h12, não às 20h30 como Caio afirmou.",
-        "A câmera do corredor mostra Caio entrando na sala às 21h05 com a chave reserva e saindo sem ela."
-      ],
-      culprit: "Caio",
-      explanation: "Caio mentiu sobre o horário em que devolveu a chave. O registro e a câmera o colocam na sala com a chave reserva pouco antes do desaparecimento."
-    },
-    {
-      title: "O colar da suíte 12",
-      setting: "Hotel Mirante · 23h",
-      story: "Um colar de família sumiu de um cofre durante a festa do hotel. A suíte estava trancada e quatro funcionários tinham acesso à área.",
-      suspects: [
-        { name: "Lara", role: "Recepcionista", alibi: "Disse que ficou no balcão atendendo hóspedes." },
-        { name: "Marcos", role: "Mensageiro", alibi: "Afirmou que entregou toalhas no décimo andar às 22h40." },
-        { name: "Sofia", role: "Governanta", alibi: "Disse que não entrou na suíte naquela noite." },
-        { name: "Theo", role: "Técnico", alibi: "Afirmou que estava no subsolo verificando o elevador." }
-      ],
-      clues: [
-        "O cofre não foi arrombado: ele foi aberto com o código temporário de serviço.",
-        "O sistema registra que o código temporário foi solicitado no terminal da governança às 22h51.",
-        "A escala mostra que apenas Sofia estava responsável pela governança naquele horário, e ela negou ter entrado no sistema."
-      ],
-      culprit: "Sofia",
-      explanation: "O código foi solicitado no terminal sob responsabilidade de Sofia. A negativa dela contradiz o registro de acesso."
-    },
-    {
-      title: "O manuscrito rasurado",
-      setting: "Biblioteca Municipal · 18h",
-      story: "A página final de um manuscrito histórico foi arrancada pouco antes de uma exposição. O arquivo estava fechado ao público, mas quatro pessoas tinham autorização para entrar.",
-      suspects: [
-        { name: "Dora", role: "Bibliotecária", alibi: "Disse que catalogava livros no balcão principal." },
-        { name: "Ícaro", role: "Estagiário", alibi: "Afirmou que digitalizava documentos na sala ao lado." },
-        { name: "Marta", role: "Restauradora", alibi: "Disse que não tocou no manuscrito e que o estojo de instrumentos permaneceu trancado." },
-        { name: "Vítor", role: "Pesquisador", alibi: "Afirmou que saiu da biblioteca às 17h30." }
-      ],
-      clues: [
-        "A página foi cortada com um bisturi de restauração, não com tesoura ou faca comum.",
-        "O estojo de instrumentos de Marta foi encontrado aberto, e o bisturi número 4 estava faltando.",
-        "O registro da porta mostra que o laboratório de restauração foi aberto com o cartão de Marta às 17h48, embora ela tenha dito que não saiu de lá."
-      ],
-      culprit: "Marta",
-      explanation: "O instrumento usado pertence ao estojo de Marta e o cartão dela abriu o laboratório no horário do desaparecimento."
-    },
-    {
-      title: "O apagão do aquário",
-      setting: "Aquário Oceânico · 20h15",
-      story: "Durante um apagão de quatro minutos, uma peça rara da exposição desapareceu. O gerador reserva deveria ter mantido as câmeras ligadas, mas o corredor ficou sem gravação.",
-      suspects: [
-        { name: "André", role: "Biólogo", alibi: "Disse que estava alimentando os animais no tanque principal." },
-        { name: "Bianca", role: "Guia", alibi: "Afirmou que acompanhava o último grupo na saída." },
-        { name: "Dênis", role: "Eletricista", alibi: "Disse que o gerador falhou sozinho e que não tocou no painel." },
-        { name: "Elisa", role: "Segurança", alibi: "Afirmou que permaneceu na sala de monitoramento." }
-      ],
-      clues: [
-        "O gerador não apresentou defeito: o interruptor de transferência foi desligado manualmente.",
-        "O painel exige uma chave técnica guardada no armário de manutenção.",
-        "A chave foi encontrada no bolso do uniforme de Dênis, que havia afirmado não ter tocado no painel."
-      ],
-      culprit: "Dênis",
-      explanation: "O apagão foi provocado manualmente. A chave do painel estava com Dênis, contradizendo diretamente seu depoimento."
-    }
+  const suspects = [
+    { id: "bigode", name: "Sargento Bigode", short: "Bigode", role: "Sargento", color: "#e7bd52", start: "prefeitura" },
+    { id: "branca", name: "Dona Branca", short: "D. Branca", role: "Floricultora", color: "#eee9df", start: "floricultura" },
+    { id: "tony", name: "Tony Gourmet", short: "Tony", role: "Chef", color: "#a87950", start: "restaurante" },
+    { id: "james", name: "Mordomo James", short: "James", role: "Mordomo", color: "#68a8e8", start: "mansao" },
+    { id: "violeta", name: "Dona Violeta", short: "Violeta", role: "Médica", color: "#d98bc6", start: "hospital" },
+    { id: "rosa", name: "Srta. Rosa", short: "Srta. Rosa", role: "Dançarina", color: "#ed767e", start: "boate" },
+    { id: "sergio", name: "Sérgio Soturno", short: "Sérgio", role: "Coveiro", color: "#888b98", start: "cemiterio" },
+    { id: "marinho", name: "Sr. Marinho", short: "Marinho", role: "Advogado", color: "#72b78d", start: "praca" }
   ];
+
+  const weapons = ["Pá", "Revólver", "Faca", "Corda", "Veneno", "Castiçal", "Machado", "Chave inglesa"];
+
+  const rooms = [
+    { id: "prefeitura", name: "Prefeitura", x: 2, y: 2, w: 23, h: 12, door: "p-0-0" },
+    { id: "floricultura", name: "Floricultura", x: 38.5, y: 2, w: 23, h: 12, door: "p-0-2" },
+    { id: "restaurante", name: "Restaurante", x: 75, y: 2, w: 23, h: 12, door: "p-0-4" },
+    { id: "boate", name: "Boate", x: 1, y: 34, w: 20, h: 12, door: "p-1-0" },
+    { id: "hospital", name: "Hospital", x: 1, y: 68, w: 20, h: 12, door: "p-3-0" },
+    { id: "estacao", name: "Estação de trem", x: 79, y: 34, w: 20, h: 12, door: "p-1-4" },
+    { id: "cemiterio", name: "Cemitério", x: 79, y: 68, w: 20, h: 12, door: "p-3-4" },
+    { id: "mansao", name: "Mansão", x: 2, y: 86, w: 23, h: 12, door: "p-4-0" },
+    { id: "banco", name: "Banco", x: 38.5, y: 86, w: 23, h: 12, door: "p-4-2" },
+    { id: "hotel", name: "Hotel", x: 75, y: 86, w: 23, h: 12, door: "p-4-4" },
+    { id: "praca", name: "Praça", x: 38, y: 42, w: 24, h: 14, center: true }
+  ];
+
+  const roomById = Object.fromEntries(rooms.map((room) => [room.id, room]));
+  const suspectById = Object.fromEntries(suspects.map((suspect) => [suspect.id, suspect]));
+  const secretPassages = { prefeitura: "hospital", hospital: "prefeitura", estacao: "mansao", mansao: "estacao" };
+  const pathPoints = {};
+  for (let r = 0; r < 5; r += 1) {
+    for (let c = 0; c < 5; c += 1) {
+      if (r === 2 && c === 2) continue;
+      pathPoints["p-" + r + "-" + c] = { x: [27, 38.5, 50, 61.5, 73][c], y: [23, 36.5, 50, 63.5, 77][r], row: r, col: c };
+    }
+  }
 
   const state = { players: [], match: null };
   const $ = (selector, root = document) => root.querySelector(selector);
   let overlay = null;
 
-  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]);
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
 
   function shuffle(items) {
     const result = items.slice();
@@ -93,24 +58,115 @@
     return result;
   }
 
+  function pick(items) {
+    return items[Math.floor(Math.random() * items.length)];
+  }
+
+  function buildGraph() {
+    const graph = {};
+    Object.keys(pathPoints).forEach((id) => { graph[id] = []; });
+    rooms.forEach((room) => { graph[room.id] = []; });
+
+    Object.entries(pathPoints).forEach(([id, point]) => {
+      [[point.row - 1, point.col], [point.row + 1, point.col], [point.row, point.col - 1], [point.row, point.col + 1]]
+        .forEach(([r, c]) => {
+          const next = "p-" + r + "-" + c;
+          if (pathPoints[next]) graph[id].push(next);
+        });
+    });
+
+    rooms.filter((room) => room.door).forEach((room) => {
+      graph[room.id].push(room.door);
+      graph[room.door].push(room.id);
+    });
+
+    ["p-1-2", "p-2-1", "p-2-3", "p-3-2"].forEach((pathId) => {
+      graph.praca.push(pathId);
+      graph[pathId].push("praca");
+    });
+    return graph;
+  }
+
+  const graph = buildGraph();
+
+  function makeCards() {
+    const suspectCards = suspects.map((suspect) => ({
+      id: "suspect:" + suspect.id, type: "suspect", group: "Suspeitos", name: suspect.name, ref: suspect.id
+    }));
+    const weaponCards = weapons.map((weapon, index) => ({
+      id: "weapon:" + index, type: "weapon", group: "Armas", name: weapon, ref: index
+    }));
+    const roomCards = rooms.map((room) => ({
+      id: "room:" + room.id, type: "room", group: "Locais", name: room.name, ref: room.id
+    }));
+    return { suspectCards, weaponCards, roomCards, all: suspectCards.concat(weaponCards, roomCards) };
+  }
+
+  const cardSet = makeCards();
+  const cardById = Object.fromEntries(cardSet.all.map((card) => [card.id, card]));
+
+  function makeMatch() {
+    const secretSuspect = pick(cardSet.suspectCards);
+    const secretWeapon = pick(cardSet.weaponCards);
+    const secretRoom = pick(cardSet.roomCards);
+    const solution = [secretSuspect.id, secretWeapon.id, secretRoom.id];
+    const deck = shuffle(cardSet.all.filter((card) => !solution.includes(card.id)));
+    const hands = state.players.map(() => []);
+    deck.forEach((card, index) => hands[index % hands.length].push(card));
+
+    return {
+      solution,
+      hands,
+      notes: hands.map((hand) => new Set(hand.map((card) => card.id))),
+      pawns: Object.fromEntries(suspects.map((suspect) => [suspect.id, {
+        position: suspect.start,
+        pulled: false
+      }])),
+      weaponPositions: Object.fromEntries(weapons.map((_, index) => [index, "praca"])),
+      current: 0,
+      dealIndex: 0,
+      turn: 1,
+      movement: null,
+      pendingSuggestion: null,
+      disproof: null,
+      passageUses: state.players.map(() => 0),
+      lastRoom: state.players.map(() => null),
+      winner: null
+    };
+  }
+
   function show(html) {
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "detective-game-overlay";
-      overlay.className = "sub-screen impostor-overlay hidden";
+      overlay.className = "sub-screen detective-game-overlay hidden";
       document.body.append(overlay);
     }
-    ["#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#impostor-overlay",
-      "#sync-game-overlay", "#mime-game-overlay"].forEach((selector) => {
-      const el = $(selector);
-      if (el) el.classList.add("hidden");
+    [
+      "#app", "#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen",
+      "#impostor-overlay", "#sync-game-overlay", "#mime-game-overlay"
+    ].forEach((selector) => {
+      const element = $(selector);
+      if (element) element.classList.add("hidden");
     });
     overlay.classList.remove("hidden");
-    overlay.innerHTML = '<div class="sub-screen-inner impostor-stage">' + html + '</div>';
+    overlay.innerHTML = '<div class="sub-screen-inner detective-stage">' + html + "</div>";
     if ($("#ranking-open")) $("#ranking-open").classList.add("hidden");
-    overlay.querySelectorAll("[data-detective-action]").forEach((button) =>
-      button.addEventListener("click", handleAction)
-    );
+    overlay.querySelectorAll("[data-detective-action]").forEach((button) => {
+      button.addEventListener("click", handleAction);
+    });
+    overlay.querySelectorAll("[data-step]").forEach((button) => {
+      button.addEventListener("click", () => moveOneStep(button.dataset.step));
+    });
+    overlay.querySelectorAll("[data-note-id]").forEach((input) => {
+      input.addEventListener("change", () => {
+        const m = state.match;
+        const playerIndex = Number(input.dataset.notePlayer);
+        if (!m || !m.notes[playerIndex]) return;
+        if (input.checked) m.notes[playerIndex].add(input.dataset.noteId);
+        else m.notes[playerIndex].delete(input.dataset.noteId);
+      });
+    });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -118,10 +174,10 @@
     state.match = null;
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
-    ["#setup-screen", "#lobby-screen", "#ranking-screen", "#impostor-overlay",
+    ["#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen", "#impostor-overlay",
       "#sync-game-overlay", "#mime-game-overlay"].forEach((selector) => {
-      const el = $(selector);
-      if (el) el.classList.add("hidden");
+      const element = $(selector);
+      if (element) element.classList.add("hidden");
     });
     $("#app").classList.remove("hidden");
     $("#ranking-open").classList.remove("hidden");
@@ -129,13 +185,18 @@
   }
 
   function renderSetup() {
+    state.players = [];
     show(
       '<button class="back-button" data-detective-action="home">← Voltar aos jogos</button>' +
-      '<div class="setup-heading"><p class="eyebrow">DETETIVE · CONFIGURAÇÃO</p><h1>Quem vai investigar?</h1><p>Um caso será sorteado. Leiam as evidências, conversem e decidam juntos quem é o culpado.</p></div>' +
-      '<div class="setup-panel">' +
+      '<div class="setup-heading"><p class="eyebrow">DETETIVE · PREPARAÇÃO</p><h1>Monte a investigação.</h1><p>Cadastre de 3 a 8 pessoas e escolha um personagem diferente para cada uma. Os oito suspeitos continuam no tabuleiro, mesmo quando não são controlados por ninguém.</p></div>' +
+      '<div class="setup-panel detective-setup-panel">' +
+        '<div class="detective-howto"><strong>Objetivo</strong><p>Descobrir qual suspeito, arma e local estão escondidos no envelope confidencial. As cartas distribuídas são suas informações privadas.</p></div>' +
         '<form id="detective-player-form"><label class="field-label" for="detective-player-name">Nome do participante</label><div class="add-player-row"><input id="detective-player-name" maxlength="18" autocomplete="off" placeholder="Ex.: Ana" required><button class="add-button" type="submit" aria-label="Adicionar">+</button></div></form>' +
-        '<div class="player-list-heading"><span>INVESTIGADORES</span><b id="detective-player-count">0</b></div><ul id="detective-player-list" class="player-list"><li class="empty-players">Adicione pelo menos 3 investigadores.</li></ul>' +
-        '<p id="detective-error" class="form-error" role="alert"></p><button class="primary-button full-button" id="detective-start" data-detective-action="start" disabled>Receber o caso <span>→</span></button>' +
+        '<div class="player-list-heading"><span>JOGADORES E PERSONAGENS</span><b id="detective-player-count">0 / 8</b></div>' +
+        '<div id="detective-player-list" class="detective-player-list"><p class="empty-players">Adicione pelo menos 3 participantes.</p></div>' +
+        '<p id="detective-error" class="form-error" role="alert"></p>' +
+        '<button class="primary-button full-button" id="detective-start" data-detective-action="start" disabled>Preparar cartas e envelope <span>→</span></button>' +
+        '<p class="privacy-note"><span>♢</span> Cada pessoa verá suas cartas individualmente quando receber o celular.</p>' +
       '</div>'
     );
     $("#detective-player-form", overlay).addEventListener("submit", addPlayer);
@@ -145,22 +206,45 @@
   function renderPlayers() {
     const list = $("#detective-player-list", overlay);
     if (!list) return;
-    $("#detective-player-count", overlay).textContent = String(state.players.length);
+    $("#detective-player-count", overlay).textContent = state.players.length + " / 8";
     $("#detective-start", overlay).disabled = state.players.length < 3;
     if (!state.players.length) {
-      list.innerHTML = '<li class="empty-players">Adicione pelo menos 3 investigadores.</li>';
+      list.innerHTML = '<p class="empty-players">Adicione pelo menos 3 participantes.</p>';
       return;
     }
     list.innerHTML = "";
-    state.players.forEach((name, index) => {
-      const row = document.createElement("li");
-      row.innerHTML = '<span class="player-number">' + String(index + 1).padStart(2, "0") +
-        '</span><span></span><button class="remove-player" type="button" aria-label="Remover">×</button>';
-      $("span:nth-child(2)", row).textContent = name;
-      $("button", row).addEventListener("click", () => {
+    state.players.forEach((player, index) => {
+      const used = state.players.filter((entry, otherIndex) => otherIndex !== index).map((entry) => entry.suspectId);
+      const row = document.createElement("div");
+      row.className = "detective-player-row";
+      const name = document.createElement("span");
+      name.className = "detective-player-name";
+      name.textContent = String(index + 1).padStart(2, "0") + " · " + player.name;
+      const select = document.createElement("select");
+      select.className = "settings-select detective-character-select";
+      select.setAttribute("aria-label", "Personagem de " + player.name);
+      suspects.forEach((suspect) => {
+        const option = document.createElement("option");
+        option.value = suspect.id;
+        option.textContent = suspect.name + " — " + suspect.role;
+        option.disabled = used.includes(suspect.id);
+        option.selected = player.suspectId === suspect.id;
+        select.append(option);
+      });
+      select.addEventListener("change", () => {
+        player.suspectId = select.value;
+        renderPlayers();
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "remove-player";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Remover " + player.name);
+      remove.addEventListener("click", () => {
         state.players.splice(index, 1);
         renderPlayers();
       });
+      row.append(name, select, remove);
       list.append(row);
     });
   }
@@ -170,130 +254,478 @@
     const input = $("#detective-player-name", overlay);
     const name = input.value.trim().replace(/\s+/g, " ");
     if (!name) return;
-    if (state.players.some((entry) => entry.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))) {
+    if (state.players.some((player) => player.name.toLocaleLowerCase("pt-BR") === name.toLocaleLowerCase("pt-BR"))) {
       $("#detective-error", overlay).textContent = "Esse nome já está na lista.";
       return;
     }
-    if (state.players.length >= 20) {
-      $("#detective-error", overlay).textContent = "O limite é de 20 participantes.";
+    if (state.players.length >= 8) {
+      $("#detective-error", overlay).textContent = "O Detetive comporta de 3 a 8 jogadores.";
       return;
     }
-    state.players.push(name);
+    const assigned = state.players.map((player) => player.suspectId);
+    const available = suspects.find((suspect) => !assigned.includes(suspect.id));
+    if (!available) return;
+    state.players.push({ name, suspectId: available.id, eliminated: false });
     input.value = "";
     $("#detective-error", overlay).textContent = "";
     renderPlayers();
     input.focus();
   }
 
-  function startCase() {
-    const selected = cases[Math.floor(Math.random() * cases.length)];
-    state.match = {
-      case: selected,
-      voteOrder: shuffle(state.players.map((_, index) => index)),
-      voteIndex: 0,
-      selectedVote: null,
-      votes: Object.create(null),
-      skips: 0
-    };
-    renderBriefing();
+  function startMatch() {
+    state.match = makeMatch();
+    renderDealHandoff();
   }
 
-  function renderBriefing() {
-    const c = state.match.case;
-    const suspects = c.suspects.map((suspect, index) =>
-      '<div class="suspect-card"><div class="suspect-number">' + String(index + 1).padStart(2, "0") +
-      '</div><div><strong>' + escapeHTML(suspect.name) + '</strong><small>' + escapeHTML(suspect.role) +
-      '</small><p>' + escapeHTML(suspect.alibi) + '</p></div></div>'
-    ).join("");
-    const clues = c.clues.map((clue, index) =>
-      '<div class="clue-card"><span>PISTA ' + (index + 1) + '</span><p>' + escapeHTML(clue) + '</p></div>'
-    ).join("");
+  function renderDealHandoff() {
+    const m = state.match;
+    const player = state.players[m.dealIndex];
+    const hand = m.hands[m.dealIndex];
     show(
-      '<div class="game-progress"><span>CASO ABERTO</span><b>INVESTIGAÇÃO</b></div>' +
-      '<div class="game-heading"><p class="eyebrow">' + escapeHTML(c.setting) + '</p><h1>' + escapeHTML(c.title) + '</h1><p>' + escapeHTML(c.story) + '</p></div>' +
-      '<div class="detective-section"><div class="result-section-title">SUSPEITOS E DEPOIMENTOS</div>' + suspects + '</div>' +
-      '<div class="detective-section"><div class="result-section-title">EVIDÊNCIAS ENCONTRADAS</div>' + clues + '</div>' +
-      '<div class="next-step-note"><span>⌕</span><div><strong>Hora de montar a teoria.</strong><p>Leiam tudo, discutam os álibis e decidam quem teve a oportunidade e mentiu.</p></div></div>' +
-      '<button class="primary-button full-button" data-detective-action="begin-vote">Acusar um suspeito <span>→</span></button>'
+      '<div class="game-progress"><span>DETETIVE · DISTRIBUIÇÃO</span><b>' + (m.dealIndex + 1) + " / " + state.players.length + "</b></div>" +
+      '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR</p><h1>Agora é a vez de <span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>As cartas são secretas. Ninguém além desta pessoa deve olhar para a próxima tela.</p></div>" +
+      '<div class="privacy-card"><div class="privacy-icon">▤</div><strong>Receber suas cartas</strong><p>' + hand.length + " cartas foram separadas para você. Memorize-as e marque essas informações no seu bloco de anotações.</p>" +
+      '<button class="primary-button full-button" data-detective-action="deal-see">Ver minhas cartas <span>◉</span></button></div>'
     );
   }
 
-  function renderVoteHandoff() {
+  function notebookMarkup(playerIndex) {
     const m = state.match;
-    const name = state.players[m.voteOrder[m.voteIndex]];
-    show(
-      '<div class="game-progress"><span>ACUSAÇÃO</span><b>' + (m.voteIndex + 1) + ' / ' + state.players.length + '</b></div>' +
-      '<div class="game-heading"><p class="eyebrow">VOTO INDIVIDUAL E SECRETO</p><h1>Passe para <span class="game-gradient">' + escapeHTML(name) + '.</span></h1><p>Somente essa pessoa deve registrar seu palpite. Os votos anteriores ficam escondidos.</p></div>' +
-      '<div class="privacy-card"><div class="privacy-icon">⌕</div><strong>Quem você acusa?</strong><p>Escolha com base nas evidências. Também é possível se abster.</p><button class="primary-button full-button" data-detective-action="open-vote">Estou com o celular <span>→</span></button></div>'
-    );
+    const known = m.notes[playerIndex];
+    const groups = [
+      ["Suspeitos", cardSet.suspectCards],
+      ["Armas", cardSet.weaponCards],
+      ["Locais", cardSet.roomCards]
+    ];
+    return groups.map(([title, cards]) =>
+      '<div class="detective-note-group"><h3>' + title + "</h3>" +
+      cards.map((card) =>
+        '<label class="detective-note-item"><input type="checkbox" data-note-id="' + card.id + '" data-note-player="' + playerIndex + '"' +
+        (known.has(card.id) ? " checked" : "") + '><span>' + escapeHTML(card.name) + "</span></label>"
+      ).join("") + "</div>"
+    ).join("");
   }
 
-  function renderVote() {
+  function renderPrivateHand(isDeal) {
     const m = state.match;
-    const voterIndex = m.voteOrder[m.voteIndex];
-    const voter = state.players[voterIndex];
-    m.selectedVote = null;
-    const options = m.case.suspects.map((suspect, index) =>
-      '<button class="vote-option" type="button" data-suspect="' + index + '"><span class="vote-avatar">' +
-      escapeHTML(suspect.name.charAt(0)) + '</span><span>' + escapeHTML(suspect.name) +
-      '<small class="vote-role">' + escapeHTML(suspect.role) + '</small></span><i>○</i></button>'
+    const playerIndex = isDeal ? m.dealIndex : m.current;
+    const player = state.players[playerIndex];
+    const hand = m.hands[playerIndex];
+    const cards = hand.map((card) =>
+      '<div class="detective-hand-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
     ).join("");
     show(
-      '<div class="game-progress"><span>ACUSAÇÃO SECRETA</span><b>' + (m.voteIndex + 1) + ' / ' + state.players.length + '</b></div>' +
-      '<div class="game-heading compact-heading"><p class="eyebrow">SEU PALPITE</p><h1>Quem é o <span class="game-gradient">culpado?</span></h1><p>' + escapeHTML(voter) + ', escolha um suspeito ou pule seu voto.</p></div>' +
-      '<div class="vote-list">' + options + '</div>' +
-      '<button class="vote-skip" type="button" data-suspect-skip>↷ Abster meu voto</button>' +
-      '<button class="primary-button full-button" id="detective-confirm" data-detective-action="confirm-vote" disabled>Confirmar acusação <span>→</span></button>'
+      '<div class="game-progress"><span>INFORMAÇÃO CONFIDENCIAL</span><b>SÓ ' + escapeHTML(player.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">NÃO MOSTRE PARA NINGUÉM</p><h1>Suas <span class="game-gradient">cartas.</span></h1><p>Estas cartas não estão no envelope. Use isso para eliminar possibilidades. Ninguém mais deve olhar para esta tela.</p></div>' +
+      '<div class="detective-hand-grid">' + cards + "</div>" +
+      '<div class="detective-notebook"><div class="result-section-title">BLOCO DE ANOTAÇÕES</div><p>Marque tudo que você sabe que não está no envelope. Suas cartas já aparecem marcadas.</p>' +
+      notebookMarkup(playerIndex) + "</div>" +
+      '<button class="primary-button full-button" data-detective-action="' + (isDeal ? "deal-next" : "private-return") + '">' +
+      (isDeal ? (m.dealIndex === state.players.length - 1 ? "Terminei — iniciar investigação" : "Guardar e passar o celular") : "Guardar e voltar ao turno") + " <span>→</span></button>"
     );
-    overlay.querySelectorAll("[data-suspect]").forEach((button) => {
-      button.addEventListener("click", () => {
-        m.selectedVote = Number(button.dataset.suspect);
-        overlay.querySelectorAll("[data-suspect]").forEach((option) => {
-          option.classList.toggle("selected", option === button);
-          $("i", option).textContent = option === button ? "●" : "○";
-        });
-        $("[data-suspect-skip]", overlay).classList.remove("selected");
-        $("#detective-confirm", overlay).disabled = false;
-      });
-    });
-    $("[data-suspect-skip]", overlay).addEventListener("click", (event) => {
-      m.selectedVote = "skip";
-      overlay.querySelectorAll("[data-suspect]").forEach((option) => {
-        option.classList.remove("selected");
-        $("i", option).textContent = "○";
-      });
-      event.currentTarget.classList.add("selected");
-      $("#detective-confirm", overlay).disabled = false;
-    });
   }
 
-  function finishCase() {
+  function beginTurns() {
+    const marinho = state.players.findIndex((player) => player.suspectId === "marinho");
+    state.match.current = marinho >= 0 ? (marinho + 1) % state.players.length : 0;
+    state.match.turn = 1;
+    renderTurnStart();
+  }
+
+  function currentPlayer() {
+    return state.players[state.match.current];
+  }
+
+  function currentPawn() {
+    return state.match.pawns[currentPlayer().suspectId];
+  }
+
+  function roomName(roomId) {
+    return roomById[roomId] ? roomById[roomId].name : "Corredor";
+  }
+
+  function renderTurnStart() {
     const m = state.match;
-    const counts = m.case.suspects.map((_, index) => Number(m.votes[index] || 0));
-    const highest = Math.max(0, ...counts);
-    const leaders = highest > 0 ? counts.map((votes, index) => ({ votes, index })).filter((entry) => entry.votes === highest) : [];
-    const noVerdict = m.skips > highest || leaders.length !== 1;
-    const selected = noVerdict ? null : leaders[0].index;
-    const correct = selected !== null && m.case.suspects[selected].name === m.case.culprit;
-    if (correct) {
-      const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
-      state.players.forEach((name) => { scores[name] = (scores[name] || 0) + 1; });
+    const player = currentPlayer();
+    if (player.eliminated) {
+      show(
+        '<div class="game-progress"><span>RODADA ' + m.turn + "</span><b>TURNO ELIMINADO</b></div>" +
+        '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR</p><h1>Vez de <span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>Sua acusação anterior estava errada. Você não pode mais mover o peão, sugerir ou acusar, mas ainda pode mostrar cartas para refutar sugestões dos outros.</p></div>" +
+        '<button class="primary-button full-button" data-detective-action="next-turn">Passar para o próximo jogador <span>→</span></button>'
+      );
+      return;
     }
-    const rows = m.case.suspects.map((suspect, index) =>
-      '<div class="result-vote-row"><span>' + escapeHTML(suspect.name) + '</span><strong>' +
-      Number(m.votes[index] || 0) + (Number(m.votes[index] || 0) === 1 ? " voto" : " votos") + '</strong></div>'
-    ).join("") + '<div class="result-vote-row abstention-row"><span>Abstenções</span><strong>' + m.skips + '</strong></div>';
+
+    const pawn = currentPawn();
+    const positionName = roomById[pawn.position] ? roomName(pawn.position) : "Corredor";
+    const pulled = pawn.pulled === true && roomById[pawn.position];
+    const passage = secretPassages[pawn.position] && m.passageUses[m.current] < 3;
+    const pulledNotice = pulled
+      ? '<div class="detective-status-note"><strong>Seu peão foi chamado para esta sala.</strong><p>Você pode fazer uma sugestão aqui sem rolar o dado.</p></div>'
+      : "";
+    const passageButton = passage
+      ? '<button class="secondary-button full-button" data-detective-action="secret-passage">Usar passagem secreta para ' + escapeHTML(roomName(secretPassages[pawn.position])) + " (" + (3 - m.passageUses[m.current]) + " usos restantes) ↗</button>"
+      : "";
     show(
-      '<div class="game-progress"><span>CASO ENCERRADO</span><b>VEREDITO</b></div>' +
-      '<div class="result-hero ' + (correct ? "result-group" : "result-draw") + '"><p class="eyebrow">' +
-      (correct ? "CASO SOLUCIONADO" : "INVESTIGAÇÃO CONCLUÍDA") + '</p><div class="result-symbol">' + (correct ? "✦" : "⌕") +
-      '</div><h1>' + (correct ? "Vocês acertaram!" : "O caso ficou sem solução.") + '</h1><p>' +
-      (correct ? "A equipe identificou o culpado corretamente." :
-        (noVerdict ? "Não houve uma acusação única: empate ou abstenções demais." : "A acusação majoritária estava errada. O culpado escapou.")) + '</p></div>' +
-      '<div class="result-word"><small>O CULPADO ERA</small><strong>' + escapeHTML(m.case.culprit) + '</strong><span>' + escapeHTML(m.case.explanation) + '</span></div>' +
-      '<div class="result-section"><div class="result-section-title">CONTAGEM DAS ACUSAÇÕES</div><div class="result-votes">' + rows + '</div></div>' +
-      '<button class="primary-button full-button" data-detective-action="rematch">Investigar outro caso <span>↻</span></button>' +
-      '<button class="secondary-button full-button" data-detective-action="home">Voltar ao início</button>'
+      '<div class="game-progress"><span>DETETIVE · TURNO ' + m.turn + "</span><b>JOGADOR " + (m.current + 1) + " / " + state.players.length + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">PASSE O CELULAR PARA</p><h1><span class="game-gradient">' + escapeHTML(player.name) + ".</span></h1><p>Personagem: " + escapeHTML(suspectById[player.suspectId].name) + " · Posição atual: " + escapeHTML(positionName) + ".</p></div>" +
+      pulledNotice +
+      '<button class="secondary-button full-button" data-detective-action="private-return">Ver minhas cartas e anotações <span>▤</span></button>' +
+      (pulled ? '<button class="primary-button full-button" data-detective-action="suggest-open">Dar sugestão nesta sala <span>→</span></button>' : "") +
+      '<button class="primary-button full-button" data-detective-action="roll">' + (roomById[pawn.position] ? "Rolar dado para sair da sala" : "Rolar o dado e mover") + " <span>🎲</span></button>" +
+      passageButton +
+      '<button class="vote-skip detective-accuse-button" data-detective-action="accuse-open">Fazer minha única acusação</button>' +
+      '<p class="game-footnote">Você só pode sugerir o local onde está. Entrar em uma sala encerra seu movimento.</p>'
+    );
+  }
+
+  function getNeighbors(nodeId) {
+    return graph[nodeId] || [];
+  }
+
+  function occupiedPath(nodeId) {
+    return suspects.some((suspect) => state.match.pawns[suspect.id].position === nodeId);
+  }
+
+  function canStepTo(nodeId) {
+    const m = state.match;
+    if (!m.movement || m.movement.remaining < 1) return false;
+    if (!getNeighbors(currentPawn().position).includes(nodeId)) return false;
+    if (m.movement.visited.has(nodeId)) return false;
+    if (pathPoints[nodeId] && occupiedPath(nodeId)) return false;
+    return true;
+  }
+
+  function mapLines() {
+    const lines = [];
+    Object.entries(pathPoints).forEach(([id, point]) => {
+      getNeighbors(id).forEach((next) => {
+        if (pathPoints[next] && id < next) {
+          const target = pathPoints[next];
+          lines.push('<line x1="' + point.x + '" y1="' + point.y + '" x2="' + target.x + '" y2="' + target.y + '"/>');
+        }
+      });
+    });
+    rooms.forEach((room) => {
+      if (room.door) {
+        const point = pathPoints[room.door];
+        const centerX = room.x + room.w / 2;
+        const centerY = room.y + room.h / 2;
+        lines.push('<line class="room-connector" x1="' + centerX + '" y1="' + centerY + '" x2="' + point.x + '" y2="' + point.y + '"/>');
+      }
+    });
+    ["p-1-2", "p-2-1", "p-2-3", "p-3-2"].forEach((id) => {
+      const point = pathPoints[id];
+      lines.push('<line class="room-connector" x1="50" y1="49" x2="' + point.x + '" y2="' + point.y + '"/>');
+    });
+    return lines.join("");
+  }
+
+  function roomTokens(roomId) {
+    const pawnTokens = suspects.filter((suspect) => state.match.pawns[suspect.id].position === roomId)
+      .map((suspect) => '<span class="detective-pawn-dot" style="--pawn:' + suspect.color + '" title="' + escapeHTML(suspect.name) + '">' + escapeHTML(suspect.short.slice(0, 1)) + "</span>").join("");
+    const weaponTokens = weapons.map((weapon, index) => state.match.weaponPositions[index] === roomId
+      ? '<span class="detective-weapon-dot" title="' + escapeHTML(weapon) + '">⚒</span>' : "").join("");
+    return '<span class="detective-room-tokens">' + pawnTokens + weaponTokens + "</span>";
+  }
+
+  function renderMap() {
+    const m = state.match;
+    const activePosition = currentPawn().position;
+    const roomsHTML = rooms.map((room) => {
+      const reachable = m.movement && canStepTo(room.id);
+      const here = activePosition === room.id;
+      const classes = "detective-room-tile" + (reachable ? " is-reachable" : "") + (here ? " is-current" : "");
+      return '<button type="button" class="' + classes + '" style="left:' + room.x + "%;top:" + room.y + "%;width:" + room.w + "%;height:" + room.h + '" data-step="' + room.id + '"' +
+        (reachable ? "" : " disabled") + ' aria-label="' + escapeHTML(room.name) + (reachable ? ", entrar" : "") + '">' +
+        '<strong>' + escapeHTML(room.name) + "</strong>" + roomTokens(room.id) + "</button>";
+    }).join("");
+
+    const pathsHTML = Object.entries(pathPoints).map(([id, point]) => {
+      const reachable = m.movement && canStepTo(id);
+      const occupants = suspects.filter((suspect) => m.pawns[suspect.id].position === id);
+      const marker = occupants.length ? '<span class="detective-path-pawn" style="--pawn:' + suspectById[occupants[0].id].color + '">' + escapeHTML(suspectById[occupants[0].id].short.slice(0, 1)) + "</span>" : "";
+      return '<button type="button" class="detective-path-tile' + (reachable ? " is-reachable" : "") + (activePosition === id ? " is-current" : "") + '" style="left:' + point.x + "%;top:" + point.y + '" data-step="' + id + '"' +
+        (reachable ? "" : " disabled") + ' aria-label="Corredor ' + (point.row + 1) + ", " + (point.col + 1) + '">' + marker + "</button>";
+    }).join("");
+
+    return '<div class="detective-map-legend"><span><i class="legend-corridor"></i> Corredores</span><span><i class="legend-door"></i> Salas</span><span>Toque uma casa destacada para mover</span></div>' +
+      '<div class="detective-board" role="group" aria-label="Mapa interativo da cidade">' +
+      '<svg class="detective-board-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + mapLines() + "</svg>" +
+      roomsHTML + pathsHTML + "</div>";
+  }
+
+  function renderMovement() {
+    const m = state.match;
+    const move = m.movement;
+    const active = currentPlayer();
+    const currentPos = currentPawn().position;
+    const remaining = move.remaining;
+    show(
+      '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
+      '<div class="detective-move-counter"><span>PASSOS RESTANTES</span><strong>' + remaining + "</strong><small>" + escapeHTML(roomName(currentPos)) + "</small></div>" +
+      renderMap() +
+      (remaining > 0 ? '<button class="secondary-button full-button" data-detective-action="end-move">Encerrar movimento aqui</button>' :
+        '<p class="game-footnote">Movimento concluído.</p>') +
+      '<button class="vote-skip" data-detective-action="accuse-open">Fazer acusação antes de encerrar o turno</button>'
+    );
+  }
+
+  function startRoll() {
+    const m = state.match;
+    const player = currentPlayer();
+    const pawn = currentPawn();
+    const roll = Math.floor(Math.random() * 6) + 1;
+    m.movement = {
+      roll,
+      remaining: roll,
+      visited: new Set([pawn.position])
+    };
+    pawn.pulled = false;
+    renderMovement();
+  }
+
+  function moveOneStep(nodeId) {
+    const m = state.match;
+    if (!canStepTo(nodeId)) return;
+    const pawn = currentPawn();
+    pawn.position = nodeId;
+    m.movement.remaining -= 1;
+    m.movement.visited.add(nodeId);
+
+    if (roomById[nodeId]) {
+      m.movement.remaining = 0;
+      renderSuggestion();
+    } else {
+      renderMovement();
+    }
+  }
+
+  function endMovement() {
+    const position = currentPawn().position;
+    if (roomById[position]) {
+      renderSuggestion();
+      return;
+    }
+    advanceTurn();
+  }
+
+  function renderSuggestion() {
+    const m = state.match;
+    const roomId = currentPawn().position;
+    if (!roomById[roomId]) {
+      advanceTurn();
+      return;
+    }
+    const suspectOptions = suspects.map((suspect) =>
+      '<option value="' + suspect.id + '">' + escapeHTML(suspect.name) + "</option>"
+    ).join("");
+    const weaponOptions = weapons.map((weapon, index) =>
+      '<option value="' + index + '">' + escapeHTML(weapon) + "</option>"
+    ).join("");
+    show(
+      '<div class="game-progress"><span>DETETIVE · SUGESTÃO</span><b>VOCÊ ESTÁ EM ' + escapeHTML(roomName(roomId).toLocaleUpperCase("pt-BR")) + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">INVESTIGUE ESTE LOCAL</p><h1>Quem esteve aqui?</h1><p>Escolha um suspeito e uma arma. O local da sugestão é obrigatoriamente a sala onde seu peão está.</p></div>' +
+      '<div class="detective-suggestion-card"><small>LOCAL FIXO DA SUGESTÃO</small><strong>' + escapeHTML(roomName(roomId)) + "</strong></div>" +
+      '<label class="field-label" for="detective-suggest-suspect">Suspeito</label><select class="settings-select" id="detective-suggest-suspect">' + suspectOptions + "</select>" +
+      '<label class="field-label detective-field-gap" for="detective-suggest-weapon">Arma</label><select class="settings-select" id="detective-suggest-weapon">' + weaponOptions + "</select>" +
+      '<p class="game-footnote">Seu palpite move o peão do suspeito e a arma escolhidos para esta sala. Depois, os outros jogadores tentam mostrar uma carta que refute a hipótese.</p>' +
+      '<button class="primary-button full-button" data-detective-action="suggest-confirm">Fazer sugestão <span>→</span></button>'
+    );
+  }
+
+  function confirmSuggestion() {
+    const m = state.match;
+    const suspectId = $("#detective-suggest-suspect", overlay).value;
+    const weaponIndex = Number($("#detective-suggest-weapon", overlay).value);
+    const roomId = currentPawn().position;
+    if (!suspectById[suspectId] || !Number.isInteger(weaponIndex) || !weapons[weaponIndex] || !roomById[roomId]) return;
+
+    const playerIndex = m.current;
+    m.pawns[suspectId].position = roomId;
+    m.pawns[suspectId].pulled = suspectId !== currentPlayer().suspectId;
+    m.weaponPositions[weaponIndex] = roomId;
+    m.pawns[currentPlayer().suspectId].pulled = false;
+    m.lastRoom[playerIndex] = roomId;
+
+    m.pendingSuggestion = {
+      playerIndex,
+      suspectId,
+      weaponIndex,
+      roomId,
+      cardIds: ["suspect:" + suspectId, "weapon:" + weaponIndex, "room:" + roomId]
+    };
+    findDisprover();
+  }
+
+  function findDisprover() {
+    const m = state.match;
+    const suggestion = m.pendingSuggestion;
+    let found = null;
+    for (let offset = 1; offset < state.players.length; offset += 1) {
+      const index = (suggestion.playerIndex + offset) % state.players.length;
+      const matches = m.hands[index].filter((card) => suggestion.cardIds.includes(card.id));
+      if (matches.length) {
+        found = { holderIndex: index, cards: matches };
+        break;
+      }
+    }
+    m.disproof = found;
+    if (found) renderDisproofHandoff();
+    else renderNoDisproofHandoff();
+  }
+
+  function suggestionSummary() {
+    const s = state.match.pendingSuggestion;
+    return '<div class="detective-suggestion-summary"><span>' + escapeHTML(suspectById[s.suspectId].name) + "</span><b>+</b><span>" +
+      escapeHTML(weapons[s.weaponIndex]) + "</span><b>+</b><span>" + escapeHTML(roomName(s.roomId)) + "</span></div>";
+  }
+
+  function renderDisproofHandoff() {
+    const m = state.match;
+    const holder = state.players[m.disproof.holderIndex];
+    const suggester = state.players[m.pendingSuggestion.playerIndex];
+    show(
+      '<div class="game-progress"><span>SUGESTÃO FEITA</span><b>REFUTAÇÃO</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">CARTA EM MÃO</p><h1>Passe para <span class="game-gradient">' + escapeHTML(holder.name) + ".</span></h1><p>Você tem pelo menos uma das cartas mencionadas. Escolha apenas uma para mostrar em segredo a " + escapeHTML(suggester.name) + ".</p></div>" +
+      suggestionSummary() +
+      '<div class="privacy-card"><div class="privacy-icon">▤</div><strong>Não mostre sua carta ao grupo.</strong><p>O celular vai voltar para quem fez a sugestão. Só essa pessoa poderá ver a carta escolhida.</p><button class="primary-button full-button" data-detective-action="disproof-open">Escolher carta para mostrar <span>→</span></button></div>'
+    );
+  }
+
+  function renderDisproofChoice() {
+    const m = state.match;
+    const matches = m.disproof.cards;
+    const options = matches.map((card) =>
+      '<label class="detective-disproof-option"><input type="radio" name="detective-disproof-card" value="' + card.id + '"' +
+      (matches.length === 1 ? " checked" : "") + '><span><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></span></label>"
+    ).join("");
+    show(
+      '<div class="game-progress"><span>REFUTAÇÃO</span><b>ESCOLHA UMA CARTA</b></div>' +
+      '<div class="game-heading compact-heading"><p class="eyebrow">SÓ QUEM ESTÁ COM O CELULAR</p><h1>Qual carta você vai <span class="game-gradient">mostrar?</span></h1><p>Escolha apenas uma das cartas que contradizem a sugestão.</p></div>' +
+      '<div class="detective-disproof-list">' + options + "</div>" +
+      '<button class="primary-button full-button" data-detective-action="disproof-confirm">Mostrar esta carta em segredo <span>→</span></button>'
+    );
+  }
+
+  function renderDisproofReturn() {
+    const suggester = state.players[state.match.pendingSuggestion.playerIndex];
+    show(
+      '<div class="game-progress"><span>REFUTAÇÃO REGISTRADA</span><b>INFORMAÇÃO PRIVADA</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">PASSE O CELULAR DE VOLTA</p><h1>Agora, <span class="game-gradient">' + escapeHTML(suggester.name) + ".</span></h1><p>Somente quem fez a sugestão deve ver a carta. Não deixe os outros participantes olharem.</p></div>" +
+      '<button class="primary-button full-button" data-detective-action="disproof-reveal">Ver a carta mostrada <span>◉</span></button>'
+    );
+  }
+
+  function renderDisproofResult() {
+    const m = state.match;
+    const suggesterIndex = m.pendingSuggestion.playerIndex;
+    const card = cardById[m.disproof.selectedCard];
+    m.notes[suggesterIndex].add(card.id);
+    const holder = state.players[m.disproof.holderIndex];
+    show(
+      '<div class="game-progress"><span>PISTA RECEBIDA</span><b>SÓ PARA ' + escapeHTML(state.players[suggesterIndex].name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">CARTA MOSTRADA POR ' + escapeHTML(holder.name.toLocaleUpperCase("pt-BR")) + "</p><h1>Esta carta <span class=\"game-gradient\">não está no envelope.</span></h1><p>Marque-a no seu bloco de anotações. Não revele o conteúdo aos demais.</p></div>" +
+      '<div class="detective-hand-card detective-shown-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>" +
+      '<button class="primary-button full-button" data-detective-action="disproof-done">Guardar pista e continuar <span>→</span></button>'
+    );
+  }
+
+  function renderNoDisproofHandoff() {
+    const suggester = state.players[state.match.pendingSuggestion.playerIndex];
+    show(
+      '<div class="game-progress"><span>SUGESTÃO FEITA</span><b>NENHUMA REFUTAÇÃO</b></div>' +
+      '<div class="game-heading"><p class="eyebrow">INFORMAÇÃO IMPORTANTE</p><h1>Passe de volta para <span class="game-gradient">' + escapeHTML(suggester.name) + ".</span></h1><p>Nenhum outro participante conseguiu mostrar uma das três cartas da sugestão. Só quem sugeriu deve confirmar essa informação.</p></div>" +
+      suggestionSummary() +
+      '<button class="primary-button full-button" data-detective-action="no-disproof-reveal">Confirmar informação privada <span>→</span></button>'
+    );
+  }
+
+  function renderNoDisproofResult() {
+    const suggester = state.players[state.match.pendingSuggestion.playerIndex];
+    show(
+      '<div class="game-progress"><span>PISTA RECEBIDA</span><b>SÓ PARA ' + escapeHTML(suggester.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
+      '<div class="game-heading compact-heading"><p class="eyebrow">NENHUMA CARTA FOI MOSTRADA</p><h1>Uma pista <span class="game-gradient">forte.</span></h1><p>Ninguém tinha carta para refutar essa combinação. Isso não prova sozinho que ela é a solução, mas elimina possibilidades.</p></div>' +
+      '<div class="detective-no-card"><span>∅</span><strong>Nenhuma refutação</strong><small>Suspeito · arma · local</small></div>' +
+      '<button class="primary-button full-button" data-detective-action="disproof-done">Guardar pista e continuar <span>→</span></button>'
+    );
+  }
+
+  function renderAccusation() {
+    const suspectsOptions = cardSet.suspectCards.map((card) =>
+      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+    ).join("");
+    const weaponOptions = cardSet.weaponCards.map((card) =>
+      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+    ).join("");
+    const roomOptions = cardSet.roomCards.map((card) =>
+      '<option value="' + card.ref + '">' + escapeHTML(card.name) + "</option>"
+    ).join("");
+    show(
+      '<div class="game-progress"><span>ACUSAÇÃO FINAL</span><b>UMA CHANCE POR JOGADOR</b></div>' +
+      '<div class="game-heading compact-heading"><p class="eyebrow">ATENÇÃO: É DEFINITIVO</p><h1>Resolva o <span class="game-gradient">crime.</span></h1><p>Escolha o suspeito, a arma e o local. A acusação errada tira você das jogadas, mas ainda poderá mostrar cartas.</p></div>' +
+      '<label class="field-label" for="detective-accuse-suspect">Quem foi?</label><select class="settings-select" id="detective-accuse-suspect">' + suspectsOptions + "</select>" +
+      '<label class="field-label detective-field-gap" for="detective-accuse-weapon">Qual arma?</label><select class="settings-select" id="detective-accuse-weapon">' + weaponOptions + "</select>" +
+      '<label class="field-label detective-field-gap" for="detective-accuse-room">Em qual local?</label><select class="settings-select" id="detective-accuse-room">' + roomOptions + "</select>" +
+      '<button class="primary-button full-button" data-detective-action="accuse-confirm">Conferir o envelope confidencial <span>▤</span></button>' +
+      '<button class="secondary-button full-button" data-detective-action="cancel-accuse">Voltar ao turno</button>'
+    );
+  }
+
+  function confirmAccusation() {
+    const suspectId = $("#detective-accuse-suspect", overlay).value;
+    const weaponIndex = Number($("#detective-accuse-weapon", overlay).value);
+    const roomId = $("#detective-accuse-room", overlay).value;
+    const guess = ["suspect:" + suspectId, "weapon:" + weaponIndex, "room:" + roomId];
+    const m = state.match;
+    if (guess.every((id) => m.solution.includes(id))) {
+      finishGame(currentPlayer());
+      return;
+    }
+    currentPlayer().eliminated = true;
+    show(
+      '<div class="game-progress"><span>ENVELOPE CONFIDENCIAL</span><b>RESULTADO PRIVADO</b></div>' +
+      '<div class="result-hero result-draw"><p class="eyebrow">ACUSAÇÃO INCORRETA</p><div class="result-symbol">×</div><h1>Você está fora das jogadas.</h1><p>Não revele sua combinação. Você não pode mais mover, sugerir ou acusar, mas continuará mostrando cartas quando puder refutar sugestões.</p></div>' +
+      '<button class="primary-button full-button" data-detective-action="next-turn">Guardar o envelope e passar o celular <span>→</span></button>'
+    );
+  }
+
+  function advanceTurn() {
+    const m = state.match;
+    const alive = state.players.filter((player) => !player.eliminated);
+    if (!alive.length) {
+      finishGame(null);
+      return;
+    }
+    m.current = (m.current + 1) % state.players.length;
+    m.turn += 1;
+    m.movement = null;
+    m.pendingSuggestion = null;
+    m.disproof = null;
+    renderTurnStart();
+  }
+
+  function finishGame(winner) {
+    const m = state.match;
+    m.winner = winner ? winner.name : null;
+    if (winner) {
+      const scores = window.partyHubVisitWins || (window.partyHubVisitWins = Object.create(null));
+      scores[winner.name] = (scores[winner.name] || 0) + 1;
+    }
+    const solutionCards = m.solution.map((id) => cardById[id]);
+    const solutionMarkup = solutionCards.map((card) =>
+      '<div class="detective-solution-card"><small>' + escapeHTML(card.group) + "</small><strong>" + escapeHTML(card.name) + "</strong></div>"
+    ).join("");
+    show(
+      '<div class="game-progress"><span>DETETIVE · FIM DE JOGO</span><b>ENVELOPE ABERTO</b></div>' +
+      '<div class="result-hero ' + (winner ? "result-group" : "result-draw") + '"><p class="eyebrow">' +
+      (winner ? "CASO SOLUCIONADO" : "NINGUÉM RESOLVEU O CRIME") + '</p><div class="result-symbol">' + (winner ? "♛" : "⌕") + "</div><h1>" +
+      (winner ? escapeHTML(winner.name) + " venceu!" : "O mistério continua.") + "</h1><p>" +
+      (winner ? "A acusação estava correta. Você descobriu quem, com qual arma e onde." : "Todos os jogadores ativos foram eliminados antes de descobrir a solução.") + "</p></div>" +
+      '<div class="detective-solution-grid">' + solutionMarkup + "</div>" +
+      '<button class="primary-button full-button" data-detective-action="rematch">Novo mistério <span>↻</span></button>' +
+      '<button class="secondary-button full-button" data-detective-action="home">Voltar aos jogos</button>'
     );
   }
 
@@ -301,19 +733,39 @@
     const action = event.currentTarget.dataset.detectiveAction;
     const m = state.match;
     if (action === "home") home();
-    else if (action === "start") startCase();
-    else if (action === "begin-vote") {
-      m.voteIndex = 0;
-      renderVoteHandoff();
-    } else if (action === "open-vote") renderVote();
-    else if (action === "confirm-vote") {
-      if (m.selectedVote === null) return;
-      if (m.selectedVote === "skip") m.skips += 1;
-      else m.votes[m.selectedVote] = (m.votes[m.selectedVote] || 0) + 1;
-      m.voteIndex += 1;
-      if (m.voteIndex >= m.voteOrder.length) finishCase();
-      else renderVoteHandoff();
-    } else if (action === "rematch") startCase();
+    else if (action === "start") startMatch();
+    else if (action === "deal-see") renderPrivateHand(true);
+    else if (action === "deal-next") {
+      m.dealIndex += 1;
+      if (m.dealIndex >= state.players.length) beginTurns();
+      else renderDealHandoff();
+    } else if (action === "private-return") renderPrivateHand(false);
+    else if (action === "roll") startRoll();
+    else if (action === "end-move") endMovement();
+    else if (action === "suggest-open") renderSuggestion();
+    else if (action === "suggest-confirm") confirmSuggestion();
+    else if (action === "disproof-open") renderDisproofChoice();
+    else if (action === "disproof-confirm") {
+      const selected = $('input[name="detective-disproof-card"]:checked', overlay);
+      if (!selected) return;
+      m.disproof.selectedCard = selected.value;
+      renderDisproofReturn();
+    } else if (action === "disproof-reveal") renderDisproofResult();
+    else if (action === "no-disproof-reveal") renderNoDisproofResult();
+    else if (action === "disproof-done") advanceTurn();
+    else if (action === "accuse-open") renderAccusation();
+    else if (action === "accuse-confirm") confirmAccusation();
+    else if (action === "cancel-accuse") renderTurnStart();
+    else if (action === "next-turn") advanceTurn();
+    else if (action === "secret-passage") {
+      const destination = secretPassages[currentPawn().position];
+      if (!destination || m.passageUses[m.current] >= 3) return;
+      m.passageUses[m.current] += 1;
+      currentPawn().position = destination;
+      currentPawn().pulled = false;
+      m.movement = null;
+      renderSuggestion();
+    } else if (action === "rematch") startMatch();
   }
 
   document.addEventListener("click", (event) => {
@@ -321,8 +773,6 @@
     if (!button) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    state.players = [];
-    state.match = null;
     renderSetup();
   }, true);
 })();
