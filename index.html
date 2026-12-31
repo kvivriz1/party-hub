@@ -9,8 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <script src="./sound.js" defer></script>
+  <script src="./pwa.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./impostor.js" defer></script>
   <script src="./sync.js" defer></script>
@@ -29,6 +31,7 @@
       <span>party<span class="brand-accent">hub</span></span>
     </a>
     <div class="topbar-right">
+      <button class="install-app hidden" id="install-app" type="button">⇩ Instalar</button>
       <button class="sound-toggle" data-sound-toggle type="button" aria-pressed="true">♫ Som</button>
       <button class="rules-open" id="rules-open" type="button">Regras</button>
       <span class="session-indicator"><i></i> Sala local</span>
