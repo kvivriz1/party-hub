@@ -233,6 +233,9 @@ async function testJustOne(page) {
   await addPlayers(page, "#just-player-name", ["Bia", "Caio", "Duda"]);
   await page.locator("#just-rounds").selectOption("5");
   await page.locator('[data-just-action="start"]').click();
+  const firstClueGiver = await page.locator("#justone-game-overlay .game-heading h1").textContent();
+  assert.match(firstClueGiver, /Caio/, "The first Just One clue must go to someone other than the first guesser");
+  assert.doesNotMatch(firstClueGiver, /Bia/, "The guesser must not receive the secret clue card");
   let secretWord = "";
   for (const clue of ["dicaunicaum", "dicaunicadois"]) {
     await page.locator('[data-just-action="see-word"]').click();
