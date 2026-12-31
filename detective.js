@@ -267,7 +267,7 @@
     const assigned = state.players.map((player) => player.suspectId);
     const available = suspects.find((suspect) => !assigned.includes(suspect.id));
     if (!available) return;
-    state.players.push({ name, suspectId: available.id, eliminated: false });
+    state.players.push({ name, suspectId: available.id, eliminated: false, visitedFirstRoom: false });
     input.value = "";
     $("#detective-error", overlay).textContent = "";
     renderPlayers();
@@ -387,7 +387,10 @@
   }
 
   function occupiedPath(nodeId) {
-    return suspects.some((suspect) => state.match.pawns[suspect.id].position === nodeId);
+    const activeSuspectId = currentPlayer().suspectId;
+    return suspects.some((suspect) =>
+      suspect.id !== activeSuspectId && state.match.pawns[suspect.id].position === nodeId
+    );
   }
 
   function canStepTo(nodeId) {
@@ -396,6 +399,13 @@
     if (!getNeighbors(currentPawn().position).includes(nodeId)) return false;
     if (nodeId === m.movement.startNode) return false;
     if (pathPoints[nodeId] && occupiedPath(nodeId)) return false;
+    if (roomById[nodeId]) {
+      const room = roomById[nodeId];
+      if (room.door && occupiedPath(room.door)) return false;
+      const player = currentPlayer();
+      const startingRoom = suspectById[player.suspectId].start;
+      if (!player.visitedFirstRoom && nodeId === startingRoom) return false;
+    }
     return true;
   }
 
@@ -503,6 +513,7 @@
     m.movement.visited.add(nodeId);
 
     if (roomById[nodeId]) {
+      currentPlayer().visitedFirstRoom = true;
       m.movement.remaining = 0;
       renderSuggestion();
     } else {
@@ -556,6 +567,8 @@
     const playerIndex = m.current;
     m.pawns[suspectId].position = roomId;
     m.pawns[suspectId].pulled = suspectId !== currentPlayer().suspectId;
+    const pulledPlayer = state.players.find((player) => player.suspectId === suspectId);
+    if (pulledPlayer) pulledPlayer.visitedFirstRoom = true;
     m.weaponPositions[weaponIndex] = roomId;
     m.pawns[currentPlayer().suspectId].pulled = false;
     m.lastRoom[playerIndex] = roomId;
