@@ -215,7 +215,7 @@
       '<div class="result-hero '+(spyWon?"result-draw":"result-group")+'"><p class="eyebrow">'+(spyWon?"O ESPIÃO VENCEU":"AGENTES VENCERAM")+'</p><div class="result-symbol">'+(spyWon?"◉":"⌕")+'</div>'+
       '<h1>'+UI.escape(message)+'</h1><p>O espião era '+UI.escape(m.players[m.spy])+". O local era "+UI.escape(m.location)+".</p></div>"+
       '<div class="result-section"><div class="result-section-title">PLACAR DA PARTIDA</div><div class="ranking-list">'+m.players.map((name,index)=>'<div class="ranking-row"><span class="ranking-position">'+(index+1)+'</span><strong>'+UI.escape(name)+'</strong><b>'+m.scores[index]+' pts</b></div>').join("")+'</div></div>'+
-      '<button class="primary-button full-button" data-spy-action="next-round">'+(m.round+1<m.rounds?"Próxima rodada":"Ver classificação final")+' <span>→</span></button>');
+      '<button class="primary-button full-button" data-spy-action="next-round">'+(m.round+1<m.rounds?"Próxima rodada":"Ver classificação final")+' <span>→</span></button><button class="secondary-button full-button" data-spy-action="home">Voltar aos jogos</button>');
   }
 
   function finishGame() {
