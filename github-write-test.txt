@@ -1,0 +1,1 @@
+GitHub write test — Party Hub. This file confirms that ChatGPT can create files in this repository.
