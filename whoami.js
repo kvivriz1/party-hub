@@ -238,16 +238,16 @@
     const m = state.match;
     m.remaining = m.seconds;
     m.correctThisTurn = 0;
-    drawNextWord();
     m.timerId = setInterval(() => {
       m.remaining = Math.max(0, m.remaining - 1);
       const timer = $("#who-time-left", overlay);
       const bar = $("#who-timer-bar", overlay);
       if (timer) timer.textContent = formatTime(m.remaining);
       if (bar) bar.style.width = (m.remaining / m.seconds * 100) + "%";
-      if (m.remaining <= 10 && m.remaining > 0) sound("timer");
+      if ([10, 5, 3, 2, 1].includes(m.remaining)) sound("timer");
       if (m.remaining <= 0) finishTurn(true);
     }, 1000);
+    drawNextWord();
   }
 
   function formatTime(seconds) {
