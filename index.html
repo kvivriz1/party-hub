@@ -17,6 +17,7 @@
   <script src="./detective.js" defer></script>
   <script src="./mime.js" defer></script>
   <script src="./stop.js" defer></script>
+  <script src="./whoami.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -103,6 +104,13 @@
           <div class="game-info"><h3>Stop! (Adedonha)</h3><p>Uma letra, várias categorias. Mostre que seu vocabulário vai além do óbvio.</p></div>
           <button class="game-action" data-game="stop">Escolher jogo <span>↗</span></button>
         </article>
+
+        <article class="game-card card-whoami">
+          <div class="card-top"><span class="game-icon">?</span><span class="game-tag">PISTAS & ADIVINHAÇÃO</span></div>
+          <div class="card-illustration whoami-art" aria-hidden="true"><span>?</span><i>◉</i><b>!</b></div>
+          <div class="game-info"><h3>Quem Sou Eu?</h3><p>O grupo vê a palavra. Você não! Descubra quem está na sua testa antes do tempo acabar.</p></div>
+          <button class="game-action" data-game="whoami">Escolher jogo <span>↗</span></button>
+        </article>
       </div>
     </section>
 
@@ -112,7 +120,7 @@
       <div class="how-steps"><span><b>01</b> Escolha</span><span><b>02</b> Configure</span><span><b>03</b> Passe o celular</span></div>
     </section>
 
-    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.8.0</span></footer>
+    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.9.0</span></footer>
   </main>
 
   <section id="rules-screen" class="sub-screen hidden" aria-labelledby="rules-title">
@@ -129,6 +137,7 @@
         <button type="button" class="rules-tab" id="rule-tab-detective" role="tab" aria-selected="false" aria-controls="rule-panel-detective" data-rule-tab="detective">⌕ Detetive</button>
         <button type="button" class="rules-tab" id="rule-tab-mime" role="tab" aria-selected="false" aria-controls="rule-panel-mime" data-rule-tab="mime">✳ Mímica</button>
         <button type="button" class="rules-tab" id="rule-tab-stop" role="tab" aria-selected="false" aria-controls="rule-panel-stop" data-rule-tab="stop">✎ Stop!</button>
+        <button type="button" class="rules-tab" id="rule-tab-whoami" role="tab" aria-selected="false" aria-controls="rule-panel-whoami" data-rule-tab="whoami">? Quem Sou Eu?</button>
       </div>
 
       <article class="rules-panel" id="rule-panel-impostor" role="tabpanel" aria-labelledby="rule-tab-impostor" data-rule-panel="impostor">
@@ -175,6 +184,15 @@
         <section class="rules-block"><h3>Pontuação</h3><p>Resposta válida que ninguém mais escreveu: 10 pontos. Resposta válida repetida: 5 pontos para cada participante que repetiu. Resposta vazia, com a letra errada ou invalidada pelo grupo: 0 ponto.</p></section>
         <section class="rules-block"><h3>Como vencer</h3><p>Depois da última rodada, vence quem somar mais pontos. Empates na maior pontuação compartilham a vitória.</p></section>
         <p class="rules-note">Adaptação para um único aparelho: todos recebem o mesmo tempo em turnos privados, em vez de preencher simultaneamente como na versão tradicional.</p>
+      </article>
+
+      <article class="rules-panel hidden" id="rule-panel-whoami" role="tabpanel" aria-labelledby="rule-tab-whoami" data-rule-panel="whoami">
+        <div class="rules-panel-heading"><span>?</span><div><p class="eyebrow">PISTAS & ADIVINHAÇÃO</p><h2>Quem Sou Eu?</h2><p>Uma pessoa tenta adivinhar a palavra que o resto do grupo está vendo na tela.</p></div></div>
+        <section class="rules-block"><h3>Objetivo</h3><p>Acertar o maior número de palavras antes de acabar seu tempo.</p></section>
+        <section class="rules-block"><h3>Preparação</h3><ol><li>Cadastre de 2 a 12 participantes.</li><li>Escolha um ou mais baralhos: animais, personagens, profissões, comidas, objetos, lugares, filmes e séries ou jogos.</li><li>Defina o tempo de 45, 60, 90 ou 120 segundos para cada pessoa.</li></ol></section>
+        <section class="rules-block"><h3>Como funciona</h3><ol><li>Na sua vez, segure o celular com a tela virada para o grupo, sem olhar para ela.</li><li>O grupo dá pistas, faz mímica ou descreve a palavra. Não pode falar o nome, soletrar, traduzir ou dizer a primeira letra.</li><li>Quando a pessoa adivinhar, alguém do grupo toca em “Acertei!”. Cada acerto vale 1 ponto.</li><li>Se a palavra estiver difícil, toque em “Pular”. A próxima aparece sem pontuar.</li><li>O turno termina quando o tempo acaba ou a pessoa decide encerrar.</li></ol></section>
+        <section class="rules-block"><h3>Como vencer</h3><p>Depois que todos tiverem sua vez, vence quem acertou mais palavras. Empates na primeira posição compartilham a vitória.</p></section>
+        <p class="rules-note">A tela fica virada para as outras pessoas. A pessoa que está adivinhando não deve espiar a palavra.</p>
       </article>
     </div>
   </section>
