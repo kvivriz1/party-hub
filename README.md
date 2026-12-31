@@ -57,6 +57,11 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 ## Guia de regras
 A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
 
+## Instalação e uso offline
+- O Party Hub pode ser instalado como aplicativo pelo navegador compatível.
+- Após a primeira abertura online, o service worker mantém a interface, os jogos e as ilustrações em cache para uso offline.
+- Efeitos sonoros são opcionais e podem ser desligados no topo da página.
+
 ## Privacidade e dados
 - Sem cadastro, login ou backend.
 - Nomes, cartas e pontuação ficam somente na memória da página.
@@ -86,4 +91,6 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `stop.js` — Stop/Adedonha com folhas privadas, conferência e pontuação.
 - `whoami.js` — Quem Sou Eu com baralhos, cronômetro e pontuação por acertos.
 - `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
+- `pwa.js`, `manifest.webmanifest` e `service-worker.js` — instalação e cache offline.
+- `tests/smoke.cjs` e `.github/workflows/qa.yml` — testes automáticos de navegador.
 - `README.md` — documentação do projeto.
