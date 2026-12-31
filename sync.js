@@ -85,6 +85,7 @@
     });
     $("#app").classList.remove("hidden");
     $("#ranking-open").classList.remove("hidden");
+    $("#rules-open").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
