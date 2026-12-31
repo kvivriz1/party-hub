@@ -172,31 +172,41 @@
     overlay.querySelectorAll("[data-suggest-suspect]").forEach((button) => {
       button.addEventListener("click", () => {
         state.match.suggestionPick.suspectId = button.dataset.suggestSuspect;
-        renderSuggestion();
+        overlay.querySelectorAll("[data-suggest-suspect]").forEach((choice) =>
+          choice.classList.toggle("is-selected", choice === button)
+        );
       });
     });
     overlay.querySelectorAll("[data-suggest-weapon]").forEach((button) => {
       button.addEventListener("click", () => {
         state.match.suggestionPick.weaponIndex = Number(button.dataset.suggestWeapon);
-        renderSuggestion();
+        overlay.querySelectorAll("[data-suggest-weapon]").forEach((choice) =>
+          choice.classList.toggle("is-selected", choice === button)
+        );
       });
     });
     overlay.querySelectorAll("[data-accuse-suspect]").forEach((button) => {
       button.addEventListener("click", () => {
         state.match.accusationPick.suspectId = button.dataset.accuseSuspect;
-        renderAccusation();
+        overlay.querySelectorAll("[data-accuse-suspect]").forEach((choice) =>
+          choice.classList.toggle("is-selected", choice === button)
+        );
       });
     });
     overlay.querySelectorAll("[data-accuse-weapon]").forEach((button) => {
       button.addEventListener("click", () => {
         state.match.accusationPick.weaponIndex = Number(button.dataset.accuseWeapon);
-        renderAccusation();
+        overlay.querySelectorAll("[data-accuse-weapon]").forEach((choice) =>
+          choice.classList.toggle("is-selected", choice === button)
+        );
       });
     });
     overlay.querySelectorAll("[data-accuse-room]").forEach((button) => {
       button.addEventListener("click", () => {
         state.match.accusationPick.roomId = button.dataset.accuseRoom;
-        renderAccusation();
+        overlay.querySelectorAll("[data-accuse-room]").forEach((choice) =>
+          choice.classList.toggle("is-selected", choice === button)
+        );
       });
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -758,8 +768,9 @@
 
   function suggestionSummary() {
     const s = state.match.pendingSuggestion;
-    return '<div class="detective-suggestion-summary"><span>' + escapeHTML(suspectById[s.suspectId].name) + "</span><b>+</b><span>" +
-      escapeHTML(weapons[s.weaponIndex]) + "</span><b>+</b><span>" + escapeHTML(roomName(s.roomId)) + "</span></div>";
+    return '<div class="detective-suggestion-summary"><span class="suggestion-summary-item">' + characterArt(s.suspectId) + '<small>' + escapeHTML(suspectById[s.suspectId].name) + "</small></span><b>+</b><span class=\"suggestion-summary-item\">" +
+      weaponArt(s.weaponIndex) + '<small>' + escapeHTML(weapons[s.weaponIndex]) + "</small></span><b>+</b><span class=\"suggestion-summary-item\">" +
+      roomArt(s.roomId) + '<small>' + escapeHTML(roomName(s.roomId)) + "</small></span></div>";
   }
 
   function renderDisproofHandoff() {
