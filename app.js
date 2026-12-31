@@ -31,10 +31,11 @@
   };
 
   const $ = (selector) => document.querySelector(selector);
-  const screens = ["#home-screen", "#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen"];
+  const secondaryScreens = ["#setup-screen", "#lobby-screen", "#ranking-screen", "#rules-screen"];
 
   function showScreen(screen) {
-    screens.forEach((selector) => {
+    $("#app").classList.toggle("hidden", screen !== "#home-screen");
+    secondaryScreens.forEach((selector) => {
       const element = $(selector);
       if (element) element.classList.toggle("hidden", selector !== screen);
     });
