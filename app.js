@@ -36,13 +36,21 @@
       name: "Batalha Naval",
       icon: "⚓",
       description: "Esconda sua frota, escolha coordenadas e afunde os navios do adversário."
-    }
+    },
+    ito: { name: "Ito", icon: "1→100", description: "Receba um número secreto, dê uma pista e organizem as cartas em ordem crescente." },
+    spyfall: { name: "Spyfall", icon: "◉", description: "Todo mundo conhece o local, menos o espião. Pergunte sem entregar a resposta." },
+    justone: { name: "Just One", icon: "✎", description: "Dê uma única pista. Pistas repetidas são canceladas." },
+    wavelength: { name: "Wavelength", icon: "↔", description: "Uma pista, dois extremos e uma equipe tentando entrar na mesma frequência." },
+    fivesecond: { name: "5 Segundos", icon: "5″", description: "Três respostas antes que o cronômetro chegue a zero." },
+    twotruths: { name: "Duas Verdades e Uma Mentira", icon: "2+1", description: "Três afirmações sobre você. Duas são reais. Uma é blefe." },
+    mostlikely: { name: "Quem é Mais Provável?", icon: "☝", description: "Uma situação aparece e todo mundo vota em segredo." }
   };
 
   const state = {
     selectedGame: null,
     players: [],
-    visitWins: Object.create(null)
+    gameFilter: "all",
+    gameQuery: ""
   };
 
   const $ = (selector) => document.querySelector(selector);
@@ -161,10 +169,80 @@
     state.players = [];
     showScreen("#home-screen");
   });
-  $("#ranking-open").addEventListener("click", () => showScreen("#ranking-screen"));
+  function renderVisitRanking() {
+    const panel = $("#ranking-screen .setup-panel");
+    if (!panel) return;
+    const scores = window.partyHubVisitWins || Object.create(null);
+    const entries = Object.entries(scores).filter(([, score]) => Number(score) > 0)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+    if (!entries.length) {
+      panel.innerHTML = '<div class="empty-ranking"><span>♛</span><strong>Nenhuma vitória por enquanto.</strong><p>As vitórias dos próximos jogos aparecerão aqui durante esta visita.</p></div>';
+      return;
+    }
+    panel.innerHTML = '<div class="ranking-list visit-ranking-list">' + entries.map(([name, score], index) =>
+      '<div class="ranking-row"><span class="ranking-position">' + (index + 1) + '</span><strong>' +
+      escapeText(name) + '</strong><b>' + score + (score === 1 ? " vitória" : " vitórias") + '</b></div>'
+    ).join("") + '</div><p class="privacy-note"><span>♢</span> Este placar fica apenas nesta visita e reinicia ao recarregar a página.</p>';
+  }
+
+  function escapeText(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  $("#ranking-open").addEventListener("click", () => {
+    renderVisitRanking();
+    showScreen("#ranking-screen");
+  });
   $("#ranking-back").addEventListener("click", () => showScreen("#home-screen"));
   $("#rules-open").addEventListener("click", () => showScreen("#rules-screen"));
   $("#rules-back").addEventListener("click", () => showScreen("#home-screen"));
+
+  function updateGameCatalog() {
+    const categories = {
+      impostor: "deduction", sync: "words", detective: "deduction", mime: "words",
+      stop: "words", whoami: "words", battleship: "board", ito: "words",
+      spyfall: "deduction", justone: "words", wavelength: "teams",
+      fivesecond: "words", twotruths: "social", mostlikely: "social"
+    };
+    const cards = Array.from(document.querySelectorAll(".game-card"));
+    const visible = cards.filter((card) => {
+      const button = card.querySelector("[data-game]");
+      const gameId = button && button.dataset.game;
+      const category = categories[gameId] || "social";
+      card.dataset.gameCategory = category;
+      const matchesFilter = state.gameFilter === "all" || state.gameFilter === category;
+      const matchesText = !state.gameQuery || card.textContent.toLocaleLowerCase("pt-BR").includes(state.gameQuery);
+      const show = matchesFilter && matchesText;
+      card.classList.toggle("is-filtered-out", !show);
+      return show;
+    });
+    const counter = $("#game-count");
+    if (counter) counter.textContent = state.gameFilter === "all" && !state.gameQuery
+      ? cards.length.toString().padStart(2, "0") + " JOGOS"
+      : visible.length + " / " + cards.length;
+    const empty = $("#game-empty");
+    if (empty) empty.classList.toggle("hidden", visible.length > 0);
+  }
+
+  const search = $("#game-search");
+  if (search) search.addEventListener("input", () => {
+    state.gameQuery = search.value.trim().toLocaleLowerCase("pt-BR");
+    updateGameCatalog();
+  });
+  document.querySelectorAll("[data-game-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.gameFilter = button.dataset.gameFilter;
+      document.querySelectorAll("[data-game-filter]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      updateGameCatalog();
+    });
+  });
+  updateGameCatalog();
 
   document.querySelectorAll("[data-rule-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -184,6 +262,5 @@
   // Reloading the page starts a fresh visit; no account or backend is used.
   window.addEventListener("beforeunload", () => {
     state.players = [];
-    state.visitWins = Object.create(null);
   });
 })();
