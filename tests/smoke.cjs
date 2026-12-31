@@ -193,7 +193,7 @@ async function testWavelength(page) {
   await page.locator('[data-wave-action="see-target"]').click();
   await page.locator("#wave-clue").fill("café recém-passado");
   await page.locator("#wave-clue-form").locator('button[type="submit"]').click();
-  await page.locator("#wave-slider").fill("42");
+  await page.locator("#wave-slider").evaluate((element) => { element.value = "42"; element.dispatchEvent(new Event("input", { bubbles: true })); });
   assert.equal((await page.locator("#wave-guess-value").textContent()).trim(), "42%");
   await page.locator('[data-wave-action="reveal"]').click();
   assert.equal(await page.locator("#wavelength-game-overlay .result-hero").count(), 1);
@@ -301,6 +301,12 @@ async function testDetectivePawn(page) {
   try {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".game-card").count(), 14, "Home should list fourteen games");
+    await page.locator("#game-search").fill("Ito");
+    assert.equal(await page.locator(".game-card:not(.is-filtered-out)").count(), 1, "Catalog search should isolate the matching game");
+    await page.locator("#game-search").fill("");
+    await page.locator('[data-game-filter="board"]').click();
+    assert.equal(await page.locator(".game-card:not(.is-filtered-out)").count(), 1, "Board filter should isolate Battleship");
+    await page.locator('[data-game-filter="all"]').click();
     const firstCardBox = await page.locator(".game-card").first().boundingBox();
     assert.ok(firstCardBox && firstCardBox.width >= 145, "Mobile game cards should be wide enough to read");
     const manifestResponse = await page.request.get("http://127.0.0.1:4173/manifest.webmanifest");
