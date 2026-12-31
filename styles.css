@@ -705,3 +705,14 @@
 }
 
 .naval-private-grid .naval-cell.is-miss{border-color:#8dbbc9;background:linear-gradient(145deg,#cfe3e8,#7aa9b8);color:#294957;box-shadow:inset 0 1px #fff7}
+
+/* Game library responsive columns: readable cards on phones */
+@media(max-width:980px){
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){
+  .game-grid{grid-template-columns:minmax(0,1fr)}
+}
