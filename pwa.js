@@ -3,7 +3,8 @@
   const button = document.querySelector("#install-app");
   let installPrompt = null;
 
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  const isLocalHost = ["localhost", "127.0.0.1"].includes(location.hostname);
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || isLocalHost)) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js", { scope: "./" }).catch(() => {});
     });
