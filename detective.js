@@ -273,6 +273,7 @@
   }
 
   function startMatch() {
+    state.players.forEach((player) => { player.eliminated = false; });
     state.match = makeMatch();
     renderDealHandoff();
   }
@@ -761,7 +762,7 @@
     else if (action === "accuse-open") renderAccusation();
     else if (action === "accuse-confirm") confirmAccusation();
     else if (action === "cancel-accuse") {
-      if (roomById[currentPawn().position]) renderSuggestion();
+      if (roomById[currentPawn().position] && (!m.movement || m.movement.visited.size > 1)) renderSuggestion();
       else if (m.movement) renderMovement();
       else renderTurnStart();
     }
