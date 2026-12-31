@@ -152,6 +152,7 @@
     overlay.classList.remove("hidden");
     overlay.innerHTML = '<div class="sub-screen-inner detective-stage">' + html + "</div>";
     if ($("#ranking-open")) $("#ranking-open").classList.add("hidden");
+    if ($("#rules-open")) $("#rules-open").classList.add("hidden");
     overlay.querySelectorAll("[data-detective-action]").forEach((button) => {
       button.addEventListener("click", handleAction);
     });
