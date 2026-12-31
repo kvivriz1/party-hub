@@ -2,6 +2,14 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
+## Versão 0.11.1 — correções de privacidade, navegação e ranking
+- Corrigida a distribuição de números do Ito e o envio de pistas do Just One para excluir o adivinhador.
+- Corrigida a passagem de votação no Duas Verdades e Uma Mentira quando o autor seria o primeiro a votar.
+- Unificado o ranking da visita para todos os jogos; removido o handler antigo que interceptava o botão global.
+- Adicionada saída explícita de qualquer etapa do Detetive e padronizada a navegação do Impostor.
+- Empate de zero pontos no Wavelength não é mais registrado como vitória.
+- Expandida a suíte Playwright para os 14 jogos, filtros, ranking e funcionamento offline.
+
 ## Versão 0.11.0 — 14 jogos, catálogo pesquisável e ranking funcional
 
 ### Impostor
