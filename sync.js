@@ -67,6 +67,7 @@
     overlay.classList.remove("hidden");
     overlay.innerHTML = '<div class="sub-screen-inner impostor-stage">' + html + '</div>';
     if ($("#ranking-open")) $("#ranking-open").classList.add("hidden");
+    if ($("#rules-open")) $("#rules-open").classList.add("hidden");
     overlay.querySelectorAll("[data-sync-action]").forEach((button) =>
       button.addEventListener("click", handleAction)
     );
