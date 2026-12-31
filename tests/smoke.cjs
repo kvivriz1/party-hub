@@ -142,7 +142,10 @@ async function testDetectivePawn(page) {
 
   const afterNode = await page.locator(".detective-path-avatar.is-active").first().evaluate((element) => element.closest("[data-step]")?.dataset.step);
   assert.notEqual(afterNode, before, "The active portrait should follow the pawn after movement");
-  assert.ok(await page.locator(".detective-active-player").isVisible(), "The active character badge should remain visible");
+  const activeBadge = page.locator(".detective-active-player");
+  assert.ok(await activeBadge.isVisible(), "The active character badge should remain visible");
+  assert.match(await activeBadge.locator("em").textContent(), /Corredor [A-E][1-5]/, "The badge should report the exact corridor coordinate");
+  assert.ok(await activeBadge.locator(".detective-active-pin").isVisible(), "The active pawn badge should say VOCÊ");
 }
 
 (async () => {
