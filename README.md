@@ -2,7 +2,7 @@
 
 Plataforma web mobile-first de party games presenciais, feita para um grupo compartilhar um único celular.
 
-## Versão 0.10.1 — correções de mapa, Batalha Naval, PWA e mobile
+## Versão 0.11.0 — 14 jogos, catálogo pesquisável e ranking funcional
 
 ### Impostor
 - Configuração de 3 a 20 participantes.
@@ -61,8 +61,42 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 - Ataques alternados por coordenada; acertos, água e navios afundados são identificados.
 - Vitória ao atingir todas as sete casas da frota adversária.
 
+### Ito
+- De 3 a 10 participantes; cada pessoa recebe um número secreto diferente de 1 a 100.
+- Tema sorteado, pistas curtas em segredo e ordenação crescente coletiva.
+- A equipe vence se a sequência inteira estiver correta.
+
+### Spyfall
+- De 3 a 10 participantes; local e função são distribuídos em segredo, com um espião sem conhecimento do local.
+- Discussão temporizada, tentativa de adivinhar o local e votação secreta.
+- Placar por rodadas.
+
+### Just One
+- De 3 a 10 participantes; uma pessoa adivinha e as demais enviam uma pista de uma palavra.
+- Pistas repetidas são canceladas; pistas inválidas podem ser removidas antes da tentativa única.
+- Pontuação cooperativa por palavra descoberta.
+
+### Wavelength
+- De 4 a 12 participantes, divididos em duas equipes.
+- O guia vê um alvo secreto numa escala de 0 a 100 e escreve uma pista; a equipe posiciona o controle.
+- Seis rodadas, com pontos baseados na distância do alvo.
+
+### 5 Segundos
+- De 2 a 12 participantes, com um a três turnos por pessoa.
+- Cada desafio pede três respostas em cinco segundos.
+- O grupo julga se a tentativa foi válida; cada sucesso vale um ponto.
+
+### Duas Verdades e Uma Mentira
+- De 3 a 12 participantes; cada pessoa escreve três afirmações e marca a mentira em segredo.
+- Os demais votam privadamente. Quem acerta pontua; quem engana a maioria recebe bônus.
+
+### Quem é Mais Provável?
+- De 3 a 20 participantes, com 5, 10 ou 15 situações.
+- Votos secretos, sem votar em si mesmo, com revelação coletiva por situação.
+- O placar final mostra quem recebeu mais votos.
+
 ## Guia de regras
-A interface tem uma aba **Regras** com páginas separadas para Impostor, Sincronia, Detetive e Mímica. O guia explica preparação, objetivo, turnos e condições de vitória.
+A interface tem uma aba **Regras** para cada um dos 14 jogos, com preparação, objetivo, turnos e condições de vitória. O catálogo também tem busca e filtros por categoria.
 
 ## Instalação e uso offline
 - O Party Hub pode ser instalado como aplicativo pelo navegador compatível.
@@ -98,6 +132,8 @@ Abra `index.html` em um navegador. O projeto não exige dependências nem etapa 
 - `stop.js` — Stop/Adedonha com folhas privadas, conferência e pontuação.
 - `whoami.js` — Quem Sou Eu com baralhos, cronômetro e pontuação por acertos.
 - `battleship.js` — Batalha Naval com frotas privadas e combate em grade 7×7.
+- `game-core.js` — navegação comum dos overlays e utilitários dos novos jogos.
+- `ito.js`, `spyfall.js`, `justone.js`, `wavelength.js`, `fivesecond.js`, `twotruths.js` e `mostlikely.js` — sete novos modos pass-and-play.
 - `sound.js` — efeitos sonoros leves, com controle para ligar/desligar.
 - `pwa.js`, `manifest.webmanifest` e `service-worker.js` — instalação e cache offline.
 - `tests/smoke.cjs` e `.github/workflows/qa.yml` — testes automáticos de navegador.
