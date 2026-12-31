@@ -641,3 +641,6 @@
   .who-phone-card{min-height:42vh;padding:22px 14px}
   .who-action-buttons .primary-button,.who-action-buttons .secondary-button{min-height:55px;font-size:12px}
 }
+
+.install-app{min-height:38px;padding:0 12px;border:1px solid #e1bd7955;border-radius:11px;background:#e1bd7912;color:#f0d29a;font-size:10px;font-weight:900;cursor:pointer}
+@media(max-width:620px){.install-app{min-height:35px;padding:0 8px;font-size:9px}}
