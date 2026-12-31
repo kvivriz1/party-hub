@@ -696,6 +696,7 @@
     const position = currentPawn().position;
     if (roomById[position]) {
       if (m.movement && m.movement.stepsTaken > 0) renderSuggestion();
+      else if (!getNeighbors(position).some((nodeId) => canStepTo(nodeId))) advanceTurn();
       else renderMovement();
       return;
     }
