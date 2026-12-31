@@ -323,9 +323,7 @@
       const categoryHTML = m.blindImpostors
         ? ""
         : '<div class="category-hint"><small>CATEGORIA</small><strong>' + escapeHTML(m.category) + '</strong></div>';
-      const description = m.allImpostorsEvent
-        ? "Você não recebeu a palavra secreta. Finja que sabe do que se trata e tente convencer os outros."
-        : "Você não conhece a palavra secreta. Disfarce-se, acompanhe as dicas e tente não ser descoberto.";
+      const description = "Você não conhece a palavra secreta. Disfarce-se, acompanhe as dicas e tente não ser descoberto.";
       role = '<div class="role-symbol impostor-symbol">☻</div><p class="role-label">SEU PAPEL</p><h2 class="role-title impostor-title">Você é o impostor.</h2><p class="role-description">' + description + '</p>' + categoryHTML + alliesHTML;
     } else {
       const personalWord = index === m.undercoverIndex ? m.undercoverWord : m.word;
@@ -344,9 +342,7 @@
     const m = state.match;
     m.hintOrder = shuffle(m.alive);
     m.hintIndex = 0;
-    const intro = m.allImpostorsEvent
-      ? "Cada pessoa deve inventar uma dica que pareça convincente. Ninguém recebeu a palavra; tentem descobrir quem está improvisando melhor."
-      : "Cada pessoa que continua na partida deve falar uma dica curta relacionada à palavra. Os eliminados não participam mais.";
+    const intro = "Cada pessoa que continua na partida deve falar uma dica curta relacionada à palavra. Os eliminados não participam mais.";
     showOverlay(
       '<div class="game-progress"><span>FASE 02 · RODADA ' + m.round + '</span><b>' + m.alive.length + ' NA PARTIDA</b></div>' +
       '<div class="game-heading"><p class="eyebrow">TODO MUNDO NA RODA</p><h1>Hora das <span class="game-gradient">dicas.</span></h1><p>' + intro + '</p></div>' +
@@ -550,14 +546,14 @@
 
     if (allImpostorsSpecial && m.specialLoser !== null) {
       title = state.players[m.specialLoser] + " foi o mais votado!";
-      description = "Todos receberam o papel de impostor. A pessoa mais votada perdeu o desafio; os demais venceram esta rodada.";
+      description = "A pessoa mais votada perdeu esta rodada. Os demais participantes venceram.";
       resultClass = "result-impostor";
-      label = "RESULTADO DA RODADA SURPRESA";
+      label = "RESULTADO FINAL";
     } else if (allImpostorsSpecial) {
       title = "Ninguém foi eliminado!";
       description = m.specialNoWinnerReason || "A votação terminou sem um único mais votado. Não houve vencedor nesta rodada.";
       resultClass = "result-draw";
-      label = "RESULTADO DA RODADA SURPRESA";
+      label = "RESULTADO FINAL";
     } else {
       const groupWon = m.result === "group";
       title = groupWon ? "Todos os impostores foram eliminados!" : "Os impostores dominaram!";
@@ -573,7 +569,7 @@
       const alive = m.alive.includes(index);
       return '<span class="revealed-player ' + (impostor ? "is-impostor" : "") + '">' +
         escapeHTML(name) + (impostor ? ' <b>IMPOSTOR</b>' : '') +
-        (!alive && !allImpostorsSpecial ? ' <small>ELIMINADO</small>' : '') + '</span>';
+        (allImpostorsSpecial && m.specialLoser === index ? ' <small>PERDEU</small>' : (!alive && !allImpostorsSpecial ? ' <small>ELIMINADO</small>' : '')) + '</span>';
     }).join("");
     const historyHTML = m.history.map((record) => {
       const outcome = record.eliminated === null
@@ -581,7 +577,7 @@
         : escapeHTML(state.players[record.eliminated]) + (record.eliminatedWasImpostor ? " — impostor" : " — não era impostor");
       return '<div class="result-vote-row"><span>Rodada ' + record.round + '</span><strong>' + outcome + '</strong></div>';
     }).join("");
-    const secretLabel = allImpostorsSpecial ? "A PALAVRA QUE NINGUÉM RECEBEU" : "A PALAVRA SECRETA ERA";
+    const secretLabel = allImpostorsSpecial ? "A PALAVRA SORTEADA ERA" : "A PALAVRA SECRETA ERA";
 
     showOverlay(
       '<div class="game-progress"><span>FIM DA PARTIDA</span><b>RESULTADO FINAL</b></div>' +
