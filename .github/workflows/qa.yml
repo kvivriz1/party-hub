@@ -1,0 +1,30 @@
+name: Party Hub browser QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: |
+          for file in app.js impostor.js sync.js detective.js mime.js stop.js whoami.js sound.js; do
+            node --check "$file"
+          done
+      - name: Run browser smoke tests
+        run: node tests/smoke.cjs
