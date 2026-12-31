@@ -4,7 +4,7 @@ Plataforma web mobile-first de party games presenciais, feita para um grupo comp
 
 ## Versão 0.12.0 — sorte, dados e jogos de traição
 
-- Stop agora soma bônus de velocidade de 0 a 10 pontos por rodada, calculado pelo tempo real usado para enviar a folha; folhas encerradas pelo cronômetro recebem zero de bônus.
+- Stop agora soma bônus de velocidade de 0 a 10 pontos por rodada, calculado pelo tempo real e pela proporção de respostas válidas; folhas encerradas pelo cronômetro recebem zero de bônus.
 - Adicionados Roleta da Sorte (oito resultados equiprováveis), Corrida dos Dados (arriscar ou guardar), A Resistência (missões secretas e sabotagem) e Lobisomem (papéis ocultos, noite, investigação, proteção e votação).
 - Catálogo atualizado para 18 jogos, com filtro dedicado a jogos de sorte.
 - Ampliada a suíte Playwright e o cache offline para os quatro novos módulos.

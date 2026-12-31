@@ -354,8 +354,6 @@
       return input ? input.value.trim().replace(/\s+/g, " ") : "";
     });
     const elapsed = Math.max(0, Math.min(m.seconds, (Date.now() - m.startedAt) / 1000));
-    const timeBonus = timedOut ? 0 : Math.round(((m.seconds - elapsed) / m.seconds) * 10);
-    m.timeBonuses[m.roundIndex][m.entryIndex] = Math.max(0, Math.min(10, timeBonus));
     m.elapsedSeconds[m.roundIndex][m.entryIndex] = elapsed;
     stopTimer();
     m.answers[m.roundIndex][m.entryIndex] = answers;
@@ -439,7 +437,17 @@
         baseScores[playerIndex] += group.length === 1 ? 10 : 5;
       }));
     });
-    const timeBonuses = m.timeBonuses[round].slice();
+    const timeBonuses = m.players.map((_, playerIndex) => {
+      const validCount = m.answers[round][playerIndex].filter((answer, categoryIndex) =>
+        Boolean(answer && !m.invalid[round][playerIndex][categoryIndex])
+      ).length;
+      const completion = m.categories.length ? validCount / m.categories.length : 0;
+      const remaining = m.seconds ? Math.max(0, Math.min(1,
+        (m.seconds - m.elapsedSeconds[round][playerIndex]) / m.seconds
+      )) : 0;
+      return Math.round(10 * remaining * completion);
+    });
+    m.timeBonuses[round] = timeBonuses.slice();
     const totalScores = baseScores.map((score, index) => score + timeBonuses[index]);
     baseScores.forEach((score, index) => { m.baseScores[index] += score; });
     timeBonuses.forEach((score, index) => { m.timeScores[index] += score; });
