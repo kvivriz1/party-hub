@@ -504,6 +504,7 @@
   }
 
   function endMovement() {
+    const m = state.match;
     const position = currentPawn().position;
     if (roomById[position]) {
       if (m.movement && m.movement.visited.size > 1) renderSuggestion();
