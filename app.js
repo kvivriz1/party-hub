@@ -15,7 +15,7 @@
     detective: {
       name: "Detetive",
       icon: "⌕",
-      description: "Investigue as pistas, conecte os fatos e encontre a verdade."
+      description: "Explore a cidade, receba cartas secretas, faça sugestões e descubra a combinação do envelope."
     },
     mime: {
       name: "Mímica",
