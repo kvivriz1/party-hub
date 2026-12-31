@@ -27,7 +27,7 @@
       '<div class="setup-panel ito-setup-panel"><div class="ito-how-card"><b>1 → 100</b><div><strong>Cooperativo, não competitivo</strong><p>O segredo é entender como cada pessoa interpreta o tema.</p></div></div>' +
       '<form id="ito-player-form"><label class="field-label" for="ito-player-name">Participantes (3 a 10)</label><div class="add-player-row"><input id="ito-player-name" maxlength="18" placeholder="Ex.: Ana" required><button class="add-button" type="submit">+</button></div></form>' +
       '<div class="player-list-heading"><span>JOGADORES</span><b id="ito-player-count">0 / 10</b></div><div id="ito-player-list" class="ito-player-list"><p class="empty-players">Adicione pelo menos três pessoas.</p></div>' +
-      '<label class="field-label" for="ito-difficulty">Dificuldade</label><select class="settings-select" id="ito-difficulty"><option value="1">Clássico · 1 número por pessoa</option><option value="2">Difícil · 2 números por pessoa</option></select>' +
+      '<div class="ito-team-note">Cada participante recebe um número secreto de 1 a 100.</div>' +
       '<p id="ito-error" class="form-error" role="alert"></p><button class="primary-button full-button" id="ito-start" data-ito-action="start" disabled>Distribuir números secretos <span>↗</span></button>' +
       '<p class="privacy-note"><span>♢</span> Não diga números, quantidades ou valores na sua pista.</p></div>'
     );
@@ -122,6 +122,7 @@
     event.preventDefault();
     const clue = $("#ito-clue").value.trim().replace(/\s+/g, " ");
     if (!clue) return;
+    $("#ito-clue").setCustomValidity("");
     if (/\d/.test(clue)) { $("#ito-clue").setCustomValidity("Não use algarismos."); $("#ito-clue").reportValidity(); return; }
     state.match.clues[state.match.playerIndex] = clue;
     state.match.playerIndex += 1;
