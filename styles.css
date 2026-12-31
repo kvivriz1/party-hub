@@ -130,3 +130,46 @@
 .allies-card small,.allies-card strong{display:block}
 .allies-card small{margin-bottom:5px;color:#d99abe;font-size:8px;font-weight:800;letter-spacing:1.2px}
 .allies-card strong{color:#f5d4e8;font-size:12px;line-height:1.5}
+
+
+/* Sincronia */
+.answer-form{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#ffffff06}
+.answer-form input{width:100%;min-height:50px;padding:0 13px;border:1px solid #ffffff1a;border-radius:11px;background:#11141f;color:var(--text);font:inherit;font-size:13px;outline:none}
+.answer-form input:focus{border-color:#65d9d099}
+.sync-answer-list{display:grid;gap:7px}
+.sync-answer-row{display:grid;grid-template-columns:28px minmax(65px,auto) 1fr;gap:9px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:11px;background:#ffffff06}
+.sync-answer-row.in-sync{border-color:#65d9d055;background:#65d9d00c}
+.sync-answer-value{grid-column:2/4;color:#f4f1ff;font:600 14px "Space Grotesk";overflow-wrap:anywhere}
+.sync-answer-row>strong{font-size:11px}
+.sync-answer-row>.player-number{grid-row:1/3}
+.sync-answer-row>small,.sync-match-mark{grid-column:2/4;color:#8e93a9;font-size:7px;font-weight:800;letter-spacing:.8px}
+.sync-match-mark{color:var(--cyan)}
+.module-player-form{margin-top:20px}
+.sync-game-overlay .game-heading h1{font-size:clamp(30px,6vw,45px)}
+
+/* Detetive */
+.detective-section{margin:19px 0}
+.suspect-card{display:flex;gap:12px;margin:8px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
+.suspect-number{width:31px;height:31px;flex:none;border-radius:9px;background:#edc1851d;color:#edc185;display:grid;place-items:center;font:700 10px "Space Grotesk"}
+.suspect-card strong,.suspect-card small{display:block}
+.suspect-card strong{font:700 13px "Space Grotesk"}
+.suspect-card small{margin-top:3px;color:#edc185;font-size:8px;font-weight:700;letter-spacing:.5px}
+.suspect-card p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.clue-card{margin:8px 0;padding:13px 14px;border:1px solid #edc18533;border-radius:11px;background:#edc18509}
+.clue-card>span{color:#e9c18a;font-size:8px;font-weight:800;letter-spacing:1.2px}
+.clue-card p{margin:6px 0 0;color:#e7e2d8;font-size:11px;line-height:1.6}
+.vote-role{display:block;margin-top:3px;color:#9297ac;font-size:8px;font-weight:500}
+.result-word span{max-width:450px;line-height:1.55;text-align:center}
+.detective-game-overlay .game-heading h1{font-size:clamp(30px,6vw,46px)}
+
+/* Mímica */
+.mime-field-gap{margin-top:17px}
+.mime-secret-card{display:flex;flex-direction:column;align-items:center;gap:7px;margin:14px 0 20px;padding:25px 17px;border:1px solid #f28acb4d;border-radius:17px;background:radial-gradient(ellipse at 50% 0%,#f28acb1c,transparent 75%),#ffffff06;text-align:center}
+.mime-secret-card small{color:#c998b7;font-size:8px;font-weight:800;letter-spacing:1.3px}
+.mime-secret-card strong{color:#f6c1e1;font:700 clamp(27px,6vw,38px) "Space Grotesk";letter-spacing:-1px}
+.mime-secret-card span{color:var(--muted);font-size:10px}
+.mime-timer-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:18px 0;padding:28px 15px;border:1px solid #f28acb40;border-radius:18px;background:radial-gradient(ellipse at 50% 20%,#f28acb1c,transparent 75%),#ffffff06;text-align:center}
+.mime-timer-stage .eyebrow{margin-bottom:8px}
+.mime-clock{color:#f4b5d9;font:700 clamp(76px,18vw,112px)/1 "Space Grotesk";letter-spacing:-7px;text-shadow:0 0 34px #f28acb35}
+.mime-timer-stage>span{margin-top:7px;color:#d9a8c8;font-size:9px;font-weight:800;letter-spacing:2px}
+.mime-timer-stage>p:last-child{max-width:300px;margin:17px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
