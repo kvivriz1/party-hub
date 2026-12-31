@@ -26,6 +26,11 @@
       name: "Stop! (Adedonha)",
       icon: "✎",
       description: "Uma letra, várias categorias. Preencha sua folha em segredo e dispute a maior pontuação."
+    },
+    whoami: {
+      name: "Quem Sou Eu?",
+      icon: "?",
+      description: "O grupo vê a palavra, você não. Receba pistas e tente adivinhar antes do tempo acabar."
     }
   };
 
