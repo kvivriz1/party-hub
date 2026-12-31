@@ -2,14 +2,14 @@
   "use strict";
 
   const suspects = [
-    { id: "bigode", name: "Sargento Bigode", short: "Bigode", role: "Sargento", color: "#e7bd52", start: "prefeitura" },
-    { id: "branca", name: "Dona Branca", short: "D. Branca", role: "Floricultora", color: "#eee9df", start: "floricultura" },
-    { id: "tony", name: "Tony Gourmet", short: "Tony", role: "Chef", color: "#a87950", start: "restaurante" },
-    { id: "james", name: "Mordomo James", short: "James", role: "Mordomo", color: "#68a8e8", start: "mansao" },
-    { id: "violeta", name: "Dona Violeta", short: "Violeta", role: "Médica", color: "#d98bc6", start: "hospital" },
-    { id: "rosa", name: "Srta. Rosa", short: "Srta. Rosa", role: "Dançarina", color: "#ed767e", start: "boate" },
-    { id: "sergio", name: "Sérgio Soturno", short: "Sérgio", role: "Coveiro", color: "#888b98", start: "cemiterio" },
-    { id: "marinho", name: "Sr. Marinho", short: "Marinho", role: "Advogado", color: "#72b78d", start: "praca" }
+    { id: "bigode", name: "Sargento Bigode", short: "Bigode", role: "Sargento", color: "#e7bd52", start: "prefeitura", startNode: "p-0-1" },
+    { id: "branca", name: "Dona Branca", short: "D. Branca", role: "Floricultora", color: "#eee9df", start: "floricultura", startNode: "p-0-3" },
+    { id: "tony", name: "Tony Gourmet", short: "Tony", role: "Chef", color: "#a87950", start: "restaurante", startNode: "p-2-0" },
+    { id: "james", name: "Mordomo James", short: "James", role: "Mordomo", color: "#68a8e8", start: "mansao", startNode: "p-2-4" },
+    { id: "violeta", name: "Dona Violeta", short: "Violeta", role: "Médica", color: "#d98bc6", start: "hospital", startNode: "p-4-1" },
+    { id: "rosa", name: "Srta. Rosa", short: "Srta. Rosa", role: "Dançarina", color: "#ed767e", start: "boate", startNode: "p-4-3" },
+    { id: "sergio", name: "Sérgio Soturno", short: "Sérgio", role: "Coveiro", color: "#888b98", start: "cemiterio", startNode: "p-1-2" },
+    { id: "marinho", name: "Sr. Marinho", short: "Marinho", role: "Advogado", color: "#72b78d", start: "praca", startNode: "p-3-2" }
   ];
 
   const weapons = ["Pá", "Revólver", "Faca", "Corda", "Veneno", "Castiçal", "Machado", "Chave inglesa"];
@@ -109,6 +109,7 @@
     const secretSuspect = pick(cardSet.suspectCards);
     const secretWeapon = pick(cardSet.weaponCards);
     const secretRoom = pick(cardSet.roomCards);
+    const selectedSuspects = new Set(state.players.map((player) => player.suspectId));
     const solution = [secretSuspect.id, secretWeapon.id, secretRoom.id];
     const deck = shuffle(cardSet.all.filter((card) => !solution.includes(card.id)));
     const hands = state.players.map(() => []);
@@ -119,7 +120,7 @@
       hands,
       notes: hands.map((hand) => new Set(hand.map((card) => card.id))),
       pawns: Object.fromEntries(suspects.map((suspect) => [suspect.id, {
-        position: suspect.start,
+        position: selectedSuspects.has(suspect.id) ? suspect.startNode : suspect.start,
         pulled: false
       }])),
       weaponPositions: Object.fromEntries(weapons.map((_, index) => [index, "praca"])),
@@ -602,7 +603,7 @@
     const currentPos = currentPawn().position;
     const remaining = move.remaining;
     const hasNextStep = getNeighbors(currentPos).some((nodeId) => canStepTo(nodeId));
-    const canEndHere = !roomById[currentPos] && (remaining === 0 || !hasNextStep);
+    const canEndHere = remaining === 0 || !hasNextStep;
     show(
       '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
