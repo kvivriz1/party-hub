@@ -70,7 +70,7 @@
     show('<div class="game-progress"><span>5 SEGUNDOS · RESULTADO</span><b>TURNO '+(m.turn+1)+'</b></div>'+
       '<div class="result-hero '+(success?"result-group":"result-draw")+'"><p class="eyebrow">'+(success?"DESAFIO CUMPRIDO":"DESAFIO PERDIDO")+'</p><div class="result-symbol">'+(success?"✓":"5")+'</div><h1>'+UI.escape(message||"Mandou bem!")+'</h1>'+
       '<p>'+UI.escape(m.players[currentPlayer()])+(success?" marcou um ponto.":" não marcou ponto neste turno.")+'</p></div>'+
-      '<button class="primary-button full-button" data-five-action="next">'+(m.turn+1<m.total?"Passar para o próximo":"Ver classificação")+' <span>→</span></button>');
+      '<button class="primary-button full-button" data-five-action="next">'+(m.turn+1<m.total?"Passar para o próximo":"Ver classificação")+' <span>→</span></button><button class="secondary-button full-button" data-five-action="home">Encerrar partida</button>');
   }
   function finish(){
     const m=state.match,high=Math.max(...m.scores),winners=high>0?m.players.filter((_,index)=>m.scores[index]===high):[];
