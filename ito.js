@@ -80,7 +80,7 @@
   }
 
   function start() {
-    const count = Number($("#ito-difficulty").value);
+    const count = 1;
     const numbers = UI.shuffle(Array.from({ length: 100 }, (_, i) => i + 1)).slice(0, state.players.length * count);
     const hands = state.players.map((_, index) => numbers.slice(index * count, index * count + count).sort((a,b) => a-b));
     state.match = {
