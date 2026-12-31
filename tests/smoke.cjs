@@ -128,6 +128,19 @@ async function testDetectivePawn(page) {
   try {
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
     assert.equal(await page.locator(".game-card").count(), 6, "Home should list six games");
+    const manifestResponse = await page.request.get("http://127.0.0.1:4173/manifest.webmanifest");
+    assert.equal(manifestResponse.status(), 200, "PWA manifest should be served");
+    const manifest = await manifestResponse.json();
+    assert.equal(manifest.display, "standalone", "PWA should support standalone install mode");
+    const workerReady = await Promise.race([
+      page.evaluate(async () => {
+        if (!("serviceWorker" in navigator)) return false;
+        const registration = await navigator.serviceWorker.ready;
+        return Boolean(registration.active);
+      }),
+      delay(12000).then(() => false)
+    ]);
+    assert.equal(workerReady, true, "Offline service worker should install and activate");
     await page.locator("#rules-open").click();
     assert.equal(await page.locator('[data-rule-tab]').count(), 6, "Rules should list six game tabs");
     await page.locator("#rules-back").click();
