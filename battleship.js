@@ -76,6 +76,7 @@
   }
 
   function show(html) {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays("battleship-game-overlay");
     if (!overlay) {
       overlay = document.createElement("section");
       overlay.id = "battleship-game-overlay";
@@ -104,6 +105,7 @@
   }
 
   function home() {
+    if (window.partyHubGameUI) window.partyHubGameUI.hideOverlays();
     state.match = null;
     state.players = [];
     if (overlay) overlay.classList.add("hidden");
