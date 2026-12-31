@@ -54,13 +54,11 @@
   function nextRound(){
     const m=state.match;
     if(m.round>=m.rounds){finish();return;}
-    m.word=m.deck.pop();m.guesser=m.round%m.players.length;m.clueIndex=0;m.clues=[];
-    clueHandoff();
-  }
-  function nextCluePlayer(){
-    const m=state.match;
-    while(m.clueIndex===m.guesser)m.clueIndex++;
-    if(m.clueIndex>=m.players.length){revealClues();return;}
+    m.word=m.deck.pop();
+    m.guesser=m.round%m.players.length;
+    m.clueGivers=m.players.map((_,index)=>index).filter((index)=>index!==m.guesser);
+    m.clueIndex=0;
+    m.clues=[];
     clueHandoff();
   }
   function clueHandoff(){
