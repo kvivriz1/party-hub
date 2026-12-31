@@ -394,7 +394,7 @@
     const m = state.match;
     if (!m.movement || m.movement.remaining < 1) return false;
     if (!getNeighbors(currentPawn().position).includes(nodeId)) return false;
-    if (m.movement.visited.has(nodeId)) return false;
+    if (nodeId === m.movement.startNode) return false;
     if (pathPoints[nodeId] && occupiedPath(nodeId)) return false;
     return true;
   }
@@ -464,13 +464,14 @@
     const active = currentPlayer();
     const currentPos = currentPawn().position;
     const remaining = move.remaining;
-    const canEndHere = !roomById[currentPos] && (remaining === 0 || move.visited.size > 1);
+    const hasNextStep = getNeighbors(currentPos).some((nodeId) => canStepTo(nodeId));
+    const canEndHere = !roomById[currentPos] && (remaining === 0 || !hasNextStep);
     show(
       '<div class="game-progress"><span>DETETIVE · MOVIMENTAÇÃO</span><b>' + escapeHTML(active.name.toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">RESULTADO DO DADO</p><h1>Você tirou <span class="game-gradient">' + move.roll + ".</span></h1><p>Escolha os próximos espaços em linha reta ou mude de direção. Não pode andar na diagonal nem passar por outro peão.</p></div>" +
       '<div class="detective-move-counter"><span>PASSOS RESTANTES</span><strong>' + remaining + "</strong><small>" + escapeHTML(roomName(currentPos)) + "</small></div>" +
       renderMap() +
-      (canEndHere ? '<button class="secondary-button full-button" data-detective-action="end-move">' + (remaining > 0 ? "Encerrar movimento aqui" : "Encerrar turno") + '</button>' :
+      (canEndHere ? '<button class="secondary-button full-button" data-detective-action="end-move">' + (remaining > 0 ? "Sem casas livres — encerrar turno" : "Encerrar turno") + '</button>' :
         (remaining === 0 ? '<p class="game-footnote">Movimento concluído.</p>' : "")) +
       '<button class="vote-skip" data-detective-action="accuse-open">Fazer acusação antes de encerrar o turno</button>'
     );
@@ -484,6 +485,8 @@
     m.movement = {
       roll,
       remaining: roll,
+      startNode: pawn.position,
+      stepsTaken: 0,
       visited: new Set([pawn.position])
     };
     pawn.pulled = false;
@@ -496,6 +499,7 @@
     const pawn = currentPawn();
     pawn.position = nodeId;
     m.movement.remaining -= 1;
+    m.movement.stepsTaken += 1;
     m.movement.visited.add(nodeId);
 
     if (roomById[nodeId]) {
@@ -510,7 +514,7 @@
     const m = state.match;
     const position = currentPawn().position;
     if (roomById[position]) {
-      if (m.movement && m.movement.visited.size > 1) renderSuggestion();
+      if (m.movement && m.movement.stepsTaken > 0) renderSuggestion();
       else renderMovement();
       return;
     }
@@ -764,7 +768,7 @@
     else if (action === "accuse-open") renderAccusation();
     else if (action === "accuse-confirm") confirmAccusation();
     else if (action === "cancel-accuse") {
-      if (roomById[currentPawn().position] && (!m.movement || m.movement.visited.size > 1)) renderSuggestion();
+      if (roomById[currentPawn().position] && (!m.movement || m.movement.stepsTaken > 0)) renderSuggestion();
       else if (m.movement) renderMovement();
       else renderTurnStart();
     }
