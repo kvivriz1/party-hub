@@ -95,6 +95,8 @@
     overlay.innerHTML = '<div class="sub-screen-inner impostor-stage">' + html + '</div>';
     const rankingButton = $("#ranking-open");
     if (rankingButton) rankingButton.classList.add("hidden");
+    const rulesButton = $("#rules-open");
+    if (rulesButton) rulesButton.classList.add("hidden");
     overlay.querySelectorAll("[data-imp-action]").forEach((button) => {
       button.addEventListener("click", handleAction);
     });
@@ -111,6 +113,7 @@
     });
     $("#app").classList.remove("hidden");
     $("#ranking-open").classList.remove("hidden");
+    $("#rules-open").classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
