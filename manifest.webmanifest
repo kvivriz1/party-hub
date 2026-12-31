@@ -1,0 +1,23 @@
+{
+  "name": "Party Hub — Jogos para todo mundo",
+  "short_name": "Party Hub",
+  "description": "Party games presenciais para jogar passando um único celular.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#10121b",
+  "theme_color": "#10121b",
+  "icons": [
+    {
+      "src": "./assets/party-hub-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
