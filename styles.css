@@ -601,3 +601,43 @@
   .stop-review-row .stop-review-locked,.stop-review-row .stop-validity-toggle{grid-column:2;grid-row:2}
   .stop-review-player strong{font-size:11px}
 }
+
+
+/* Who Am I? forehead/phone party mode */
+.card-whoami{--card-accent:#9d8de9}
+.card-whoami .game-tag{color:#b8aaff}
+.whoami-art{display:flex;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle at 50% 48%,#51427c,#202235 72%)}
+.whoami-art span{width:52px;height:65px;display:grid;place-items:center;border:2px solid #d8cafa;border-radius:15px 15px 22px 22px;background:linear-gradient(145deg,#b7a6e9,#6151a0);color:#241e40;font:700 38px "Space Grotesk";box-shadow:0 9px 18px #0006}
+.whoami-art i,.whoami-art b{color:#ddd5ff;font-size:28px;font-style:normal}
+.whoami-game-overlay{padding-bottom:55px}
+.whoami-stage{width:min(100%,680px)}
+.whoami-setup-panel{max-width:680px}
+.whoami-how-card,.who-group-instructions{display:flex;align-items:center;gap:12px;margin-bottom:17px;padding:14px;border:1px solid #a997e955;border-radius:13px;background:#a997e90d}
+.whoami-how-card>span,.who-question-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;border:1px solid #b7a8ef88;border-radius:13px;background:#8172c933;color:#d6ccff;font:700 30px "Space Grotesk"}
+.whoami-how-card strong,.who-group-instructions strong{display:block;margin-bottom:4px;color:#d7ceff;font:700 13px "Space Grotesk"}
+.whoami-how-card p,.who-group-instructions p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+.who-player-list{display:grid;gap:7px;margin-bottom:16px}
+.who-category-list{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}
+.who-handoff-card{display:flex;flex-direction:column;align-items:center;gap:7px;margin:20px 0;padding:23px;border:1px solid #b2a3ed66;border-radius:16px;background:radial-gradient(circle at 50% 0%,#51417e,#252235 75%)}
+.who-handoff-card .who-question-mark{width:78px;height:78px;border-radius:21px;font-size:50px}
+.who-handoff-card strong{color:#eee8ff;font:700 20px "Space Grotesk"}
+.who-handoff-card small{color:#bdb2e5;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.whoami-game-overlay .game-progress{border-color:#9e8be644}
+.whoami-game-overlay .game-progress b{color:#b9a8ff}
+.who-time-track{height:8px;margin:0 0 20px;overflow:hidden;border-radius:999px;background:#ffffff16}
+.who-time-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#9b8ce7,#f1c67d);transition:width .4s linear}
+.who-phone-card{min-height:clamp(260px,46vh,430px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;margin:12px 0;padding:25px 18px;border:2px solid #c3b4fa88;border-radius:22px;background:radial-gradient(circle at 50% 0%,#51417e,#222234 72%);box-shadow:0 15px 50px #0005,inset 0 1px #fff2;text-align:center}
+.who-phone-category{padding:6px 11px;border:1px solid #c5b8fa66;border-radius:999px;background:#b7a8ed1b;color:#ddd5ff;font-size:9px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.who-phone-card small{color:#c2b9dd;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.who-phone-card strong{max-width:100%;color:#fff1d2;font:700 clamp(34px,9vw,58px)/1.05 "Space Grotesk";overflow-wrap:anywhere;text-shadow:0 5px 20px #0007}
+.who-phone-hint{color:#bdb6d4;font-size:11px}
+.who-score-strip{display:flex;justify-content:space-between;align-items:center;margin:15px 0;padding:10px 14px;border:1px solid #a997e955;border-radius:11px;background:#a997e90d}
+.who-score-strip span{color:#c3b7ed;font-size:8px;font-weight:900;letter-spacing:1px}
+.who-score-strip b{color:#f0d19a;font:700 23px "Space Grotesk"}
+.who-action-buttons{display:grid;grid-template-columns:1.2fr 1fr;gap:9px}
+.who-action-buttons .primary-button,.who-action-buttons .secondary-button{justify-content:center;min-height:58px;font-size:14px}
+.who-end-turn{display:block;margin:14px auto 0}
+@media(max-width:520px){
+  .who-phone-card{min-height:42vh;padding:22px 14px}
+  .who-action-buttons .primary-button,.who-action-buttons .secondary-button{min-height:55px;font-size:12px}
+}
