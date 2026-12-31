@@ -746,6 +746,7 @@
     show(
       '<div class="game-progress"><span>DETETIVE · SUGESTÃO</span><b>VOCÊ ESTÁ EM ' + escapeHTML(roomName(roomId).toLocaleUpperCase("pt-BR")) + "</b></div>" +
       '<div class="game-heading compact-heading"><p class="eyebrow">INVESTIGUE ESTE LOCAL</p><h1>Quem esteve aqui?</h1><p>Escolha um suspeito e uma arma. O local da sugestão é obrigatoriamente a sala onde seu peão está.</p></div>' +
+      activePlayerBadge() +
       '<div class="detective-suggestion-card"><span class="detective-card-visual">' + roomArt(roomId) + '</span><small>LOCAL FIXO DA SUGESTÃO</small><strong>' + escapeHTML(roomName(roomId)) + "</strong></div>" +
       '<p class="field-label">Escolha o suspeito</p><div class="detective-choice-grid suspect-choice-grid">' + suspectOptions + "</div>" +
       '<p class="field-label detective-field-gap">Escolha a arma</p><div class="detective-choice-grid weapon-choice-grid">' + weaponOptions + "</div>" +
