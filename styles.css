@@ -294,3 +294,11 @@
   .detective-solution-card{min-height:57px}
   .detective-hand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+@media(max-width:620px){
+  .topbar{padding:0 16px}
+  .topbar-right{gap:8px}
+  .session-indicator{font-size:10px}
+  .detective-path-tile{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px);touch-action:manipulation}
+  .detective-room-tile{touch-action:manipulation}
+}
