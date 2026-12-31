@@ -153,6 +153,10 @@
     });
     overlay.classList.remove("hidden");
     overlay.innerHTML = '<div class="sub-screen-inner detective-stage">' + html + "</div>";
+    if (!html.includes('data-detective-action="home"')) {
+      overlay.querySelector(".detective-stage").insertAdjacentHTML("beforeend",
+        '<button class="vote-skip detective-exit-button" type="button" data-detective-action="home">Encerrar investigação</button>');
+    }
     if ($("#ranking-open")) $("#ranking-open").classList.add("hidden");
     if ($("#rules-open")) $("#rules-open").classList.add("hidden");
     overlay.querySelectorAll("[data-detective-action]").forEach((button) => {
