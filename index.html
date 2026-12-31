@@ -13,6 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/party-hub-icon.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./sound.js" defer></script>
+  <script src="./game-core.js" defer></script>
   <script src="./pwa.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./impostor.js" defer></script>
@@ -22,6 +23,13 @@
   <script src="./stop.js" defer></script>
   <script src="./whoami.js" defer></script>
   <script src="./battleship.js" defer></script>
+  <script src="./ito.js" defer></script>
+  <script src="./spyfall.js" defer></script>
+  <script src="./justone.js" defer></script>
+  <script src="./wavelength.js" defer></script>
+  <script src="./fivesecond.js" defer></script>
+  <script src="./twotruths.js" defer></script>
+  <script src="./mostlikely.js" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -71,9 +79,10 @@
     <section class="games-section" id="games">
       <div class="section-heading">
         <div><p class="eyebrow">SEU PRÓXIMO CAOS FAVORITO</p><h2>Escolhe a brincadeira.</h2></div>
-        <span class="game-count">04 JOGOS</span>
+        <span class="game-count" id="game-count">14 JOGOS</span>
       </div>
 
+      <div class="game-discovery"><label class="game-search-wrap" for="game-search"><span>⌕</span><input id="game-search" type="search" autocomplete="off" placeholder="Buscar jogo..."></label><div class="game-filters" role="group" aria-label="Filtrar jogos"><button class="game-filter is-active" data-game-filter="all" type="button">Todos</button><button class="game-filter" data-game-filter="words" type="button">Palavras</button><button class="game-filter" data-game-filter="deduction" type="button">Dedução</button><button class="game-filter" data-game-filter="teams" type="button">Equipes</button><button class="game-filter" data-game-filter="social" type="button">Social</button><button class="game-filter" data-game-filter="board" type="button">Tabuleiro</button></div></div>
       <div class="game-grid">
         <article class="game-card card-impostor">
           <div class="card-top"><span class="game-icon">◉</span><span class="game-tag">BLEFE & DEDUÇÃO</span></div>
@@ -123,6 +132,14 @@
           <div class="game-info"><h3>Batalha Naval</h3><p>Esconda sua frota, escolha as coordenadas e descubra onde o adversário está.</p></div>
           <button class="game-action" data-game="battleship">Escolher jogo <span>↗</span></button>
         </article>
+
+        <article class="game-card card-ito"><div class="card-top"><span class="game-icon">1→100</span><span class="game-tag">INTUIÇÃO & COOPERAÇÃO</span></div><div class="card-illustration ito-art" aria-hidden="true"><span>17</span><i>?</i><b>83</b></div><div class="game-info"><h3>Ito</h3><p>Receba um número secreto, dê uma pista e organizem as cartas em ordem crescente.</p></div><button class="game-action" data-game="ito">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-spyfall"><div class="card-top"><span class="game-icon">◉</span><span class="game-tag">BLEFE & INVESTIGAÇÃO</span></div><div class="card-illustration spyfall-art" aria-hidden="true"><span>⌕</span><i>?</i><b>◉</b></div><div class="game-info"><h3>Spyfall</h3><p>Todo mundo conhece o local, menos o espião. Pergunte sem entregar a resposta.</p></div><button class="game-action" data-game="spyfall">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-justone"><div class="card-top"><span class="game-icon">✎</span><span class="game-tag">PISTAS & COOPERAÇÃO</span></div><div class="card-illustration justone-art" aria-hidden="true"><span>✎</span><i>✦</i><b>?</b></div><div class="game-info"><h3>Just One</h3><p>Dê uma única pista. Se alguém repetir sua ideia, as pistas iguais são canceladas.</p></div><button class="game-action" data-game="justone">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-wavelength"><div class="card-top"><span class="game-icon">↔</span><span class="game-tag">EQUIPES & INTUIÇÃO</span></div><div class="card-illustration wavelength-art" aria-hidden="true"><span>◉</span><i>↔</i><b>◉</b></div><div class="game-info"><h3>Wavelength</h3><p>Uma pista, dois extremos e uma equipe tentando entrar na mesma frequência.</p></div><button class="game-action" data-game="wavelength">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-fivesecond"><div class="card-top"><span class="game-icon">5″</span><span class="game-tag">PRESSÃO & VELOCIDADE</span></div><div class="card-illustration fivesecond-art" aria-hidden="true"><span>5</span><i>!</i></div><div class="game-info"><h3>5 Segundos</h3><p>Três respostas, cinco segundos. Parece fácil até o cronômetro começar.</p></div><button class="game-action" data-game="fivesecond">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-twotruths"><div class="card-top"><span class="game-icon">2+1</span><span class="game-tag">BLEFE & CONHECIMENTO</span></div><div class="card-illustration twotruths-art" aria-hidden="true"><span>✓</span><i>✓</i><b>✕</b></div><div class="game-info"><h3>Duas Verdades e Uma Mentira</h3><p>Três afirmações sobre você. Duas são reais. Uma é puro blefe.</p></div><button class="game-action" data-game="twotruths">Escolher jogo <span>↗</span></button></article>
+        <article class="game-card card-mostlikely"><div class="card-top"><span class="game-icon">☝</span><span class="game-tag">VOTAÇÃO & AMIZADE</span></div><div class="card-illustration mostlikely-art" aria-hidden="true"><span>?</span><i>☝</i><b>✦</b></div><div class="game-info"><h3>Quem é Mais Provável?</h3><p>Uma situação aparece e todo mundo vota em segredo em quem combina mais.</p></div><button class="game-action" data-game="mostlikely">Escolher jogo <span>↗</span></button></article>
       </div>
     </section>
 
@@ -132,7 +149,7 @@
       <div class="how-steps"><span><b>01</b> Escolha</span><span><b>02</b> Configure</span><span><b>03</b> Passe o celular</span></div>
     </section>
 
-    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.10.1</span></footer>
+    <footer class="footer"><span class="brand mini"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>party<span class="brand-accent">hub</span></span></span><span>Feito pra reunir pessoas. ✦</span><span class="version">VERSÃO 0.11.0</span></footer>
   </main>
 
   <section id="rules-screen" class="sub-screen hidden" aria-labelledby="rules-title">
@@ -151,6 +168,14 @@
         <button type="button" class="rules-tab" id="rule-tab-stop" role="tab" aria-selected="false" aria-controls="rule-panel-stop" data-rule-tab="stop">✎ Stop!</button>
         <button type="button" class="rules-tab" id="rule-tab-whoami" role="tab" aria-selected="false" aria-controls="rule-panel-whoami" data-rule-tab="whoami">? Quem Sou Eu?</button>
         <button type="button" class="rules-tab" id="rule-tab-battleship" role="tab" aria-selected="false" aria-controls="rule-panel-battleship" data-rule-tab="battleship">⚓ Batalha Naval</button>
+
+        <button class="rules-tab" id="rule-tab-ito" role="tab" aria-selected="false" aria-controls="rule-panel-ito" data-rule-tab="ito">1→100 Ito</button>
+        <button class="rules-tab" id="rule-tab-spyfall" role="tab" aria-selected="false" aria-controls="rule-panel-spyfall" data-rule-tab="spyfall">◉ Spyfall</button>
+        <button class="rules-tab" id="rule-tab-justone" role="tab" aria-selected="false" aria-controls="rule-panel-justone" data-rule-tab="justone">✎ Just One</button>
+        <button class="rules-tab" id="rule-tab-wavelength" role="tab" aria-selected="false" aria-controls="rule-panel-wavelength" data-rule-tab="wavelength">↔ Wavelength</button>
+        <button class="rules-tab" id="rule-tab-fivesecond" role="tab" aria-selected="false" aria-controls="rule-panel-fivesecond" data-rule-tab="fivesecond">5″ 5 Segundos</button>
+        <button class="rules-tab" id="rule-tab-twotruths" role="tab" aria-selected="false" aria-controls="rule-panel-twotruths" data-rule-tab="twotruths">2+1 Verdades</button>
+        <button class="rules-tab" id="rule-tab-mostlikely" role="tab" aria-selected="false" aria-controls="rule-panel-mostlikely" data-rule-tab="mostlikely">☝ Mais Provável</button>
       </div>
 
       <article class="rules-panel" id="rule-panel-impostor" role="tabpanel" aria-labelledby="rule-tab-impostor" data-rule-panel="impostor">
@@ -215,6 +240,46 @@
         <section class="rules-block"><h3>Como funciona</h3><ol><li>O celular passa para a pessoa da vez.</li><li>Ela escolhe uma coordenada no oceano adversário, sem ver onde os navios estão.</li><li>O jogo informa se foi água, acerto ou navio afundado.</li><li>Depois do disparo, o aparelho passa para o outro comandante. Cada coordenada só pode ser atacada uma vez por jogador.</li><li>O botão “Ver meu mapa (privado)” revela sua frota e os danos recebidos; não mostre essa tela ao adversário.</li></ol></section>
         <section class="rules-block"><h3>Como vencer</h3><p>Vence quem atingir todas as sete casas da frota adversária primeiro.</p></section>
         <p class="rules-note">Adaptação para celular compartilhado: as posições são sorteadas individualmente e mostradas em uma etapa privada antes da partida. Não existe comunicação online entre aparelhos.</p>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-ito" role="tabpanel" aria-labelledby="rule-tab-ito" data-rule-panel="ito">
+        <div class="rules-panel-heading"><span>1→100</span><div><p class="eyebrow">INTUIÇÃO & COOPERAÇÃO</p><h2>Ito</h2><p>Ordenem números secretos usando pistas ligadas a um tema.</p></div></div>
+        <section class="rules-block"><h3>Preparação e objetivo</h3><p>De 3 a 10 participantes. Cada pessoa recebe um número secreto diferente entre 1 e 100 e pensa em uma pista relacionada ao tema sorteado.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Cada participante vê seu número em particular e escreve uma pista sem revelar números, valores ou quantidades.</li><li>Depois que todas as pistas forem enviadas, o grupo conversa e organiza as pessoas em ordem crescente pelas setas.</li><li>Quando todos concordarem, revelem os números. O grupo vence se a sequência estiver perfeitamente ordenada.</li></ol></section>
+        <p class="rules-note">Adaptação para um aparelho: números privados em turnos, pistas reveladas juntas e ordenação coletiva.</p>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-spyfall" role="tabpanel" aria-labelledby="rule-tab-spyfall" data-rule-panel="spyfall">
+        <div class="rules-panel-heading"><span>◉</span><div><p class="eyebrow">BLEFE & INVESTIGAÇÃO</p><h2>Spyfall</h2><p>Todos sabem o local secreto, exceto o espião.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 3 a 10 participantes. O jogo sorteia um local, um espião e funções diferentes para os demais. Cada papel é visto em particular.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Façam perguntas uns aos outros sem revelar diretamente o nome do local.</li><li>Respondam de acordo com a função recebida. O espião tenta deduzir onde todos estão.</li><li>O espião pode interromper a rodada e tentar adivinhar o local.</li><li>Ao encerrar, todos votam secretamente em quem suspeitam. Empate ou ausência de votos dá ao espião uma tentativa final.</li></ol></section>
+        <section class="rules-block"><h3>Pontuação</h3><p>O espião recebe 2 pontos quando escapa ou acerta o local. Os demais recebem 1 ponto cada quando descobrem o espião.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-justone" role="tabpanel" aria-labelledby="rule-tab-justone" data-rule-panel="justone">
+        <div class="rules-panel-heading"><span>✎</span><div><p class="eyebrow">PISTAS & COOPERAÇÃO</p><h2>Just One</h2><p>Uma palavra misteriosa e pistas que não podem se repetir.</p></div></div>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Uma pessoa é escolhida para adivinhar e não pode ver a palavra.</li><li>Os demais recebem a palavra em segredo e escrevem uma única pista.</li><li>Pistas repetidas são canceladas. O grupo também pode invalidar pistas que entreguem diretamente a resposta.</li><li>O adivinhador vê as pistas restantes e tem uma tentativa ou pode passar.</li></ol></section>
+        <section class="rules-block"><h3>Objetivo</h3><p>Somar acertos coletivos ao longo das rodadas. Cada palavra descoberta vale um acerto.</p></section>
+        <p class="rules-note">As pistas são escritas em turnos privados e só aparecem juntas depois.</p>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-wavelength" role="tabpanel" aria-labelledby="rule-tab-wavelength" data-rule-panel="wavelength">
+        <div class="rules-panel-heading"><span>↔</span><div><p class="eyebrow">EQUIPES & INTUIÇÃO</p><h2>Wavelength</h2><p>Uma pista deve posicionar uma ideia entre dois extremos.</p></div></div>
+        <section class="rules-block"><h3>Preparação</h3><p>De 4 a 12 pessoas, divididas em duas equipes. Em cada rodada, uma pessoa recebe um alvo secreto de 0 a 100 e uma escala de conceitos opostos.</p></section>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>O guia escreve uma pista que represente a posição secreta sem revelar o valor.</li><li>A equipe conversa e posiciona o controle entre os extremos.</li><li>O alvo é revelado; quanto menor a distância, mais pontos.</li></ol></section>
+        <section class="rules-block"><h3>Pontuação</h3><p>Até 5 pontos de diferença: 4 pontos. Até 10: 3. Até 20: 2. Até 30: 1. Acima disso: zero. Depois de seis rodadas, vence a equipe com mais pontos.</p></section>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-fivesecond" role="tabpanel" aria-labelledby="rule-tab-fivesecond" data-rule-panel="fivesecond">
+        <div class="rules-panel-heading"><span>5″</span><div><p class="eyebrow">PRESSÃO & VELOCIDADE</p><h2>5 Segundos</h2><p>Três exemplos antes que o relógio chegue a zero.</p></div></div>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>De 2 a 12 participantes, com um a três turnos por pessoa.</li><li>Leia o desafio e toque em “Estou pronto”.</li><li>Diga três respostas válidas e diferentes em cinco segundos.</li><li>O grupo julga se conseguiu. O tempo esgotado encerra a tentativa.</li></ol></section>
+        <p class="rules-note">Cada desafio concluído vale um ponto. O grupo decide se as respostas são válidas.</p>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-twotruths" role="tabpanel" aria-labelledby="rule-tab-twotruths" data-rule-panel="twotruths">
+        <div class="rules-panel-heading"><span>2+1</span><div><p class="eyebrow">BLEFE & CONHECIMENTO</p><h2>Duas Verdades e Uma Mentira</h2><p>Três afirmações sobre a pessoa da vez; uma delas é falsa.</p></div></div>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>Cada participante escreve três afirmações sobre si e marca uma como mentira.</li><li>O grupo lê as três afirmações e vota em segredo na que acredita ser falsa.</li><li>Os votos são revelados e a mentira verdadeira é mostrada.</li></ol></section>
+        <section class="rules-block"><h3>Pontuação</h3><p>Quem acerta a mentira recebe um ponto. A pessoa que contou as frases recebe um ponto extra se enganar a maioria.</p></section>
+        <p class="rules-note">Compartilhem histórias leves e respeitem informações que alguém não queira tornar públicas.</p>
+      </article>
+      <article class="rules-panel hidden" id="rule-panel-mostlikely" role="tabpanel" aria-labelledby="rule-tab-mostlikely" data-rule-panel="mostlikely">
+        <div class="rules-panel-heading"><span>☝</span><div><p class="eyebrow">VOTAÇÃO & AMIZADE</p><h2>Quem é Mais Provável?</h2><p>Todos votam em segredo na pessoa que combina com uma situação.</p></div></div>
+        <section class="rules-block"><h3>Como jogar</h3><ol><li>De 3 a 20 participantes, com 5, 10 ou 15 situações.</li><li>O celular passa por todos. Cada pessoa escolhe outro participante, sem votar em si mesma.</li><li>Os votos só são revelados quando todo mundo responder.</li></ol></section>
+        <section class="rules-block"><h3>Resultado</h3><p>O placar final mostra quem recebeu mais votos durante a partida. Mantenham as situações respeitosas.</p></section>
       </article>
     </div>
   </section>
